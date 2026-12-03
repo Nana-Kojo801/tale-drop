@@ -1,0 +1,96 @@
+{
+  "goals": [
+    { "if": "flag:station_survived | flag:stroud_took_transmitter", "text": "It's over, one way or another." },
+    { "if": "seen:a4_siege", "text": "Hold the transmitter room until dawn, until they lose their nerve, or until the boats come." },
+    { "if": "flag:win_took_money & !flag:broke_word", "text": "You took Gordon's money. Stay in your bunk tonight. Or don't." },
+    { "if": "seen:a3_dusk", "text": "Get the lights back on and get everyone into the control tower." },
+    { "if": "seen:a3_prep", "text": "Four watches until dusk. Get the fort ready for slack water tonight." },
+    { "if": "flag:knows_boarding", "text": "Stroud's men board on Thursday night at slack water, and Alfie is bringing them. Decide what to do about it." },
+    { "if": "flag:day_wed & var:watch>=3", "text": "Go up to the radio room for the Wednesday night watch." },
+    { "if": "flag:day_wed", "text": "Three watches of daylight. Follow up on what you found on Tuesday." },
+    { "if": "seen:a2_wed", "text": "Three watches of daylight. Follow up on what you found on Tuesday." },
+    { "if": "seen:a2_tue_night", "text": "Log whatever is on 1250 kc/s tonight. Keep an ear on the ship band." },
+    { "if": "seen:a2_tue & var:watch>=3", "text": "Go up to the radio room for the Tuesday night watch." },
+    { "if": "seen:a2_tue", "text": "Three watches of daylight. Somebody on this fort knows where Cosmo Dane is." },
+    { "if": "seen:a1_ghost", "text": "Finish the watch." },
+    { "if": "seen:a1_watch", "text": "Off-air checks: log Halcyon at 1321 kc/s and the late forecast at 200 kc/s on long wave." },
+    { "if": "flag:seen_txroom", "text": "Find your feet. Your bunk is in G1 when you're ready for the night watch." },
+    { "if": "seen:a1_tour", "text": "Look over the transmitter room first: Gordon's orders." },
+    { "if": "true", "text": "Get aboard Black Deep Fort and report to the station manager." }
+  ],
+  "notes": [
+    { "if": "flag:alfie_waited_sunday", "text": "Alfie waited twenty minutes at the ladder on Sunday for 'the night fella'. Nobody came down." },
+    { "if": "flag:know_tender", "text": "The Kittiwake's radiotelephone works on 2054 kc/s (the board in the wheelhouse)." },
+    { "if": "flag:know_trawlers", "text": "The Leigh boats talk among themselves on 2290 kc/s (chalked on the wheelhouse door)." },
+    { "if": "flag:read_paley_note", "text": "Paley's notebook: spares in the magazine, in the tins. 'Combination is the number we go by. Same as the jingle.'" },
+    { "if": "flag:heard_jingle", "text": "The station jingle: 'Two-two-seven, Radio Halcyon.' 227 metres is 1321 kc/s." },
+    { "if": "flag:know_ghost", "text": "Gordon's log, three nights running: 'Interference near 1250. Ignore.'" },
+    { "if": "flag:cosmo_records_missing", "text": "Five records signed out of the library to 'C.D.', dated Monday. Cosmo 'left' on Sunday." },
+    { "if": "flag:found_razor", "text": "Cosmo's razor is still in the bunk. Nobody goes ashore for a week without a razor." },
+    { "if": "seen:a1_ghost", "text": "01:06, Monday night: Cosmo Dane, live, on 1252 kc/s. 'Good evening, lamplighters.'" },
+    { "if": "flag:saw_glow", "text": "A light on the searchlight tower at three in the morning. Nobody can get there; its catwalk went in 1963." },
+    { "if": "flag:noticed_food", "text": "Dorrie plates one more dinner than there are people, and carries a tin away at night." },
+    { "if": "flag:saw_caravel_envelope", "text": "Lenny has an envelope with Radio Caravel's ship-and-star crest. He hid it fast." },
+    { "if": "flag:helped_ledger", "text": "Gordon keeps the key to his desk drawer in the tea caddy." },
+    { "if": "flag:saw_rope", "text": "New rope is rigged along the old power cable from G4 to the searchlight tower." },
+    { "if": "item:loop_aerial", "text": "You have the R1155's direction-finding loop. On a night watch it can tell you where a signal comes from." },
+    { "if": "flag:seen_magazine", "text": "The magazine in the Bofors tower: a steel door and a three-wheel combination padlock." },
+    { "if": "flag:df_bearing", "text": "The bearing on 1250 runs straight through the searchlight tower." },
+    { "if": "flag:read_telegram", "text": "Fane to Gordon: VERNON COLLECTING THURSDAY STOP OFFER NO RESISTANCE STOP INSURERS ADVISED." },
+    { "if": "flag:lenny_letter_seen", "text": "Caravel offered Lenny a job 'once Thursday's business is concluded'. He hasn't said yes." },
+    { "if": "flag:dorrie_will_show", "text": "Dorrie will take you across at the end of Wednesday's night watch." },
+    { "if": "flag:code_solved", "text": "Cosmo's message: TROUBLE ABOARD. THURSDAY. SLACK WATER. ALL BOATS. STAND BY." },
+    { "if": "flag:knows_boarding", "text": "Stroud to the Kittiwake: Thursday night, slack water, half past one. Teague will have the door open." },
+    { "if": "flag:cosmo_found", "text": "Cosmo Dane is alive on the searchlight tower, with a sprained ankle and a transmitter in a biscuit tin." },
+    { "if": "flag:gordon_ally", "text": "Gordon is with you. The transmitter will be live tonight." },
+    { "if": "flag:gordon_against", "text": "Gordon is going along with Fane. Expect the transmitter's final valve to go missing." },
+    { "if": "flag:magazine_open", "text": "You have Paley's spare 4-400A. If the transmitter loses its valve, this one fits." }
+  ],
+  "people": [
+    { "id": "gordon", "name": "Gordon Teague", "role": "Station manager", "notes": [
+      { "if": "true", "text": "Twenty years a Blue Funnel radio officer. Counts things off. Says 'Noted'." },
+      { "if": "flag:pressed_gordon_early", "text": "Didn't like being told about Sunday." },
+      { "if": "flag:helped_ledger", "text": "Talks about the sea when he's doing sums. Owes Fane more than money." },
+      { "if": "flag:read_telegram", "text": "Under orders from Fane to let Stroud take the fort." },
+      { "if": "flag:gordon_ally", "text": "Broke with Fane. Stands with you." }
+    ] },
+    { "id": "lenny", "name": "Lenny Baptiste", "role": "Breakfast and afternoon presenter", "notes": [
+      { "if": "true", "text": "The best natural broadcaster on the fort, and knows it. Calls you 'Miss Engineer'." },
+      { "if": "flag:saw_caravel_envelope", "text": "Hiding a letter from Radio Caravel." },
+      { "if": "flag:lenny_letter_seen", "text": "Caravel's offered him a job. He can't swim, and he's frightened of the sea." },
+      { "if": "flag:lenny_ally", "text": "Will stand at a door and take the microphone." }
+    ] },
+    { "id": "dorrie", "name": "Dorrie Nunn", "role": "Cook", "notes": [
+      { "if": "true", "text": "Whitstable oyster family. Answers awkward questions by asking if you've eaten." },
+      { "if": "flag:noticed_food", "text": "Feeding someone nobody else counts." },
+      { "if": "flag:dorrie_will_show", "text": "Trusts you with it." }
+    ] },
+    { "id": "cosmo", "name": "Cosmo Dane", "role": "Presenter, The Lantern Hour", "notes": [
+      { "if": "true", "text": "Midnight to three. Calls his listeners 'lamplighters'. Officially, gone ashore on Sunday." },
+      { "if": "seen:a1_ghost", "text": "On the air on 1252 kc/s, from somewhere he can't be." },
+      { "if": "flag:cosmo_found", "text": "Born Desmond Purefoy, in Walsall. Hiding on the searchlight tower." },
+      { "if": "flag:cosmo_aboard", "text": "Across the cable and in the control tower, where a microphone is." }
+    ] },
+    { "id": "alfie", "name": "Alfie Rudd", "role": "Skipper of the tender Kittiwake", "notes": [
+      { "if": "true", "text": "Out of Old Leigh. Drank with your dad at the Peterboat. Weather first, then the point." },
+      { "if": "flag:knows_boarding", "text": "Carrying Stroud's boarding party on Thursday night." },
+      { "if": "flag:alfie_turned", "text": "Won't carry them. Gone to round up the boats instead." }
+    ] },
+    { "id": "stroud", "name": "Vernon Stroud", "role": "Owner of Radio Caravel", "notes": [
+      { "if": "flag:know_caravel", "text": "Caravel is on 253 metres, 1185 kc/s. Stroud used to promote wrestling." },
+      { "if": "flag:knows_boarding", "text": "Paid Fane £4,000 in fivers for Halcyon's transmitter and never got it. Coming to collect." }
+    ] }
+  ],
+  "hints": [
+    { "if": "seen:a1_watch & !flag:heard_halcyon_own & !seen:a1_ghost", "tiers": ["Your own station is pencilled on the glass. Find the pencil tick on the medium wave scale.", "Press MEDIUM and tune to 1321 kc/s. When the eye closes, hold still.", "MEDIUM, then use ‹ and › until the readout says 1321. Let go and wait a moment."] },
+    { "if": "seen:a1_watch & !flag:heard_forecast_mon & !seen:a1_ghost", "tiers": ["The forecast is on long wave, at the pencil mark near DROITWICH.", "Press LONG and tune to 200 kc/s.", "LONG, then 200 kc/s exactly. Hold still until the bell."] },
+    { "if": "seen:a1_watch & !seen:a1_ghost", "tiers": ["Gordon's log mentions interference. Look at the medium wave scale for a new pencil mark.", "Sweep the medium wave slowly between 1240 and 1260.", "MEDIUM, 1252 kc/s."] },
+    { "if": "seen:a2_tue_night & !flag:heard_ghost_tue", "tiers": ["The same place as Monday night.", "MEDIUM, near 1250.", "MEDIUM, 1252 kc/s."] },
+    { "if": "seen:a2_wed_night & !flag:heard_ghost_wed & !flag:knows_boarding", "tiers": ["Cosmo first, the same place as before.", "MEDIUM, 1252 kc/s."] },
+    { "if": "seen:a2_wed_night & !flag:knows_boarding", "tiers": ["Who would Stroud talk to on the ship band? Think about what was painted in the Kittiwake's wheelhouse.", "Gordon's log has the tender's frequency pencilled in: 2054.", "SHIP, 2054 kc/s."] },
+    { "if": "seen:a3_alfie & !seen:a3_alfie_talk", "tiers": ["The Kittiwake works on the ship band.", "SHIP, 2054 kc/s."] },
+    { "if": "seen:a3_magazine & !flag:magazine_open", "tiers": ["Paley wrote that the combination is 'the number we go by'.", "The station goes by its wavelength. Listen to the jingle.", "Two-two-seven: 2, 2, 7."] },
+    { "if": "seen:a2_decode & !flag:code_solved", "tiers": ["Each record has a label on its index card, and each label a meaning on the club card.", "Watch out for near-miss titles in the index: 'Southend Boy' isn't 'Southend Girl'.", "HMV, Pye, Decca, Fontana, Parlophone."] },
+    { "if": "seen:a2_tue & !flag:knows_boarding & !flag:cosmo_found", "tiers": ["Three people on this fort are hiding something. Spend your watches with them.", "Dorrie's galley, the Bofors tower stores, and the view from G4 all point the same way."] }
+  ]
+}

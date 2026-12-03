@@ -1,0 +1,34 @@
+{
+  "playlist": [
+    { "title": "Southend Girl", "artist": "The Hollow Pines" },
+    { "title": "Thursday's Child Again", "artist": "Maxine Rook" },
+    { "title": "Undertow", "artist": "The Saltings" },
+    { "title": "Everybody Row", "artist": "Johnny Calder and the Pilots" },
+    { "title": "Keep the Light On", "artist": "The Merriweathers" }
+  ],
+  "index": [
+    { "title": "Everybody Row", "artist": "Johnny Calder and the Pilots", "label": "Fontana" },
+    { "title": "Everybody's Gone", "artist": "The Tidesmen", "label": "Decca" },
+    { "title": "Keep the Light On", "artist": "The Merriweathers", "label": "Parlophone" },
+    { "title": "Keep the Light Burning", "artist": "Sandie Vale", "label": "Stateside" },
+    { "title": "Southend Boy", "artist": "The Cedars", "label": "Columbia" },
+    { "title": "Southend Girl", "artist": "The Hollow Pines", "label": "HMV" },
+    { "title": "Thursday's Child", "artist": "The Lamplighters Four", "label": "Philips" },
+    { "title": "Thursday's Child Again", "artist": "Maxine Rook", "label": "Pye" },
+    { "title": "Undertow", "artist": "The Saltings", "label": "Decca" },
+    { "title": "Undertow Blues", "artist": "Big Ray Mercer", "label": "Philips" },
+    { "title": "Row Me Home", "artist": "Johnny Calder and the Pilots", "label": "Columbia" },
+    { "title": "Saltings", "artist": "The Merriweathers", "label": "HMV" }
+  ],
+  "card": [
+    { "label": "Columbia", "meaning": "keep away" },
+    { "label": "Decca", "meaning": "slack water" },
+    { "label": "Fontana", "meaning": "all boats" },
+    { "label": "HMV", "meaning": "trouble aboard" },
+    { "label": "Parlophone", "meaning": "stand by" },
+    { "label": "Philips", "meaning": "listen tomorrow" },
+    { "label": "Pye", "meaning": "Thursday" },
+    { "label": "Stateside", "meaning": "I am safe" }
+  ],
+  "solution": ["trouble aboard", "Thursday", "slack water", "all boats", "stand by"]
+}

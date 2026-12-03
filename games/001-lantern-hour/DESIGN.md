@@ -139,8 +139,8 @@ Connections: the Bofors tower is where boats land; west catwalk to control; cont
 
 ### 6.1 The receiver (primary)
 
-- **Ranges:** LONG 150–300 kc/s, MEDIUM 500–1600 kc/s, SHIP 1600–4000 kc/s. The dial is a horizontal slide-rule glass; drag anywhere on it, or use the fine-tune keys (1 kc/s on LONG and MEDIUM, 5 kc/s on SHIP; Shift or the outer keys move ten times as far). Keyboard: ←/→ tune, Shift+←/→ coarse, [ and ] change range.
-- **Signals** are data (`story/signals.json`): range, centre frequency, width (kc/s), strength 0–1, kind (`voice`, `music`, `morse`, `beacon`), and the scene they play. A scene lists which signals are on the air at that moment.
+- **Ranges:** LONG 150–300 kc/s, MEDIUM 500–1600 kc/s, SHIP 1600–4000 kc/s. The dial is a horizontal slide-rule glass; drag anywhere on it, or use the fine-tune keys (1 kc/s on LONG and MEDIUM, 2 kc/s on SHIP; Shift or the outer keys move ten times as far). Keyboard: ←/→ tune, Shift+←/→ coarse, [ and ] change range.
+- **Signals** are data (`story/signals.json`): range, centre frequency, width (kc/s), strength 0–1 (never below 0.88, so every signal can lock on its range's tuning grid; `tests/receiver.test.ts` checks this), kind (`voice`, `music`, `morse`, `beacon`), and the scene they play. A scene lists which signals are on the air at that moment.
 - **Signal strength** at the needle: `s = strength × exp(−((f − f0) / width)²)`, the maximum over the signals on air. The magic eye closes with `s`; static falls as `1 − s`; the signal's own sound rises with `s`.
 - **Lock:** when `s ≥ 0.86` and the needle has been still for 0.7 s, the signal locks: a soft bell, the transcript prints into the log, and the signal is marked heard. A lock never needs speed; holding still is enough.
 - **Teaching by doing:** the first night opens with two tasks whose frequencies are already pencilled on the glass (your own station at 1321, the forecast at 200). Only then does the eye flicker on something unmarked.
@@ -152,7 +152,7 @@ Connections: the Bofors tower is where boats land; west catwalk to control; cont
 Rules live in `story/siege.json` and `src/siege/rules.ts`. One turn is thirty minutes.
 
 - **Clock:** 8 turns, 01:30 to 05:30. Surviving the last turn wins: the tide turns and the gale makes their boat unable to lie alongside.
-- **Boarders:** 7 men, 5 if Alfie turned (he "loses" the long ladder). Morale starts at 9. *tuned*
+- **Boarders:** 8 men, 6 if Alfie turned (he "loses" the long ladder). Morale starts at 9. They come up the ladder a few at a time: 3 can push on turn 1, 5 on turn 2, all of them after that; at morale 5 or below one man hangs back, at 3 or below two. *tuned*
 - **Approaches to the transmitter room:** West door (from the Bofors tower, where they land), North door (from G1), Roof hatch (open from turn 3, once they have climbed round).
 - **Their plan:** each turn they split their men across open approaches, favouring the one that looked weakest last turn (lowest defence minus damage), with a seeded random lean. You see the plan before you place the crew: exact numbers if the generator is running (floodlights), only "most of them at the west door" if it isn't.
 - **Crew** (who is available depends on the investigation):
@@ -162,14 +162,24 @@ Rules live in `story/siege.json` and `src/siege/rules.ts`. One turn is thirty mi
   - Gordon: strength 2. Only if he broke with Fane (`gordon_ally`).
   - Cosmo: strength 0, voice 3. Only if brought across to the control tower (`cosmo_aboard`).
 - **Posts:** West door, North door, Roof hatch, Generator, Microphone. One post per person per turn; anyone unassigned rests (no effect).
-- **Defence at a door** = sum of strengths there + barricade (+2 on the West door if you stripped the timber) + hose (+3 at the West door if the hose is rigged, the generator is up and at least one person is at the West door).
+- **Defence at a door** = the door's own base (West 1, North 2 (it's a blast door), Roof hatch 0) + sum of strengths there + barricade (+2 on the West door if you stripped the timber) + hose (+3 at the West door if the hose is rigged, the generator is up and at least one person is at the West door).
 - **Resolution** at each door with `p` men pushing and defence `d`: if `p > d` the door takes damage, 1 point (2 if `p − d ≥ 3`); if `p ≤ d` and `p > 0` they fall back and morale drops 1 (2 if `d − p ≥ 2`). A door at 3 damage is breached: the siege is lost.
 - **Generator:** must be tended at least every 2 turns (every 3 if Win bled the injectors properly at dusk). Untended past that, it fails: no floodlights (vague intel), no transmitter, no hose. One turn with someone at the Generator restarts it for the next turn.
-- **Microphone:** if the transmitter is on (Gordon never pulled the valve, or Win fitted the spare) and the generator is up, the person at the microphone adds their voice to the appeal. The appeal needs 4 points (3 if the coded records are queued). When it completes, the fleet sets out and arrives 3 turns later (2 if Alfie turned and is rounding them up), ending the siege. Cosmo on the microphone with the transmitter live sets `cosmo_on_air`. *tuned*
+- **Microphone:** if the transmitter is on (Gordon never pulled the valve, or Win fitted the spare) and the generator is up, the person at the microphone adds their voice to the appeal. The appeal needs 6 points (4 if the coded records are queued, because the boats already know what the records mean). When it completes, the fleet sets out and arrives 4 turns later (3 if Alfie turned and is rounding them up), ending the siege. Cosmo on the microphone with the transmitter live sets `cosmo_on_air`. *tuned*
 - **Morale at 0:** the boarders give up and go back down the ladder.
 - **Failure:** a breach offers "Try the night again from 01:30" (new seed, same preparation) or "Let it go" (the Dead Air ending). Autosave every turn, so a reload mid-siege resumes on the same turn with the same plan.
 - **Teaching:** the first turn is gentle (their opening push is small and always at the West door, which Win and Dorrie can hold), and the screen shows each door's defence against the shown plan before you commit.
-- **Balance targets** (checked by simulation, 4,000 seeded nights per configuration): random play almost always loses; sensible play with no preparation wins sometimes (roughly 1 in 4 to 1 in 2); sensible play with good preparation wins most nights; the fullest route (Cosmo aboard, transmitter live) is winnable but never automatic.
+- **Balance targets** (checked by `tests/siege.test.ts`, 4,000 seeded nights per configuration and three player models: *expert* (the greedy plan with full information), *fallible* (the same plan, but a 35% chance each turn that one person is somewhere less useful) and *random*): random play almost always loses; sensible play with no preparation wins sometimes; good preparation wins most nights; the fullest route is winnable but not automatic.
+- **Tuning record.** The first numbers (7 men all pushing from turn 1, no door bases) made every unprepared night a certain loss and every prepared night a certain win. Adding the ladder climb and door bases, then sweeping men 6–8, morale 7–11, climb, appeal size and fleet delay, gave these final rates:
+
+  | Night | Fallible held | Expert held | Random held | Fallible Lantern ending |
+  |---|---|---|---|---|
+  | Win and Dorrie, nothing prepared | 0.21 | 0.59 | 0.00 | – |
+  | plus Lenny | 0.75 | 0.89 | 0.00 | – |
+  | Gordon, Lenny, barricade, hose, injectors, transmitter | 1.00 | 1.00 | 0.06 | – |
+  | Everyone, everything, Alfie turned | 1.00 | 1.00 | 0.29 | 0.96 |
+  | Win, Dorrie, Cosmo, transmitter, barricade, records queued | 0.88 | 1.00 | 0.05 | 0.86 |
+  | Win, Dorrie, Cosmo, spare valve, barricade, hose, injectors | 0.60 | 0.80 | 0.01 | 0.59 |
 
 ---
 
