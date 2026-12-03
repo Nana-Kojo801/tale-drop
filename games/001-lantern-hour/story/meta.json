@@ -53,20 +53,17 @@
     "with_dorrie": "Dorrie took Win across the cable.",
     "hurt_hand": "Win burned her hand on the cable crossing.",
     "cosmo_found": "Win found Cosmo Dane on the searchlight tower.",
-    "promised_cosmo": "Win promised to bring Cosmo across on Thursday.",
+    "promised_cosmo": "Win promised to bring Cosmo across before Thursday night.",
     "gordon_against": "Gordon is going ahead with Fane's orders.",
     "gordon_ally": "Gordon broke with Fane and stands with Win.",
     "transmitter_live": "Halcyon's transmitter will work on the night of the boarding.",
     "win_took_money": "Win took Gordon's fifty pounds to stay out of it.",
     "broke_word": "Win took the money, then fought anyway.",
-    "done_timber": "Win stripped timber from G4.",
-    "done_hose": "Win rigged the fire hose.",
     "hose_rigged": "The fire hose is rigged to the pump at the west door.",
     "magazine_open": "Win opened the magazine.",
     "cosmo_aboard": "Cosmo was brought across to the control tower.",
     "done_alfie": "Win called the Kittiwake on Thursday.",
     "alfie_turned": "Alfie stopped carrying for Stroud.",
-    "done_lenny3": "Win asked Lenny to stand with her.",
     "lenny_ally": "Lenny will stand at a door and take the microphone.",
     "queue_ready": "The coded records for the appeal are queued on the decks.",
     "fixed_generator_well": "Win bled the injectors; the generator runs longer untended.",
@@ -122,29 +119,17 @@
       "max": 3,
       "desc": "How far Dorrie trusts Win."
     },
-    "cosmo": {
-      "initial": 0,
-      "min": 0,
-      "max": 3,
-      "desc": "How far Cosmo trusts Win."
-    },
-    "tue": {
-      "initial": 0,
-      "min": 0,
-      "max": 3,
-      "desc": "Day watches used on Tuesday."
-    },
-    "wed": {
-      "initial": 0,
-      "min": 0,
-      "max": 3,
-      "desc": "Day watches used on Wednesday."
-    },
     "prep": {
       "initial": 0,
       "min": 0,
       "max": 4,
       "desc": "Watches of preparation used on Thursday."
+    },
+    "watch": {
+      "initial": 0,
+      "min": 0,
+      "max": 3,
+      "desc": "Day watches used today (Tuesday, Wednesday)."
     }
   },
   "endings": {
@@ -176,6 +161,7 @@
       "clues": [
         "sig_ghost_tue",
         "a2_library",
+        "a1_library",
         "a1_bunk_card",
         "a2_bunk_search",
         "sig_trawlers"

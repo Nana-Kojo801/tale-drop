@@ -1,0 +1,292 @@
+act: 2
+// ACT II: INTERFERENCE. Tuesday 15 and Wednesday 16 November.
+
+=== a2_tue
+title: Interference
+place: Gun tower G2, the mess
+time: 0830
+music: fort
+checkpoint
+enter: clear:asked_paley, clear:alfie_waited_sunday, clear:know_tender, clear:seen_txroom, clear:met_lenny, clear:seen_library, clear:met_dorrie, clear:heard_halcyon_own, clear:heard_forecast_mon, clear:heard_ghost_mon, clear:heard_luxembourg, clear:heard_sunk_beacon, var:watch=0
+---
+SKELETON: Tuesday breakfast. Three watches of daylight.
+* Go out into the corridor -> a2_hub
+
+=== a2_hub
+place: Control tower, corridor
+time: 0900
+---
+SKELETON: Where to spend the watch.
+* Help Dorrie in the galley -> a2_galley
+  if: var:watch<3 & !flag:done_galley
+  do: set:done_galley, var:watch+1
+* Sit in on Lenny's show -> a2_lenny
+  if: var:watch<3 & !flag:done_lenny
+  do: set:done_lenny, var:watch+1
+* Go through the record library -> a2_library
+  if: var:watch<3 & !flag:done_library
+  do: set:done_library, var:watch+1
+* Search Cosmo's bunk properly -> a2_bunk_search
+  if: var:watch<3 & !flag:done_bunk
+  do: set:done_bunk, var:watch+1
+* Go over the Bofors tower -> a2_bofors
+  if: var:watch<3 & !flag:done_bofors
+  do: set:done_bofors, var:watch+1
+* Help Gordon with the ledger -> a2_ledger
+  if: var:watch<3 & !flag:done_ledger
+  do: set:done_ledger, var:watch+1
+* Climb out to G4 -> a2_g4
+  if: var:watch<3 & !flag:done_g4
+  do: set:done_g4, var:watch+1
+* Open Gordon's drawer while he's at the generators -> a2_desk
+  if: var:watch<3 & flag:day_wed & flag:helped_ledger & !flag:done_desk
+  do: set:done_desk, var:watch+1
+* Ask Lenny about the Caravel envelope -> a2_letter
+  if: var:watch<3 & flag:day_wed & flag:saw_caravel_envelope & var:lenny>=2 & !flag:done_letter
+  do: set:done_letter, var:watch+1
+* Ask Dorrie straight out who the extra plate is for -> a2_dorrie_ask
+  if: var:watch<3 & flag:day_wed & flag:noticed_food & var:dorrie>=2 & !flag:done_ask
+  do: set:done_ask, var:watch+1
+* Sit down with the club card and the playlist -> a2_decode
+  if: flag:day_wed & item:club_card & flag:seen_index & !flag:code_solved
+* Go up for the night watch -> a2_tue_night
+  if: var:watch>=3 & !flag:day_wed
+  locked: There's daylight left yet.
+* Go up for the night watch -> a2_wed_night
+  if: var:watch>=3 & flag:day_wed
+  locked: There's daylight left yet.
+
+=== a2_galley
+place: Gun tower G2, galley
+time: 1000
+enter: set:noticed_food, var:dorrie+1
+---
+SKELETON: Dorrie plates an extra meal and carries a tin away.
+* Back to the corridor -> a2_hub
+
+=== a2_lenny
+place: Control tower, studio
+time: 1100
+enter: set:saw_caravel_envelope, set:know_caravel
+---
+SKELETON: Lenny on air, jumpy; an envelope with Caravel's crest.
+* Play along on air -> a2_hub
+  do: var:lenny+1
+* Ask what's in the envelope -> a2_hub
+
+=== a2_library
+place: Gun tower G3, record library
+time: 1300
+enter: set:seen_index, set:cosmo_records_missing
+---
+SKELETON: Index cards with labels; the C.D. sign-outs.
+* Back to the corridor -> a2_hub
+
+=== a2_bunk_search
+place: Gun tower G1, crew quarters
+time: 1400
+enter: add:club_card
+---
+SKELETON: The card in the mattress lining; letters to a daughter.
+* Back to the corridor -> a2_hub
+
+=== a2_bofors
+place: Bofors tower, generator room
+time: 1500
+enter: add:loop_aerial, set:seen_magazine
+---
+SKELETON: Diesels; the water trap; the loop aerial in stores; the magazine padlock.
+* Back to the corridor -> a2_hub
+
+=== a2_ledger
+place: Control tower, Gordon's office
+time: 1600
+enter: set:helped_ledger, var:gordon+1
+---
+SKELETON: Gordon's ledger and the tea caddy key.
+* Back to the corridor -> a2_hub
+
+=== a2_g4
+place: Gun tower G4
+time: 1700
+enter: set:saw_rope
+---
+SKELETON: Derelict tower; new rope along the old cable.
+* Back to the corridor -> a2_hub
+
+=== a2_desk
+place: Control tower, Gordon's office
+time: 1030
+enter: set:read_telegram, set:forced_drawer
+---
+SKELETON: Fane's telegram.
+* Take the telegram -> a2_hub
+  do: add:telegram
+* Put it back exactly as it was -> a2_hub
+
+=== a2_letter
+place: Control tower, studio
+time: 1130
+enter: set:lenny_letter_seen, var:lenny+1
+---
+SKELETON: Lenny shows Caravel's job offer.
+* Back to the corridor -> a2_hub
+
+=== a2_dorrie_ask
+place: Gun tower G2, galley
+time: 1230
+enter: set:dorrie_will_show
+---
+SKELETON: Dorrie will take Win across tonight.
+* Back to the corridor -> a2_hub
+
+=== a2_decode
+place: Radio room, the decode desk
+mechanic: decode
+---
+SKELETON: Assign meanings to the five records.
++ solved -> a2_decoded
+  do: set:code_solved
+* Leave it for now -> a2_hub
+
+=== a2_decoded
+place: Radio room
+---
+SKELETON: TROUBLE ABOARD. THURSDAY. SLACK WATER. ALL BOATS. STAND BY.
+* Back to the corridor -> a2_hub
+
+=== a2_tue_night
+place: Control tower, radio room
+time: 2350
+music: night
+checkpoint
+mechanic: dial
+data.signals: ghost_tue, trawlers, caravel_station, foreland_mon
+data.goal: Log whatever is on 1250 tonight.
+---
+SKELETON: Tuesday watch.
+* Rig the loop and take a bearing on 1250 -> a2_df
+  if: item:loop_aerial & flag:heard_ghost_tue & !flag:df_bearing
+* Hand over to Gordon and turn in -> a2_wed
+  if: flag:heard_ghost_tue
+  locked: Not until you've logged 1250.
+
+=== sig_ghost_tue
+place: Radio room, 1252 kc/s
+time: 0006
+---
+SKELETON: Cosmo plays five records and names them.
+* Back to the dial -> a2_tue_night
+
+=== sig_trawlers
+place: Radio room, 2290 kc/s
+time: 0120
+---
+SKELETON: Leigh boats chatter about reading the Lantern.
+* Back to the dial -> a2_tue_night
+
+=== sig_caravel_station
+place: Radio room, 1185 kc/s
+time: 0045
+---
+SKELETON: Radio Caravel; Stroud's own advert.
+* Back to the dial -> a2_tue_night
+
+=== sig_foreland
+place: Radio room, 1848 kc/s
+time: 0133
+---
+SKELETON: North Foreland Radio, gale warning.
+* Back to the dial -> a2_tue_night
+
+=== a2_df
+place: Control tower, roof
+time: 0150
+enter: set:df_bearing
+---
+SKELETON: The bearing points at the searchlight tower.
+* Back to the dial -> a2_tue_night
+
+=== a2_wed
+place: Gun tower G2, the mess
+time: 0800
+checkpoint
+enter: set:day_wed, var:watch=0, clear:heard_trawlers, clear:heard_caravel_station, clear:heard_foreland_mon
+---
+SKELETON: Wednesday breakfast.
+* Go out into the corridor -> a2_hub
+
+=== a2_wed_night
+place: Control tower, radio room
+time: 2340
+music: night
+checkpoint
+mechanic: dial
+data.signals: ghost_wed, forecast_wed, caravel_call
+data.goal: Log 1250 again, then keep listening on the ship band.
+---
+SKELETON: Wednesday watch.
+
+=== sig_ghost_wed
+place: Radio room, 1252 kc/s
+time: 0010
+---
+SKELETON: Cosmo weaker.
+* Back to the dial -> a2_wed_night
+
+=== sig_forecast_wed
+place: Radio room, 200 kc/s
+time: 0015
+---
+SKELETON: Forecast: gale Thursday night.
+* Back to the dial -> a2_wed_night
+
+=== sig_caravel_call
+place: Radio room, 2054 kc/s
+time: 0140
+music: tension
+---
+SKELETON: Stroud to Kittiwake: Thursday, slack water, half past one.
+* Take off the headphones -> a2_after_call
+  do: set:knows_boarding
+
+=== a2_after_call
+place: Control tower, radio room
+time: 0150
+---
+SKELETON: Who to go to.
+* Find Dorrie, as she promised -> a2_cross_dorrie
+  if: flag:dorrie_will_show
+  do: set:with_dorrie
+* Go out to G4 and the cable on your own -> a2_cross_alone
+  if: flag:df_bearing | flag:saw_rope
+* Go to your bunk and think about it in the morning -> a3_thu
+
+=== a2_cross_dorrie
+place: Gun tower G4, the cable
+time: 0230
+music: tension
+---
+SKELETON: Dorrie takes Win across.
+* Step off onto the searchlight tower -> a2_tower
+
+=== a2_cross_alone
+place: The cable
+time: 0220
+music: tension
+---
+SKELETON: Alone across the cable.
+* Go hand over hand on the rope -> a2_tower
+  do: set:hurt_hand
+* Clip your belt to the rope and go slow -> a2_tower
+
+=== a2_tower
+place: Searchlight tower
+time: 0250
+music: night
+enter: set:cosmo_found
+---
+SKELETON: Cosmo, sprained ankle, biscuit-tin transmitter.
+* Promise to bring him across before Thursday night -> a3_thu
+  do: set:promised_cosmo
+* Tell him to stay put and stay quiet -> a3_thu

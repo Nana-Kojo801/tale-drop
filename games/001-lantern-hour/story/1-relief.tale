@@ -1,0 +1,200 @@
+act: 1
+// ACT I: RELIEF. Monday 14 November 1966.
+
+=== a1_tender
+title: The Kittiwake
+place: The Kittiwake, off Shoeburyness
+time: 1420
+music: fort
+checkpoint
+---
+SKELETON: Win aboard the tender with Alfie; the fort rises out of the haze.
+* Ask Alfie about Mr Paley -> a1_alfie_paley
+  if: !flag:asked_paley
+* Read the board in the wheelhouse -> a1_wheelhouse
+  if: !flag:know_tender
+* Get your bag ready for the ladder -> a1_landing
+
+=== a1_alfie_paley
+place: The Kittiwake
+time: 1426
+---
+SKELETON: Paley kept everything in tins. Alfie waited twenty minutes on Sunday for the night man; nobody came down.
+* Leave him to the wheel -> a1_tender
+  do: set:asked_paley, set:alfie_waited_sunday
+
+=== a1_wheelhouse
+place: The Kittiwake, wheelhouse
+time: 1431
+---
+SKELETON: Board: Kittiwake work 2054. Chalk: Leigh boats 2290.
+* Back out on deck -> a1_tender
+  do: set:know_tender, set:know_trawlers
+
+=== a1_landing
+place: Bofors tower, landing stage
+time: 1450
+---
+SKELETON: The ladder; Lenny on the derrick offers to haul the bag.
+* Send the bag up on the line -> a1_ladder
+  do: set:bag_hauled, var:lenny+1
+* Carry it up yourself -> a1_ladder
+  do: set:bag_carried
+
+=== a1_ladder
+place: Bofors tower, the top of the ladder
+time: 1458
+---
+SKELETON: Gordon greets Win; says Cosmo went ashore on Sunday.
+* Say Alfie waited on Sunday and nobody came down -> a1_gordon_sunday
+  if: flag:alfie_waited_sunday
+  do: set:pressed_gordon_early, var:gordon-1
+* Say nothing -> a1_tour
+  do: set:kept_quiet
+
+=== a1_gordon_sunday
+place: Bofors tower
+time: 1459
+---
+SKELETON: Gordon: "Noted." He doesn't like it.
+* Follow him across the catwalk -> a1_tour
+
+=== a1_tour
+place: Control tower, corridor
+time: 1510
+---
+SKELETON: Gordon's two rules. The afternoon is Win's to find her feet.
+* The transmitter room -> a1_txroom
+  if: !flag:seen_txroom
+* The studio -> a1_studio
+  if: !flag:met_lenny
+* The record library, in G3 -> a1_library
+  if: !flag:seen_library
+* The mess, in G2 -> a1_mess
+  if: !flag:met_dorrie
+* Find your bunk before the night watch -> a1_bunk
+  if: flag:seen_txroom
+  locked: Gordon wants the transmitter looked at before anything else.
+
+=== a1_txroom
+place: Control tower, transmitter room
+time: 1525
+---
+SKELETON: Transmitter, Paley's notebook: spares in the magazine, combination is the number we go by. Log notes interference near 1250.
+* Back to the corridor -> a1_tour
+  do: set:seen_txroom, set:read_paley_note, set:know_ghost, set:know_sunk
+
+=== a1_studio
+place: Control tower, studio
+time: 1610
+---
+SKELETON: Lenny on air; the jingle, two-two-seven.
+* Laugh at his jokes -> a1_tour
+  do: set:met_lenny, set:heard_jingle, var:lenny+1
+* Ask him about Cosmo -> a1_tour
+  do: set:met_lenny, set:heard_jingle
+
+=== a1_library
+place: Gun tower G3, record library
+time: 1640
+---
+SKELETON: Four thousand singles, index cards giving each record's label; sign-out book with five C.D. entries dated Monday.
+* Back across the catwalk -> a1_tour
+  do: set:seen_library, set:seen_index, set:cosmo_records_missing
+
+=== a1_mess
+place: Gun tower G2, the mess
+time: 1730
+---
+SKELETON: Dorrie feeds Win.
+* Clear your plate -> a1_tour
+  do: set:met_dorrie, var:dorrie+1
+* Say you're not hungry -> a1_tour
+  do: set:met_dorrie
+
+=== a1_bunk
+place: Gun tower G1, crew quarters
+time: 1840
+---
+SKELETON: Win is given Cosmo's bunk.
+* Look the bunk over -> a1_bunk_card
+  do: add:club_card, set:searched_bunk, set:found_razor
+* Sleep until the watch -> a1_watch
+
+=== a1_bunk_card
+place: Gun tower G1, crew quarters
+time: 1852
+---
+SKELETON: Lamplighters' Club card, labels on the back. Cosmo's razor.
+* Sleep until the watch -> a1_watch
+
+=== a1_watch
+place: Control tower, radio room
+time: 2350
+music: night
+checkpoint
+mechanic: dial
+data.signals: halcyon_own, forecast_mon, ghost_mon, luxembourg, sunk_beacon
+data.goal: Log Halcyon's own signal at 1321 and the late forecast at 200.
+---
+SKELETON: Gordon hands over the receiver. Two pencilled tasks.
+
+=== sig_halcyon_own
+place: Radio room, 1321 kc/s
+time: 0004
+---
+SKELETON: Halcyon's overnight tape and the jingle.
+* Back to the dial -> a1_watch
+
+=== sig_forecast_mon
+place: Radio room, 200 kc/s
+time: 0015
+---
+SKELETON: The shipping forecast.
+* Back to the dial -> a1_watch
+
+=== sig_luxembourg
+place: Radio room, 1439 kc/s
+time: 0030
+---
+SKELETON: Radio Luxembourg.
+* Back to the dial -> a1_watch
+
+=== sig_sunk
+place: Radio room, 287 kc/s
+time: 0040
+---
+SKELETON: Sunk lightvessel beacon in Morse.
+* Back to the dial -> a1_watch
+
+=== a1_ghost
+place: Radio room, 1252 kc/s
+time: 0106
+---
+SKELETON: Cosmo Dane, live, on a frequency that shouldn't exist.
+* Wake Gordon -> a1_wake_gordon
+  do: set:woke_gordon
+* Write it in the log and keep it to yourself -> a1_log_ghost
+  do: set:logged_ghost
+
+=== a1_wake_gordon
+place: Control tower
+time: 0115
+---
+SKELETON: Gordon says it's a tape, a prank.
+* Finish the watch -> a1_catwalk
+
+=== a1_log_ghost
+place: Radio room
+time: 0112
+---
+SKELETON: Win writes it in.
+* Finish the watch -> a1_catwalk
+
+=== a1_catwalk
+place: North catwalk
+time: 0305
+---
+SKELETON: A light on the searchlight tower.
+* Go to bed -> a2_tue
+  do: set:saw_glow

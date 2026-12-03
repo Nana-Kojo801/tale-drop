@@ -229,7 +229,7 @@ Shortest path to any ending must read in at least 25 minutes (≈ 5,950 words); 
 - `story/siege.json`: the siege numbers above.
 - `story/transform.ts`: turns each dial scene's `data.signals` list into mechanic branches (`sig:<id>` → transcript scene, guarded by "not yet heard"), declares the `heard_*` flags, so the validator sees every signal as an exit.
 - Mechanic scenes: `mechanic: dial` (receiver), `mechanic: siege`, `mechanic: combo` (padlock, `data.code: 227`), `mechanic: decode` (code desk). Each exposes only branches to the story; the UI decides when to take them.
-- Variables: `gordon` (−3..3, starts 0), `lenny` (0..3, starts 1), `dorrie` (0..3, starts 1), `cosmo` (0..3, starts 0), `tue` and `wed` (watches used, 0..3), `prep` (0..4).
+- Variables: `gordon` (−3..3, starts 0), `lenny` (0..3, starts 1), `dorrie` (0..3, starts 1), `watch` (day watches used today, 0..3, reset each morning), `prep` (Thursday watches, 0..4). An earlier draft had a `cosmo` trust variable and separate `tue`/`wed` counters; neither changed any exit, so they were cut at the lock.
 
 ---
 
@@ -286,3 +286,19 @@ All generated through `@taledrop/audio` (`src/audio/music.ts`). Motifs:
 | `handover` | F Lydian | 72 | music box, detuned pad | The Quiet Hand-over |
 
 Transitions crossfade on bar lines. Sound effects: key press (bakelite click), signal lock (bell), item found (two-note chime), discovery (lantern blip), door damage (thud), repelled (iron ring), success (ident fragment), failure (falling minor third). The receiver's static and each signal's voice are live sources that follow the dial.
+
+---
+
+## Scene graph (locked)
+
+Validated with `pnpm --filter ./games/001-lantern-hour exec node ../../packages/game-kit/bin/validate.mjs . --design` before any prose: 82 scenes, every ending reachable, no softlocks or traps, about 340,000 distinct states explored.
+
+**Act I (Monday).** `a1_tender` (optional `a1_alfie_paley`, `a1_wheelhouse`) → `a1_landing` → `a1_ladder` (optional `a1_gordon_sunday`, only if Alfie mentioned Sunday) → `a1_tour` hub: `a1_txroom` (required), `a1_studio`, `a1_library`, `a1_mess` → `a1_bunk` (optional `a1_bunk_card`) → `a1_watch` (receiver: `sig_halcyon_own` and `sig_forecast_mon` first, optional `sig_luxembourg`, `sig_sunk`; then the ghost `a1_ghost` unlocks) → `a1_wake_gordon` or `a1_log_ghost` → `a1_catwalk`.
+
+**Act II (Tuesday, Wednesday).** `a2_tue` → `a2_hub`: three day watches each day from seven once-only options (`a2_galley`, `a2_lenny`, `a2_library`, `a2_bunk_search`, `a2_bofors`, `a2_ledger`, `a2_g4`) plus three Wednesday-only options unlocked by Tuesday's findings (`a2_desk` needs the ledger; `a2_letter` needs the envelope and Lenny's trust; `a2_dorrie_ask` needs the extra plate and Dorrie's trust). Six slots for ten options, so every route leaves things unseen. The decode desk (`a2_decode` → `a2_decoded`) opens on Wednesday once the card, the index and Tuesday's playlist are all in hand, and costs no watch. Tuesday night `a2_tue_night` (receiver: `sig_ghost_tue` required; `sig_trawlers`, `sig_caravel_station`, `sig_foreland`; `a2_df` with the loop) → `a2_wed` → hub → Wednesday night `a2_wed_night` (`sig_ghost_wed` → `sig_caravel_call`, the midpoint; `sig_forecast_wed` optional) → `a2_after_call`: cross with Dorrie (`a2_cross_dorrie`), cross alone (`a2_cross_alone`, needs the bearing or the rope), or go to bed. Both crossings reach `a2_tower` (Cosmo found).
+
+**Act III (Thursday).** `a3_thu`: take the money (`a3_money` → `a3_bunk_night`: stay → hand-over, or get up → `a3_late_fix` → `a3_night`), show the telegram (`a3_telegram` → `a3_gordon_turns` if Gordon's trust ≥ 1, else `a3_refuse`), or refuse (`a3_refuse`). Then `a3_prep`: four watches from eight options (timber, hose, injectors, padlock `a3_magazine`, bring Cosmo, call Alfie `a3_alfie` → `a3_alfie_talk`, Lenny, queue the records), or go to dusk early → `a3_dusk` (blackout; fit the spare valve if Gordon pulled his) → `a3_night`.
+
+**Act IV (Friday).** `a4_tug` (optional `a4_answer`) → `a4_siege` (mechanic exits `held_lantern`, `held_fleet`, `held`, `fell`) → `a4_dawn` → `e_lantern` or `e_held`; `fell` → `a4_breach`: retry (back to `a4_siege`) or let it go → `e_dead_air`. `a4_handover` → `e_handover`.
+
+**State control.** Flags that only matter inside an act are cleared when the next act begins (Act I's tour flags at `a2_tue`; Tuesday's signals at `a2_wed`; every Act II watch and clue flag at `a3_thu`; Gordon's trust and the telegram once he has been confronted). Later acts only see the handful of facts they branch on: Cosmo found, code solved, Lenny's trust, Gordon's side, and Thursday's preparations.

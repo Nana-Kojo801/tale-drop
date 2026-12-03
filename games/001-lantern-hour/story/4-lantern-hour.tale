@@ -1,0 +1,96 @@
+act: 4
+// ACT IV: THE LANTERN HOUR. Friday 18 November, 01:15 to dawn.
+
+=== a4_tug
+title: The Lantern Hour
+place: West catwalk
+time: 0115
+music: tension
+checkpoint
+---
+SKELETON: Stroud's tug; the loudhailer.
+* Answer him -> a4_answer
+* Say nothing and get to your posts -> a4_siege
+
+=== a4_answer
+place: West catwalk
+time: 0120
+---
+SKELETON: Win answers Stroud.
+* Get to your posts -> a4_siege
+
+=== a4_siege
+place: Control tower, transmitter room
+time: 0130
+music: boarding
+checkpoint
+mechanic: siege
+---
+SKELETON: The boarding.
++ held_lantern -> a4_dawn
+  if: flag:cosmo_aboard & flag:transmitter_live
+  do: set:fleet_answered, set:cosmo_on_air, set:station_survived
++ held_fleet -> a4_dawn
+  if: flag:transmitter_live
+  do: set:fleet_answered, set:station_survived
++ held -> a4_dawn
+  do: set:station_survived
++ fell -> a4_breach
+
+=== a4_breach
+place: Control tower, transmitter room
+time: 0400
+music: deadair
+---
+SKELETON: The door gives.
+* Try the night again from half past one -> a4_siege
+* Let it go -> e_dead_air
+  do: set:stroud_took_transmitter
+
+=== a4_dawn
+place: West catwalk
+time: 0640
+music: dawn
+---
+SKELETON: Dawn.
+* Watch the boats come in -> e_lantern
+  if: flag:fleet_answered & flag:cosmo_on_air
+* Watch them go -> e_held
+  if: !flag:fleet_answered | !flag:cosmo_on_air
+
+=== a4_handover
+place: Gun tower G1, crew quarters
+time: 0130
+music: handover
+---
+SKELETON: Boots on the catwalk; nobody resists.
+* Lie still -> e_handover
+
+=== e_lantern
+title: The Lantern Hour
+music: dawn
+ending: ending_lantern
+enter: set:win_stayed_on, set:fane_exposed
+---
+SKELETON: Epilogue, August 1967.
+
+=== e_held
+title: Holding the Fort
+music: held
+ending: ending_held
+---
+SKELETON: The fort held, for now.
+
+=== e_dead_air
+title: Dead Air
+music: deadair
+ending: ending_dead_air
+---
+SKELETON: Halcyon silent.
+
+=== e_handover
+title: The Quiet Hand-over
+music: handover
+ending: ending_handover
+---
+SKELETON: The Morris Minor.

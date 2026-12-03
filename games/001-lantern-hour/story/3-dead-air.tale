@@ -1,0 +1,208 @@
+act: 3
+// ACT III: DEAD AIR. Thursday 17 November.
+
+=== a3_thu
+title: Dead Air
+place: Control tower, Gordon's office
+time: 0800
+music: tension
+checkpoint
+enter: clear:done_galley, clear:done_lenny, clear:done_library, clear:done_bunk, clear:done_bofors, clear:done_ledger, clear:done_g4, clear:done_desk, clear:done_letter, clear:done_ask, clear:noticed_food, clear:saw_caravel_envelope, clear:helped_ledger, clear:dorrie_will_show, clear:df_bearing, clear:saw_rope, clear:day_wed, clear:seen_index, clear:heard_ghost_tue, clear:heard_ghost_wed, clear:heard_forecast_wed, clear:heard_caravel_call, drop:club_card, drop:loop_aerial, var:dorrie=0, var:watch=0
+---
+SKELETON: Gordon puts an envelope on the desk: fifty pounds to stay in her bunk.
+* Take the money -> a3_money
+  do: add:fifty_pounds, set:win_took_money
+* Put Fane's telegram in front of him -> a3_telegram
+  if: flag:read_telegram
+* Push the envelope back -> a3_refuse
+  do: set:gordon_against
+
+=== a3_telegram
+place: Control tower, Gordon's office
+time: 0810
+---
+SKELETON: Gordon sees what she knows.
+* Ask him who he was before Fane -> a3_gordon_turns
+  if: var:gordon>=1
+  locked: He doesn't trust you enough to hear it.
+  do: set:gordon_ally, set:transmitter_live
+* Tell him you'll stop it with or without him -> a3_refuse
+  do: set:gordon_against
+
+=== a3_gordon_turns
+place: Control tower, Gordon's office
+time: 0825
+---
+SKELETON: Gordon breaks with Fane.
+* Start the day's work -> a3_prep
+  do: clear:read_telegram, var:gordon=0
+
+=== a3_refuse
+place: Control tower, Gordon's office
+time: 0815
+---
+SKELETON: Gordon: then I'll do what I have to.
+* Start the day's work -> a3_prep
+  do: clear:read_telegram, var:gordon=0
+
+=== a3_money
+place: Gun tower G1, crew quarters
+time: 0830
+enter: clear:read_telegram, var:gordon=0
+---
+SKELETON: The envelope in her bag.
+* Lie on the bunk and let the day go by -> a3_bunk_night
+
+=== a3_bunk_night
+place: Gun tower G1, crew quarters
+time: 2340
+---
+SKELETON: The station is dark. Boots on the catwalk will come.
+* Stay in your bunk -> a4_handover
+* Get up -> a3_late_fix
+  do: set:broke_word, set:gordon_against
+
+=== a3_late_fix
+place: Bofors tower, generator room
+time: 2350
+---
+SKELETON: Win restarts the generator in a hurry.
+* Get everyone to the control tower -> a3_night
+  do: set:fixed_generator_well
+
+=== a3_prep
+place: Control tower, corridor
+time: 0900
+---
+SKELETON: Four watches until dusk.
+* Strip the bunk boards in G4 for a barricade -> a3_timber
+  if: var:prep<4 & !item:timber
+  do: var:prep+1, add:timber
+* Rig the fire hose to the west door -> a3_hose
+  if: var:prep<4 & !flag:hose_rigged
+  do: var:prep+1, set:hose_rigged
+* Bleed the generators' injectors -> a3_generator
+  if: var:prep<4 & !flag:fixed_generator_well
+  do: var:prep+1, set:fixed_generator_well
+* Try the magazine padlock -> a3_magazine
+  if: var:prep<4 & !flag:magazine_open
+  do: var:prep+1
+* Bring Cosmo across the cable -> a3_bring_cosmo
+  if: var:prep<4 & flag:cosmo_found & !flag:cosmo_aboard
+  do: var:prep+1, set:cosmo_aboard
+* Call the Kittiwake on 2054 -> a3_alfie
+  if: var:prep<4 & !flag:done_alfie
+  do: var:prep+1, set:done_alfie
+* Ask Lenny to stand with you -> a3_lenny
+  if: var:prep<4 & var:lenny>=2 & !flag:lenny_ally
+  do: var:prep+1, set:lenny_ally
+* Queue Cosmo's five records on the decks -> a3_queue
+  if: var:prep<4 & flag:code_solved & !flag:queue_ready
+  do: var:prep+1, set:queue_ready
+* Go down to the generators for the dusk check -> a3_dusk
+
+=== a3_timber
+place: Gun tower G4
+time: 1000
+---
+SKELETON: Stripping boards.
+* Carry them across -> a3_prep
+
+=== a3_hose
+place: Bofors tower
+time: 1100
+---
+SKELETON: Rigging the hose.
+* Back to the corridor -> a3_prep
+
+=== a3_generator
+place: Bofors tower, generator room
+time: 1200
+---
+SKELETON: Bleeding injectors.
+* Back to the corridor -> a3_prep
+
+=== a3_magazine
+place: Bofors tower, the magazine
+time: 1300
+mechanic: combo
+data.code: 227
+---
+SKELETON: The padlock.
++ open -> a3_magazine_open
+  do: set:magazine_open, add:spare_valve
+* Leave it -> a3_prep
+
+=== a3_magazine_open
+place: Bofors tower, the magazine
+time: 1310
+---
+SKELETON: Paley's tins; the spare valve.
+* Back to the corridor -> a3_prep
+
+=== a3_bring_cosmo
+place: The cable
+time: 1400
+---
+SKELETON: Bringing Cosmo across.
+* Into the control tower -> a3_prep
+
+=== a3_alfie
+place: Control tower, radio room
+time: 1500
+mechanic: dial
+data.signals: kittiwake_thu
+data.goal: Raise the Kittiwake on 2054.
+---
+SKELETON: Calling Alfie.
+* Give up and put the headphones down -> a3_prep
+
+=== a3_alfie_talk
+place: Radio room, 2054 kc/s
+time: 1505
+---
+SKELETON: Alfie answers.
+* Ask him, for your father's sake -> a3_alfie_end
+  do: set:alfie_turned
+* Tell him you'll report him to the harbourmaster -> a3_alfie_end
+
+=== a3_alfie_end
+place: Radio room
+time: 1515
+---
+SKELETON: Alfie goes off the air.
+* Back to the corridor -> a3_prep
+
+=== a3_lenny
+place: Control tower, studio
+time: 1600
+---
+SKELETON: Lenny agrees.
+* Back to the corridor -> a3_prep
+
+=== a3_queue
+place: Control tower, studio
+time: 1530
+---
+SKELETON: The five records queued.
+* Back to the corridor -> a3_prep
+
+=== a3_dusk
+place: Bofors tower, generator room
+time: 1640
+music: silence
+checkpoint
+---
+SKELETON: The generator dies on watered diesel. The station goes dark. The valve is gone if Gordon is against.
+* Fit Paley's spare valve -> a3_night
+  if: item:spare_valve & !flag:gordon_ally
+  do: set:transmitter_live
+* Get the lights back and wait for the night -> a3_night
+
+=== a3_night
+place: Control tower, transmitter room
+time: 2300
+music: tension
+---
+SKELETON: Everyone gathers.
+* Go out on the catwalk -> a4_tug
