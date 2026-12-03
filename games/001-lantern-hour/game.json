@@ -1,0 +1,20 @@
+{
+  "draft": true,
+  "slug": "001-lantern-hour",
+  "number": 1,
+  "title": "The Lantern Hour",
+  "tagline": "",
+  "genre": "",
+  "primaryMechanic": "",
+  "secondaryMechanic": null,
+  "tone": "",
+  "uiConcept": "",
+  "estimatedMinutes": 90,
+  "endings": [],
+  "endingTitles": {},
+  "releasedAt": "2026-12-03",
+  "sequelOf": null,
+  "readsCarryoverFrom": [],
+  "carryoverFlags": {},
+  "accent": "#000000"
+}

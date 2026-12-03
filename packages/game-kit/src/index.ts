@@ -19,3 +19,4 @@ export {
 } from './runtime.ts';
 export { createRng, hashSeed, type Rng } from './rng.ts';
 export { validateStory, formatReport, sceneWords, type ValidateOptions, type ValidationReport, type Issue, type EndingReport } from './validate.ts';
+export { libraryHref } from './web.ts';

@@ -177,3 +177,13 @@ describe('runtime', () => {
     expect([a.next(), a.next(), a.int(1, 6)]).toEqual([b.next(), b.next(), b.int(1, 6)]);
   });
 });
+
+import { libraryHref } from '../src/index.ts';
+describe('libraryHref', () => {
+  it('strips play/<slug>/ from the game base', () => {
+    expect(libraryHref('/tale-drop/play/001-x/')).toBe('/tale-drop/');
+    expect(libraryHref('/play/001-x/')).toBe('/');
+    expect(libraryHref('/play/001-x')).toBe('/');
+    expect(libraryHref('/')).toBe('/');
+  });
+});

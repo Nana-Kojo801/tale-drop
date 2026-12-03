@@ -1,0 +1,10 @@
+{
+  "extends": "$app/tsconfig",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "strict": true
+  },
+  "include": ["src", "*"],
+  "exclude": ["src/service-worker"]
+}
