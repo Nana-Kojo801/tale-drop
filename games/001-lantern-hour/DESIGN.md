@@ -224,16 +224,15 @@ Written to `taledrop:carryover` when an ending is reached.
 
 Reading speed 238 words per minute.
 
-| Act | Words (all) | Words on a typical route | Reading min (typical) | Play min incl. mechanics |
-|---|---|---|---|---|
-| I | 4,800 | 4,000 | 17 | 22 (receiver tutorial) |
-| II | 7,500 | 5,200 | 22 | 32 (two receiver watches, code) |
-| III | 4,600 | 3,000 | 13 | 17 (padlock, prep choices) |
-| IV + endings | 4,300 | 1,600 | 7 | 20 (the siege) |
-| **Total** | **21,200** | **13,800** | **59** | **~91** |
+| Act | Planned words | Final words (all) | Play min incl. mechanics (typical run) |
+|---|---|---|---|
+| I | 4,800 | 4,102 | 17 (receiver tutorial) |
+| II | 7,500 | 5,977 | 26 (two receiver watches, code) |
+| III | 4,600 | 3,913 | 13 (padlock, prep choices) |
+| IV + endings | 4,300 | 3,845 | 15 (the siege) |
+| **Total** | **21,200** | **17,837** | **~70** |
 
-Shortest path to any ending must read in at least 25 minutes (≈ 5,950 words); the hand-over route is the shortest by design and sits around 30–35 minutes because Acts I and II are mostly gated.
-
+Final validator numbers: 84 scenes; a sampled run reads about 10,200 words (57% of the story, 43 minutes of reading) and the best single run sees 71%, so a second playthrough has plenty unseen. Shortest path to each ending: hand-over 25.6 min, dead air 26.8, held 27.7, Lantern 33.7. The draft came in under the planned word count because the self-edit pass cut padding rather than adding scenes; `game.json` says 75 minutes, which is the typical run plus time spent on the dial and the siege.
 ---
 
 ## 10. Data model

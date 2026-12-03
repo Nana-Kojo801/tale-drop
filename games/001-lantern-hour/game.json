@@ -8,7 +8,7 @@
   "secondaryMechanic": "a turn-based night defence of the fort, and two puzzles: a record-label code and a combination padlock",
   "tone": "Dry, warm, salt-stained",
   "uiConcept": "The radio room at night: a lit slide-rule dial above a ruled watch log, with piano-key switches for choices",
-  "estimatedMinutes": 90,
+  "estimatedMinutes": 75,
   "endings": ["ending_lantern", "ending_held", "ending_dead_air", "ending_handover"],
   "endingTitles": {
     "ending_lantern": "The Lantern Hour",
