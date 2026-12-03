@@ -8,3 +8,4 @@ apps/shell/src/lib/generated/
 *.log
 .env
 .env.*
+apps/shell/static/covers/

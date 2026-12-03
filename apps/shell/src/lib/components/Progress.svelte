@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { readProgress, type Progress } from '#lib/progress';
   import { endingTitle, type GameEntry } from '#lib/registry';
+  import Icon from './Icon.svelte';
 
   let { game, long = false }: { game: GameEntry; long?: boolean } = $props();
   let p = $state<Progress | null>(null);
@@ -12,43 +13,32 @@
 
 {#if p?.finished}
   <span class="badge done">
-    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 5 9.5 10 3" /></svg>
-    {#if long}Finished · your ending: <em>{endingTitle(game, p.finished.ending)}</em>{:else}Finished{/if}
+    <Icon name="check" size={13} />
+    {#if long}Finished · your ending: <strong>{endingTitle(game, p.finished.ending)}</strong>{:else}Finished{/if}
   </span>
 {:else if p?.started}
-  <span class="badge">
-    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h6M6 3l3 3-3 3" /></svg>
-    In progress
-  </span>
+  <span class="badge"><span class="dot" aria-hidden="true"></span>In progress</span>
 {/if}
 
 <style>
   .badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.4rem;
     font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink);
-    border: 1px solid currentColor;
-    padding: 0.15rem 0.45rem;
-  }
-  .badge em {
-    font-family: var(--serif);
-    text-transform: none;
-    letter-spacing: 0;
-    font-size: 0.95rem;
+    font-size: 0.75rem;
+    color: var(--muted);
   }
   .done {
-    color: var(--accent-text);
+    color: var(--ink);
   }
-  svg {
-    width: 0.7rem;
-    height: 0.7rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
+  strong {
+    font-weight: 600;
+  }
+  .dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
   }
 </style>

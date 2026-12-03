@@ -145,7 +145,9 @@ export function validateStory(story: StoryData, options: ValidateOptions = {}): 
     for (const c of s.choices) {
       if (!scenes[c.to]) errors.push({ code: 'missing-scene', message: `Choice "${c.text}" goes to missing scene "${c.to}"`, where });
       checkCond(c.if, where, true);
+      checkCond(c.show, where, false);
       mention(c.if);
+      mention(c.show);
       checkEffects(c.do, where);
     }
     for (const b of s.branches) {

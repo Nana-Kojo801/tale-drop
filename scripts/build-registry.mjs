@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Reads every games/*/game.json into one registry the shell imports at build time.
 // Fails loudly on a malformed manifest so a broken game never reaches the site.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const gamesDir = join(root, 'games');
 const outFile = join(root, 'apps/shell/src/lib/generated/registry.json');
+const coversDir = join(root, 'apps/shell/static/covers');
 
 const REQUIRED = {
   slug: 'string',
@@ -76,6 +77,8 @@ for (const folder of folders.sort()) {
     carryoverFlags: m.carryoverFlags,
     accent: m.accent,
     cover: m.cover ?? null,
+    // A game may ship its own cover illustration as games/<slug>/cover.svg.
+    coverImage: existsSync(join(gamesDir, folder, 'cover.svg')) ? `covers/${m.slug}.svg` : null,
   });
 }
 
@@ -91,6 +94,11 @@ if (problems.length) {
 }
 
 games.sort((a, b) => b.number - a.number);
+rmSync(coversDir, { recursive: true, force: true });
+mkdirSync(coversDir, { recursive: true });
+for (const g of games) {
+  if (g.coverImage) copyFileSync(join(gamesDir, g.slug, 'cover.svg'), join(coversDir, `${g.slug}.svg`));
+}
 mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, JSON.stringify({ games }, null, 2) + '\n');
 console.log(`Registry: ${games.length} game(s) -> ${outFile.replace(root + '/', '')}`);

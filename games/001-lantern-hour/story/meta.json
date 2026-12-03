@@ -1,10 +1,201 @@
 {
   "title": "The Lantern Hour",
-  "start": "opening",
+  "start": "a1_tender",
   "wpm": 238,
-  "flags": {},
-  "items": {},
-  "vars": {},
-  "endings": {},
-  "puzzles": []
+  "flags": {
+    "asked_paley": "Asked Alfie about Mr Paley, the engineer Win replaces.",
+    "alfie_waited_sunday": "Alfie told Win he waited on Sunday and nobody came down the ladder.",
+    "know_trawlers": "Win knows the Leigh boats talk on 2290 kc/s.",
+    "bag_hauled": "Win sent her toolbag up on the line (Lenny hauled it).",
+    "bag_carried": "Win carried her toolbag up the ladder herself.",
+    "pressed_gordon_early": "Win contradicted Gordon about Sunday on the landing.",
+    "kept_quiet": "Win kept Alfie's remark about Sunday to herself.",
+    "seen_txroom": "Win has checked the transmitter room.",
+    "read_paley_note": "Win has read Paley's notebook (spares in the magazine; combination is the number we go by).",
+    "know_sunk": "Win knows the Sunk lightvessel beacon is on 287 kc/s.",
+    "met_lenny": "Win has met Lenny in the studio.",
+    "heard_jingle": "Win has heard the station jingle (two-two-seven).",
+    "met_dorrie": "Win has eaten in the mess and met Dorrie.",
+    "seen_library": "Win has looked into the record library.",
+    "searched_bunk": "Win has looked over Cosmo's old bunk.",
+    "found_razor": "Win found Cosmo's razor still in the bunk.",
+    "know_ghost": "Gordon's log notes interference near 1250 kc/s.",
+    "know_tender": "Win knows the tender works on 2054 kc/s.",
+    "logged_ghost": "Win wrote the ghost broadcast into the log.",
+    "woke_gordon": "Win woke Gordon about the ghost broadcast.",
+    "saw_glow": "Win saw a light on the searchlight tower on Monday night.",
+    "know_caravel": "Win knows Radio Caravel is on 253 metres (1185 kc/s).",
+    "done_galley": "Spent a watch in the galley with Dorrie.",
+    "noticed_food": "Win noticed Dorrie plating an extra meal and carrying a tin away.",
+    "done_lenny": "Spent a watch in the studio with Lenny.",
+    "done_library": "Spent a watch in the record library.",
+    "seen_index": "Win has read the library index cards, which give each record's label.",
+    "cosmo_records_missing": "Win found five records signed out to C.D. after Cosmo 'left'.",
+    "done_bunk": "Spent a watch searching Cosmo's bunk.",
+    "done_bofors": "Spent a watch in the Bofors tower.",
+    "seen_magazine": "Win has seen the magazine door and its combination padlock.",
+    "done_ledger": "Spent a watch on Gordon's ledger.",
+    "helped_ledger": "Win helped Gordon with the ledger and saw where he keeps his drawer key.",
+    "done_g4": "Spent a watch on the derelict G4 tower.",
+    "saw_rope": "Win saw new rope rigged along the old cable to the searchlight tower.",
+    "day_wed": "It is Wednesday.",
+    "saw_caravel_envelope": "Win saw Lenny pocket an envelope with Caravel's crest.",
+    "done_desk": "Win went to Gordon's desk.",
+    "forced_drawer": "Win levered Gordon's drawer open (he will know).",
+    "read_telegram": "Win has read Fane's telegram to Gordon.",
+    "done_letter": "Win asked Lenny about the letter.",
+    "lenny_letter_seen": "Lenny showed Win Caravel's job offer.",
+    "done_ask": "Win asked Dorrie straight about the extra plate.",
+    "dorrie_will_show": "Dorrie agreed to take Win across at the end of the Wednesday watch.",
+    "code_solved": "Win decoded Cosmo's record-label message.",
+    "df_bearing": "Win took a radio bearing on the ghost signal: it comes from the searchlight tower.",
+    "knows_boarding": "Win heard Stroud arrange Thursday's boarding with the Kittiwake.",
+    "with_dorrie": "Dorrie took Win across the cable.",
+    "hurt_hand": "Win burned her hand on the cable crossing.",
+    "cosmo_found": "Win found Cosmo Dane on the searchlight tower.",
+    "promised_cosmo": "Win promised to bring Cosmo across on Thursday.",
+    "gordon_against": "Gordon is going ahead with Fane's orders.",
+    "gordon_ally": "Gordon broke with Fane and stands with Win.",
+    "transmitter_live": "Halcyon's transmitter will work on the night of the boarding.",
+    "win_took_money": "Win took Gordon's fifty pounds to stay out of it.",
+    "broke_word": "Win took the money, then fought anyway.",
+    "done_timber": "Win stripped timber from G4.",
+    "done_hose": "Win rigged the fire hose.",
+    "hose_rigged": "The fire hose is rigged to the pump at the west door.",
+    "magazine_open": "Win opened the magazine.",
+    "cosmo_aboard": "Cosmo was brought across to the control tower.",
+    "done_alfie": "Win called the Kittiwake on Thursday.",
+    "alfie_turned": "Alfie stopped carrying for Stroud.",
+    "done_lenny3": "Win asked Lenny to stand with her.",
+    "lenny_ally": "Lenny will stand at a door and take the microphone.",
+    "queue_ready": "The coded records for the appeal are queued on the decks.",
+    "fixed_generator_well": "Win bled the injectors; the generator runs longer untended.",
+    "station_survived": "Radio Halcyon was still on air after the boarding.",
+    "fleet_answered": "The Leigh boats came out.",
+    "cosmo_on_air": "Cosmo spoke live during the siege.",
+    "fane_exposed": "Fane's double sale went out on air.",
+    "stroud_took_transmitter": "Stroud's men took the transmitter.",
+    "win_stayed_on": "Win signed on as Halcyon's engineer."
+  },
+  "items": {
+    "club_card": {
+      "name": "Lamplighters' Club card",
+      "desc": "A listener's membership card from Cosmo's bunk. On the back, in Cosmo's hand, a list of record labels and what they mean."
+    },
+    "loop_aerial": {
+      "name": "DF loop aerial",
+      "desc": "The R1155's direction-finding loop, out of the Bofors stores. Turn it to find where a signal comes from."
+    },
+    "timber": {
+      "name": "Bunk boards",
+      "desc": "Planks stripped from G4's old bunks and a box of four-inch nails. Enough to barricade one door."
+    },
+    "spare_valve": {
+      "name": "Spare 4-400A valve",
+      "desc": "Paley's spare final valve, wrapped in a vest inside a Peek Frean's tin."
+    },
+    "fifty_pounds": {
+      "name": "Gordon's envelope",
+      "desc": "Fifty pounds in fivers, to stay in your bunk on Thursday night."
+    },
+    "telegram": {
+      "name": "Fane's telegram",
+      "desc": "VERNON COLLECTING THURSDAY STOP OFFER NO RESISTANCE STOP INSURERS ADVISED STOP DICKIE"
+    }
+  },
+  "vars": {
+    "gordon": {
+      "initial": 0,
+      "min": -3,
+      "max": 3,
+      "desc": "How far Gordon trusts Win."
+    },
+    "lenny": {
+      "initial": 1,
+      "min": 0,
+      "max": 3,
+      "desc": "How far Lenny trusts Win."
+    },
+    "dorrie": {
+      "initial": 1,
+      "min": 0,
+      "max": 3,
+      "desc": "How far Dorrie trusts Win."
+    },
+    "cosmo": {
+      "initial": 0,
+      "min": 0,
+      "max": 3,
+      "desc": "How far Cosmo trusts Win."
+    },
+    "tue": {
+      "initial": 0,
+      "min": 0,
+      "max": 3,
+      "desc": "Day watches used on Tuesday."
+    },
+    "wed": {
+      "initial": 0,
+      "min": 0,
+      "max": 3,
+      "desc": "Day watches used on Wednesday."
+    },
+    "prep": {
+      "initial": 0,
+      "min": 0,
+      "max": 4,
+      "desc": "Watches of preparation used on Thursday."
+    }
+  },
+  "endings": {
+    "ending_lantern": {
+      "title": "The Lantern Hour",
+      "family": "triumph",
+      "summary": "The boats came, Cosmo spoke, and Halcyon stayed on the air."
+    },
+    "ending_held": {
+      "title": "Holding the Fort",
+      "family": "bittersweet",
+      "summary": "The fort held through the night, but not for long after."
+    },
+    "ending_dead_air": {
+      "title": "Dead Air",
+      "family": "loss",
+      "summary": "Stroud's men took the transmitter down the ladder."
+    },
+    "ending_handover": {
+      "title": "The Quiet Hand-over",
+      "family": "complicity",
+      "summary": "Win took the money and stayed in her bunk."
+    }
+  },
+  "puzzles": [
+    {
+      "id": "lantern_code",
+      "solution": "code_solved",
+      "clues": [
+        "sig_ghost_tue",
+        "a2_library",
+        "a1_bunk_card",
+        "a2_bunk_search",
+        "sig_trawlers"
+      ],
+      "desc": "Decode Cosmo's playlist by record label using the club card."
+    },
+    {
+      "id": "paley_padlock",
+      "solution": "magazine_open",
+      "clues": [
+        "a1_txroom",
+        "a1_studio",
+        "sig_halcyon_own",
+        "a1_alfie_paley"
+      ],
+      "desc": "Open the magazine: the combination is 227, the station's wavelength."
+    }
+  ],
+  "extra": {
+    "journal": [],
+    "hints": []
+  }
 }

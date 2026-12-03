@@ -106,6 +106,7 @@ export interface ChoiceView {
 export function visibleChoices(scene: Scene, s: LiveState): ChoiceView[] {
   const out: ChoiceView[] = [];
   for (const c of scene.choices) {
+    if (c.show && !evalCond(c.show, s)) continue;
     const ok = evalCond(c.if, s);
     if (ok) out.push({ choice: c, enabled: true });
     else if (c.locked) out.push({ choice: c, enabled: false });

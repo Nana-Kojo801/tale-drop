@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildStory, parseTale, validateStory, parseCond, evalCond, newGame, choose, visibleParagraphs, createRng, initialState } from '../src/index.ts';
+import { buildStory, parseTale, validateStory, parseCond, evalCond, newGame, choose, visibleParagraphs, visibleChoices, createRng, initialState } from '../src/index.ts';
 import type { StoryMeta } from '../src/index.ts';
 
 const loose = { minWords: 0, minScenes: 0, minEndings: 1, minShortestMinutes: 0, samples: 20 };
@@ -169,6 +169,16 @@ describe('runtime', () => {
     expect(visibleParagraphs(story.scenes.a, s).map((p) => p.text)).toEqual(['Hello.']);
     choose(story, s, story.scenes.a.choices[0]);
     expect(visibleParagraphs(story.scenes.a, s).map((p) => p.text)).toEqual(['Back again.']);
+  });
+
+  it('hides choices whose show condition fails, and shows locked ones whose show holds', () => {
+    const story = buildStory({
+      meta: meta({ flags: { a: '', b: '' } }),
+      tales: { 'a.tale': `=== a\nenter: set:a\n---\nA\n* Hidden -> win\n  if: flag:b\n  show: flag:b\n  locked: no\n* Locked -> win\n  if: flag:b\n  show: flag:a\n  locked: Need b.\n* Go -> win\n  do: set:b\n=== win\nending: win\n---\nW\n` },
+    });
+    const s = newGame(story);
+    const views = visibleChoices(story.scenes.a, s);
+    expect(views.map((v) => [v.choice.text, v.enabled])).toEqual([['Locked', false], ['Go', true]]);
   });
 
   it('seeded rng is deterministic', () => {

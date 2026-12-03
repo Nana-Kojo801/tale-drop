@@ -4,17 +4,23 @@ export interface Schedule {
   /** Milliseconds since epoch, or null while the next game is being written. */
   nextDropAt: number | null;
   cadence: string;
+  /** Optional teaser for the next game: shown beside the countdown. */
+  next: { title: string; teaser: string } | null;
 }
 
 function parse(): Schedule {
-  const r = raw as { nextDropAt: string | null; cadence?: string };
+  const r = raw as { nextDropAt: string | null; cadence?: string; next?: { title?: unknown; teaser?: unknown } | null };
   let at: number | null = null;
   if (typeof r.nextDropAt === 'string') {
     const t = Date.parse(r.nextDropAt);
     if (Number.isNaN(t)) throw new Error(`config/schedule.json: nextDropAt "${r.nextDropAt}" is not an ISO date`);
     at = t;
   }
-  return { nextDropAt: at, cadence: r.cadence ?? 'weekly' };
+  const next =
+    r.next && typeof r.next.title === 'string' && r.next.title.trim()
+      ? { title: r.next.title, teaser: typeof r.next.teaser === 'string' ? r.next.teaser : '' }
+      : null;
+  return { nextDropAt: at, cadence: r.cadence ?? 'weekly', next };
 }
 
 export const schedule = parse();

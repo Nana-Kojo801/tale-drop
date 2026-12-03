@@ -26,6 +26,7 @@ import type { Branch, Choice, Paragraph, Scene, StoryData, StoryMeta } from './t
  *     if: item:rope & !flag:cut
  *     do: set:cut, drop:rope
  *     locked: Shown disabled, with this note, when the condition fails.
+ *     show: flag:x   (only list the choice at all when this holds)
  *
  *   + branch_id -> target_scene      (mechanic exit; "-> ." or no arrow = stay)
  *     if: ...
@@ -151,7 +152,7 @@ export function parseTale(src: string, file = 'story.tale'): Scene[] {
       }
       return;
     }
-    const sub = /^\s+(if|do|locked):\s*(.*)$/.exec(line);
+    const sub = /^\s+(if|do|locked|show):\s*(.*)$/.exec(line);
     if (sub && lastOpt) {
       const [, k, v] = sub;
       try {
@@ -159,8 +160,12 @@ export function parseTale(src: string, file = 'story.tale'): Scene[] {
           lastOpt.if = parseCond(v);
           lastOpt.ifSrc = v;
         } else if (k === 'do') lastOpt.do.push(...parseEffects(v));
-        else if ('text' in lastOpt) lastOpt.locked = v;
-        else err(ln, '"locked:" only applies to choices');
+        else if (!('text' in lastOpt)) err(ln, `"${k}:" only applies to choices`);
+        else if (k === 'locked') lastOpt.locked = v;
+        else {
+          lastOpt.show = parseCond(v);
+          lastOpt.showSrc = v;
+        }
       } catch (e) {
         if (e instanceof StoryError && !e.message.startsWith(file)) err(ln, e.message);
         throw e;

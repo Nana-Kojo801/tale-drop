@@ -35,6 +35,9 @@ export interface Choice {
   do: Effect[];
   /** When set, the choice is shown disabled with this note instead of hidden. */
   locked?: string;
+  /** Optional visibility gate: when false the choice is hidden even if it has a locked note. */
+  show?: Cond;
+  showSrc?: string;
 }
 
 /**

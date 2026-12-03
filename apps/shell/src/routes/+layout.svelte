@@ -1,26 +1,27 @@
 <script lang="ts">
-  import '@fontsource-variable/newsreader/opsz.css';
-  import '@fontsource-variable/newsreader/opsz-italic.css';
-  import '@fontsource/ibm-plex-mono/latin-400.css';
-  import '@fontsource/ibm-plex-mono/latin-500.css';
+  import '@fontsource-variable/jetbrains-mono/wght.css';
+  import '@fontsource-variable/jetbrains-mono/wght-italic.css';
+  import '@fontsource-variable/inter/opsz.css';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
+  import Logo from '#lib/components/Logo.svelte';
+  import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 
   let { children } = $props();
-  const onAbout = $derived(page.route.id === '/about');
+  const route = $derived(page.route.id);
 </script>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="masthead">
-  <a class="wordmark" href={resolve('/')} aria-label="Tale Drop, home">
-    <span class="tale">Tale</span><span class="drop">Drop</span>
-  </a>
-  <nav aria-label="Site">
-    <a href={resolve('/')} aria-current={!onAbout && page.route.id === '/' ? 'page' : undefined}>Library</a>
-    <a href={resolve('/about')} aria-current={onAbout ? 'page' : undefined}>About</a>
-  </nav>
-  <p class="dek">A new text adventure on the shelf every week. Words, buttons, music, and nothing to download.</p>
+<header class="top">
+  <div class="bar">
+    <Logo />
+    <nav aria-label="Site">
+      <a href={resolve('/library')} aria-current={route === '/library' ? 'page' : undefined}>Library</a>
+      <a href={resolve('/about')} aria-current={route === '/about' ? 'page' : undefined}>About</a>
+      <ThemeToggle />
+    </nav>
+  </div>
 </header>
 
 <main id="main">
@@ -28,24 +29,43 @@
 </main>
 
 <footer class="foot">
-  <p>Your saves live in this browser only. No accounts, no tracking.</p>
-  <p class="small">Every game here is written, scored and set in type for this shelf.</p>
+  <div class="bar">
+    <p>Saves live in your browser only. No accounts, no tracking.</p>
+    <p class="mono">A new text adventure, every week.</p>
+  </div>
 </footer>
 
 <style>
   :global(:root) {
-    --paper: #f1ebdf;
-    --paper-deep: #e7dfcf;
-    --ink: #1c1915;
-    --muted: #5f574d;
-    --rule: #c9bda9;
-    --accent: #c4502c;
-    --accent-text: #a63d1c;
-    --serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-    --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-    --measure: 64ch;
-    --gutter: clamp(1.1rem, 4.5vw, 2.5rem);
+    --mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wrap: 72rem;
+    --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  }
+  :global(:root),
+  :global([data-theme='light']) {
+    --bg: #f2f2f2;
+    --card: #f8f8f8;
+    --panel: #e5e5e5;
+    --panel-hover: #dadada;
+    --ink: #111111;
+    --ink-hover: #2e2e2e;
+    --muted: #555555;
+    --line: #dddddd;
+    --line-strong: #c4c4c4;
     color-scheme: light;
+  }
+  :global([data-theme='dark']) {
+    --bg: #111111;
+    --card: #171717;
+    --panel: #1f1f1f;
+    --panel-hover: #2a2a2a;
+    --ink: #f0f0f0;
+    --ink-hover: #d6d6d6;
+    --muted: #a3a3a3;
+    --line: #262626;
+    --line-strong: #3a3a3a;
+    color-scheme: dark;
   }
   :global(*, *::before, *::after) {
     box-sizing: border-box;
@@ -56,133 +76,108 @@
   }
   :global(body) {
     margin: 0;
-    background-color: var(--paper);
-    /* faint laid-paper lines: the reading room's stationery */
-    background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(28, 25, 21, 0.018) 3px 4px);
+    background: var(--bg);
     color: var(--ink);
-    font-family: var(--serif);
-    font-size: 1.125rem;
+    font-family: var(--sans);
+    font-size: 1.0625rem;
     line-height: 1.55;
-    font-variation-settings: 'opsz' 14;
-    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
   }
   :global(a) {
     color: inherit;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
   }
   :global(:focus-visible) {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
+    border-radius: 6px;
   }
   :global(h1, h2, h3) {
-    font-weight: 500;
-    line-height: 1.1;
+    line-height: 1.15;
   }
   @media (prefers-reduced-motion: reduce) {
     :global(*, *::before, *::after) {
-      animation-duration: 0.01ms !important;
+      animation: none !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
   }
-
   .skip {
     position: absolute;
     left: -999px;
     top: 0.5rem;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 0.5rem 0.8rem;
-    font-family: var(--mono);
-    font-size: 0.85rem;
     z-index: 10;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
   }
   .skip:focus {
     left: 0.5rem;
   }
-
-  .masthead {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 0.4rem 1rem;
-    padding: 1.4rem var(--gutter) 0.9rem;
-    max-width: 72rem;
+  .bar {
+    max-width: var(--wrap);
     margin: 0 auto;
-    border-bottom: 3px double var(--ink);
+    padding: 0 var(--gutter);
   }
-  .wordmark {
-    text-decoration: none;
-    font-size: clamp(2.2rem, 9vw, 3.4rem);
-    line-height: 0.9;
-    letter-spacing: -0.02em;
-    font-variation-settings: 'opsz' 72;
+  .top {
+    border-bottom: 1px solid var(--line);
   }
-  .tale {
-    font-style: italic;
-    font-weight: 400;
-  }
-  .drop {
-    font-weight: 600;
-    margin-left: 0.08em;
-    position: relative;
-  }
-  .drop::after {
-    content: '';
-    position: absolute;
-    left: 0.05em;
-    right: 0.05em;
-    bottom: -0.06em;
-    height: 0.09em;
-    background: var(--accent);
+  .top .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.6rem;
   }
   nav {
     display: flex;
-    gap: 0.2rem;
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    align-items: center;
+    gap: 0.25rem;
   }
   nav a {
+    display: none;
     text-decoration: none;
-    padding: 0.7rem 0.45rem;
+    font-size: 0.95rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 999px;
     min-height: 44px;
-    display: inline-flex;
     align-items: center;
   }
-  nav a[aria-current='page'] {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
+  nav a:hover {
+    background: var(--panel);
   }
-  .dek {
-    grid-column: 1 / -1;
-    margin: 0.5rem 0 0;
-    font-style: italic;
-    color: var(--muted);
-    font-size: 1rem;
-    max-width: 46ch;
+  nav a[aria-current='page'] {
+    font-weight: 600;
+  }
+  @media (min-width: 600px) {
+    nav a {
+      display: inline-flex;
+    }
+    nav {
+      gap: 0.5rem;
+    }
   }
   main {
-    max-width: 72rem;
+    max-width: var(--wrap);
     margin: 0 auto;
-    padding: 0 var(--gutter) 3rem;
+    padding: 0 var(--gutter) 3.5rem;
   }
   .foot {
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 1.5rem var(--gutter) 2.5rem;
-    border-top: 1px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 0.8rem;
+    border-top: 1px solid var(--line);
     color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .foot .bar {
+    padding-top: 1.4rem;
+    padding-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
   }
   .foot p {
-    margin: 0 0 0.3rem;
+    margin: 0;
   }
-  .small {
-    font-size: 0.75rem;
+  .mono {
+    font-family: var(--mono);
+    font-size: 0.8rem;
   }
 </style>

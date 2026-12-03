@@ -1,8 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { schedule, splitDuration } from '#lib/schedule';
+  import Icon from './Icon.svelte';
 
   const at = schedule.nextDropAt;
+  const next = schedule.next;
   let now = $state<number | null>(null);
 
   onMount(() => {
@@ -14,169 +16,192 @@
 
   const left = $derived(at !== null && now !== null ? splitDuration(at - now) : null);
   const arrived = $derived(at !== null && now !== null && at - now <= 0);
+  const two = (n: number) => String(n).padStart(2, '0');
+  const units = $derived(
+    left
+      ? [
+          [two(left.days), 'Days'],
+          [two(left.hours), 'Hours'],
+          [two(left.minutes), 'Minutes'],
+          [two(left.seconds), 'Seconds'],
+        ]
+      : [
+          ['--', 'Days'],
+          ['--', 'Hours'],
+          ['--', 'Minutes'],
+          ['--', 'Seconds'],
+        ],
+  );
   const dateLabel =
     at === null
       ? ''
-      : new Date(at).toLocaleString('en-GB', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-          hour: '2-digit',
-          minute: '2-digit',
-          timeZone: 'UTC',
-          timeZoneName: 'short',
-        });
-  const two = (n: number) => String(n).padStart(2, '0');
-  // Second hand angle on the postmark, so the stamp itself keeps time.
-  const angle = $derived(left ? (60 - left.seconds) * 6 : 0);
+      : new Date(at).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' });
 </script>
 
-<section class="slip" aria-labelledby="next-heading">
-  <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
-    <defs>
-      <path id="ring" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" />
-    </defs>
-    <circle cx="60" cy="60" r="56" class="edge" />
-    <circle cx="60" cy="60" r="37" class="edge thin" />
-    <text class="ringtext"><textPath href="#ring" startOffset="0">TALE DROP · NEXT DELIVERY · {at === null ? 'IN THE WRITING' : 'WEEKLY POST'} ·</textPath></text>
-    {#if at === null}
-      <g class="nib" transform="translate(60 60)">
-        <path d="M0 -20 L9 2 L0 20 L-9 2 Z" />
-        <line x1="0" y1="-6" x2="0" y2="20" />
-        <circle cx="0" cy="-2" r="2.4" />
-      </g>
-    {:else}
-      <text x="60" y="66" class="days">{left ? left.days : '–'}</text>
-      <text x="60" y="80" class="dayslabel">{left && left.days === 1 ? 'DAY' : 'DAYS'}</text>
-      <line class="hand" x1="60" y1="60" x2="60" y2="27" transform="rotate({angle} 60 60)" />
-    {/if}
-  </svg>
-
-  <div class="words">
-    <h2 id="next-heading" class="label">Next drop</h2>
-    {#if at === null}
-      <p class="state">The next game is being written.</p>
-      <p class="note">There is no date yet, and no fake clock. When one is set, it will appear here.</p>
-    {:else if arrived}
-      <p class="state">It should be on the shelf now.</p>
-      <p class="note">Reload the page if it hasn't appeared yet.</p>
-    {:else}
-      <p class="state"><time datetime={new Date(at).toISOString()}>{dateLabel}</time></p>
-      <p class="clock" aria-live="off">
-        {#if left}
-          <span>{two(left.hours)}</span><i>h</i>
-          <span>{two(left.minutes)}</span><i>m</i>
-          <span>{two(left.seconds)}</span><i>s</i>
-        {:else}
-          <span>--</span><i>h</i> <span>--</span><i>m</i> <span>--</span><i>s</i>
-        {/if}
-      </p>
-    {/if}
+<section class="panel" aria-labelledby="next-label">
+  <div class="clock">
+    <span class="glass"><Icon name="hourglass" size={38} /></span>
+    <div>
+      <h2 id="next-label" class="label">Next adventure in</h2>
+      {#if at === null}
+        <p class="writing">Being written<span class="caret" aria-hidden="true">_</span></p>
+        <p class="sub">No date yet, and no pretend clock. It starts here when there is one.</p>
+      {:else if arrived}
+        <p class="writing">Any moment now</p>
+        <p class="sub">Reload the page if it hasn't arrived.</p>
+      {:else}
+        <p class="digits" role="timer" aria-label="Arrives {dateLabel}">
+          {#each units as [n, u], i}
+            {#if i > 0}<span class="sep" aria-hidden="true">:</span>{/if}
+            <span class="unit"><span class="n">{n}</span><span class="u">{u}</span></span>
+          {/each}
+        </p>
+      {/if}
+    </div>
+  </div>
+  <div class="teaser">
+    <span class="spark"><Icon name="spark" size={20} /></span>
+    <div>
+      {#if next}
+        <p class="t-title">{next.title}</p>
+        <p class="t-text">{next.teaser}</p>
+      {:else}
+        <p class="t-title">Title under wraps</p>
+        <p class="t-text">A new game every {schedule.cadence === 'weekly' ? 'week' : schedule.cadence}. Its name arrives with it.</p>
+      {/if}
+    </div>
   </div>
 </section>
 
 <style>
-  .slip {
+  .panel {
     display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: 1.1rem;
+    gap: 1rem;
+  }
+  .clock,
+  .teaser {
+    display: flex;
     align-items: center;
-    padding: 1.1rem 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
+    gap: 1.1rem;
+    background: var(--panel);
+    border-radius: 1.1rem;
+    padding: 1.2rem 1.3rem;
   }
-  .mark {
-    width: 6.5rem;
-    height: 6.5rem;
-    transform: rotate(-8deg);
-    color: var(--accent);
-  }
-  .edge {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-  }
-  .edge.thin {
-    stroke-width: 0.8;
-  }
-  .ringtext {
-    font-family: var(--mono);
-    font-size: 8.4px;
-    letter-spacing: 0.16em;
-    fill: currentColor;
-  }
-  .days {
-    font-family: var(--serif);
-    font-size: 30px;
-    font-weight: 500;
-    text-anchor: middle;
-    fill: var(--ink);
-    font-variant-numeric: lining-nums;
-  }
-  .dayslabel {
-    font-family: var(--mono);
-    font-size: 6.5px;
-    letter-spacing: 0.2em;
-    text-anchor: middle;
-    fill: currentColor;
-  }
-  .hand {
-    stroke: currentColor;
-    stroke-width: 1;
-    opacity: 0.5;
-  }
-  .nib path {
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 1.6;
-  }
-  .nib line {
-    stroke: var(--ink);
-    stroke-width: 1.2;
-  }
-  .nib circle {
-    fill: var(--ink);
+  .glass {
+    display: grid;
+    place-items: center;
+    width: 3rem;
   }
   .label {
     font-family: var(--mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--accent-text);
-    margin: 0 0 0.3rem;
-  }
-  .state {
-    font-size: 1.25rem;
-    line-height: 1.3;
-    margin: 0;
-    font-variation-settings: 'opsz' 30;
-  }
-  .note {
     color: var(--muted);
-    font-size: 0.95rem;
-    margin: 0.35rem 0 0;
-    max-width: 34ch;
+    margin: 0 0 0.35rem;
   }
-  .clock {
+  .digits {
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
     font-family: var(--mono);
-    font-size: 1.4rem;
-    margin: 0.3rem 0 0;
+  }
+  .unit {
+    display: grid;
+    justify-items: center;
+    min-width: 2.7rem;
+  }
+  .n {
+    font-size: 1.85rem;
+    font-weight: 500;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
   }
-  .clock i {
-    font-style: normal;
-    font-size: 0.75rem;
+  .u {
+    font-family: var(--sans);
+    font-size: 0.72rem;
     color: var(--muted);
-    margin: 0 0.5rem 0 0.1rem;
+    margin-top: 0.15rem;
   }
-  @media (min-width: 720px) {
-    .slip {
-      grid-template-columns: 8rem 1fr;
+  .sep {
+    font-size: 1.6rem;
+    line-height: 1.2;
+    padding: 0 0.15rem;
+  }
+  .writing {
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.15;
+  }
+  .caret {
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
     }
-    .mark {
-      width: 8rem;
-      height: 8rem;
+  }
+  .sub {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 34ch;
+  }
+  .spark {
+    display: grid;
+    place-items: center;
+  }
+  .teaser {
+    align-items: flex-start;
+  }
+  .t-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin: 0 0 0.15rem;
+  }
+  .t-text {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  @media (min-width: 900px) {
+    .panel {
+      grid-template-columns: auto 1fr;
+      gap: 0;
+      background: var(--panel);
+      border-radius: 1.25rem;
+      padding: 1.6rem 2rem;
+      align-items: center;
+    }
+    .clock,
+    .teaser {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    .clock {
+      padding-right: 2.5rem;
+      gap: 2rem;
+    }
+    .teaser {
+      border-left: 1.5px solid var(--line-strong);
+      padding: 0.6rem 0 0.6rem 2.5rem;
+    }
+    .n {
+      font-size: 2.4rem;
+    }
+    .unit {
+      min-width: 4.5rem;
+    }
+    .sep {
+      font-size: 2.1rem;
+      padding: 0 0.3rem;
+    }
+    .writing {
+      font-size: 2.1rem;
     }
   }
 </style>

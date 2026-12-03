@@ -1,8 +1,0 @@
-// Story data in the .tale format. See packages/game-kit/src/tale.ts for the syntax.
-act: 1
-
-=== opening
----
-The first scene of The Lantern Hour goes here once DESIGN.md is locked.
-
-* Begin -> opening

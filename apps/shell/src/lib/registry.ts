@@ -19,6 +19,8 @@ export interface GameEntry {
   carryoverFlags: Record<string, string>;
   accent: string;
   cover: { motif?: CoverMotif } | null;
+  /** Path under static/ of the game's own cover illustration, if it ships one. */
+  coverImage: string | null;
 }
 
 export type CoverMotif = 'rings' | 'tide' | 'grid' | 'bands' | 'stars';

@@ -1,0 +1,113 @@
+{
+  "ranges": {
+    "long": { "label": "LONG", "min": 150, "max": 300, "step": 1, "coarse": 10, "unit": "kc/s" },
+    "medium": { "label": "MEDIUM", "min": 500, "max": 1600, "step": 1, "coarse": 10, "unit": "kc/s" },
+    "ship": { "label": "SHIP", "min": 1600, "max": 4000, "step": 5, "coarse": 50, "unit": "kc/s" }
+  },
+  "printed": [
+    { "range": "long", "freq": 164, "name": "ALLOUIS" },
+    { "range": "long", "freq": 200, "name": "DROITWICH" },
+    { "range": "long", "freq": 245, "name": "KALUNDBORG" },
+    { "range": "medium", "freq": 567, "name": "ATHLONE" },
+    { "range": "medium", "freq": 620, "name": "BRUSSELS" },
+    { "range": "medium", "freq": 908, "name": "LONDON" },
+    { "range": "medium", "freq": 1007, "name": "HILVERSUM" },
+    { "range": "medium", "freq": 1439, "name": "LUXEMBOURG" },
+    { "range": "ship", "freq": 2182, "name": "DISTRESS" },
+    { "range": "ship", "freq": 3500, "name": "80 m AMATEUR" }
+  ],
+  "signals": {
+    "halcyon_own": {
+      "label": "Radio Halcyon, 227 m",
+      "range": "medium", "freq": 1321, "width": 6, "strength": 1,
+      "kind": "music", "voice": "ident",
+      "scene": "sig_halcyon_own",
+      "knownIf": "true"
+    },
+    "forecast_mon": {
+      "label": "BBC Light Programme, shipping forecast",
+      "range": "long", "freq": 200, "width": 3, "strength": 0.95,
+      "kind": "voice", "voice": "announcer",
+      "scene": "sig_forecast_mon",
+      "knownIf": "true"
+    },
+    "ghost_mon": {
+      "label": "Unidentified voice near 1250",
+      "range": "medium", "freq": 1252, "width": 9, "strength": 0.9,
+      "kind": "voice", "voice": "cosmo",
+      "scene": "a1_ghost",
+      "if": "flag:heard_halcyon_own & flag:heard_forecast_mon",
+      "knownIf": "flag:know_ghost"
+    },
+    "luxembourg": {
+      "label": "Radio Luxembourg, 208 m",
+      "range": "medium", "freq": 1439, "width": 5, "strength": 0.7,
+      "kind": "music", "voice": "pop",
+      "scene": "sig_luxembourg",
+      "knownIf": "true"
+    },
+    "sunk_beacon": {
+      "label": "Sunk lightvessel beacon",
+      "range": "long", "freq": 287, "width": 2, "strength": 0.8,
+      "kind": "morse", "voice": "SK",
+      "scene": "sig_sunk",
+      "knownIf": "flag:know_sunk"
+    },
+    "foreland_mon": {
+      "label": "North Foreland Radio",
+      "range": "ship", "freq": 1848, "width": 12, "strength": 0.85,
+      "kind": "voice", "voice": "coast",
+      "scene": "sig_foreland",
+      "knownIf": "false"
+    },
+    "ghost_tue": {
+      "label": "The Lantern Hour, 1250",
+      "range": "medium", "freq": 1252, "width": 7, "strength": 0.92,
+      "kind": "voice", "voice": "cosmo",
+      "scene": "sig_ghost_tue",
+      "knownIf": "true"
+    },
+    "trawlers": {
+      "label": "Leigh boats, working channel",
+      "range": "ship", "freq": 2290, "width": 14, "strength": 0.8,
+      "kind": "voice", "voice": "trawler",
+      "scene": "sig_trawlers",
+      "knownIf": "flag:know_trawlers"
+    },
+    "caravel_station": {
+      "label": "Radio Caravel, 253 m",
+      "range": "medium", "freq": 1185, "width": 6, "strength": 0.85,
+      "kind": "music", "voice": "caravel",
+      "scene": "sig_caravel_station",
+      "knownIf": "flag:know_caravel"
+    },
+    "caravel_call": {
+      "label": "Caravel to Kittiwake, 2054",
+      "range": "ship", "freq": 2054, "width": 10, "strength": 0.9,
+      "kind": "voice", "voice": "stroud",
+      "scene": "sig_caravel_call",
+      "knownIf": "true"
+    },
+    "ghost_wed": {
+      "label": "The Lantern Hour, 1250",
+      "range": "medium", "freq": 1252, "width": 7, "strength": 0.88,
+      "kind": "voice", "voice": "cosmo",
+      "scene": "sig_ghost_wed",
+      "knownIf": "true"
+    },
+    "forecast_wed": {
+      "label": "BBC Light Programme, shipping forecast",
+      "range": "long", "freq": 200, "width": 3, "strength": 0.95,
+      "kind": "voice", "voice": "announcer",
+      "scene": "sig_forecast_wed",
+      "knownIf": "true"
+    },
+    "kittiwake_thu": {
+      "label": "Kittiwake, 2054",
+      "range": "ship", "freq": 2054, "width": 10, "strength": 0.9,
+      "kind": "voice", "voice": "alfie",
+      "scene": "a3_alfie_talk",
+      "knownIf": "true"
+    }
+  }
+}

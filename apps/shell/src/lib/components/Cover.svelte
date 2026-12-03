@@ -1,10 +1,9 @@
 <script lang="ts">
+  import { asset } from '$app/paths';
   import type { CoverMotif, GameEntry } from '#lib/registry';
-  import { pad } from '#lib/registry';
 
-  let { game, size = 'md' }: { game: GameEntry; size?: 'sm' | 'md' | 'lg' } = $props();
+  let { game, eager = false }: { game: GameEntry; eager?: boolean } = $props();
 
-  // Small deterministic hash so every game gets its own composition.
   function hash(s: string) {
     let h = 2166136261;
     for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
@@ -13,81 +12,54 @@
   const motifs: CoverMotif[] = ['rings', 'tide', 'grid', 'bands', 'stars'];
   const h = $derived(hash(game.slug));
   const motif = $derived<CoverMotif>(game.cover?.motif ?? motifs[game.number % motifs.length]);
-  const cx = $derived(30 + (h % 40));
-  const cy = $derived(36 + ((h >> 8) % 30));
+  const src = $derived(game.coverImage ? asset(game.coverImage as Parameters<typeof asset>[0]) : null);
   const stars = $derived(
-    Array.from({ length: 34 }, (_, i) => {
+    Array.from({ length: 40 }, (_, i) => {
       const v = hash(game.slug + i);
-      return { x: v % 100, y: (v >> 7) % 120, r: 0.35 + ((v >> 14) % 10) / 14 };
+      return { x: v % 400, y: (v >> 7) % 300, r: 0.6 + ((v >> 14) % 10) / 6 };
     }),
   );
 </script>
 
-<svg
-  class="cover {size}"
-  viewBox="0 0 100 130"
-  role="img"
-  aria-label="Cover for No. {pad(game.number)}, {game.title}"
-  style="--accent: {game.accent}"
->
-  <rect width="100" height="130" fill="var(--accent)" />
-  <g class="motif" fill="none" stroke="var(--paper)" stroke-linecap="round">
-    {#if motif === 'rings'}
-      {#each [8, 15, 22, 29, 36, 43, 50, 57] as r, i}
-        <circle cx={cx} cy={cy} r={r} stroke-width={i % 3 === 0 ? 1.4 : 0.6} opacity={1 - i * 0.09} stroke-dasharray={i % 2 ? '1.5 2.5' : 'none'} />
-      {/each}
-      <circle cx={cx} cy={cy} r="2.6" fill="var(--paper)" stroke="none" />
-    {:else if motif === 'tide'}
-      {#each Array.from({ length: 11 }) as _, i}
-        <path d={`M-5 ${30 + i * 7} q 12.5 ${-4 - (i % 3)} 25 0 t 25 0 t 25 0 t 25 0 t 25 0`} stroke-width={i % 4 === 0 ? 1.3 : 0.6} />
-      {/each}
-    {:else if motif === 'grid'}
-      {#each Array.from({ length: 9 }) as _, i}
-        <line x1={10 + i * 10} y1="14" x2={10 + i * 10} y2="96" stroke-width="0.5" />
-        <line x1="6" y1={18 + i * 9.5} x2="94" y2={18 + i * 9.5} stroke-width="0.5" />
-      {/each}
-      <rect x={20 + (h % 5) * 10} y={27.5 + ((h >> 4) % 5) * 9.5} width="10" height="9.5" fill="var(--paper)" stroke="none" />
-    {:else if motif === 'bands'}
-      {#each Array.from({ length: 7 }) as _, i}
-        <line x1="-10" y1={20 + i * 12} x2="110" y2={i * 12 - 10} stroke-width={i === 3 ? 5 : 1} />
-      {/each}
-    {:else}
-      {#each stars as s}
-        <circle cx={s.x} cy={s.y * 0.8} r={s.r} fill="var(--paper)" stroke="none" />
-      {/each}
-    {/if}
-  </g>
-  <rect x="0" y="100" width="100" height="30" fill="var(--ink)" />
-  <text x="7" y="113" class="num">No. {pad(game.number)}</text>
-  <text x="7" y="124" class="ttl">{game.title}</text>
-</svg>
+{#if src}
+  <img class="cover" {src} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+{:else}
+  <!-- Generated grayscale art for games that don't ship their own cover.svg -->
+  <svg class="cover" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="300" fill="#2b2b2b" />
+    <g fill="none" stroke="#d9d9d9" stroke-linecap="round">
+      {#if motif === 'rings'}
+        {#each [20, 40, 60, 80, 100, 120, 140] as r, i}
+          <circle cx={120 + (h % 160)} cy={110 + ((h >> 8) % 80)} {r} stroke-width={i % 3 ? 1 : 2.5} opacity={1 - i * 0.12} />
+        {/each}
+      {:else if motif === 'tide'}
+        {#each Array.from({ length: 12 }) as _, i}
+          <path d={`M-10 ${60 + i * 20} q50 -12 100 0 t100 0 t100 0 t100 0 t100 0`} stroke-width={i % 4 ? 1 : 2.5} opacity={0.9 - i * 0.05} />
+        {/each}
+      {:else if motif === 'grid'}
+        {#each Array.from({ length: 11 }) as _, i}
+          <line x1={20 + i * 36} y1="0" x2={20 + i * 36} y2="300" stroke-width="0.8" opacity="0.6" />
+          <line x1="0" y1={10 + i * 28} x2="400" y2={10 + i * 28} stroke-width="0.8" opacity="0.6" />
+        {/each}
+      {:else if motif === 'bands'}
+        {#each Array.from({ length: 9 }) as _, i}
+          <line x1="-20" y1={40 + i * 36} x2="420" y2={i * 36 - 60} stroke-width={i === 4 ? 14 : 2} opacity="0.8" />
+        {/each}
+      {:else}
+        {#each stars as s}
+          <circle cx={s.x} cy={s.y} r={s.r} fill="#e6e6e6" stroke="none" />
+        {/each}
+      {/if}
+    </g>
+  </svg>
+{/if}
 
 <style>
   .cover {
     display: block;
     width: 100%;
-    height: auto;
-    box-shadow:
-      0 1px 0 rgba(28, 25, 21, 0.15),
-      6px 8px 0 -2px rgba(28, 25, 21, 0.12);
-  }
-  .num {
-    font-family: var(--mono);
-    font-size: 6px;
-    letter-spacing: 0.12em;
-    fill: var(--accent);
-  }
-  .ttl {
-    font-family: var(--serif);
-    font-size: 8.5px;
-    font-style: italic;
-    fill: var(--paper);
-  }
-  .sm .ttl {
-    display: none;
-  }
-  .sm .num {
-    font-size: 9px;
-    transform: translateY(6px);
+    height: 100%;
+    object-fit: cover;
+    background: #2b2b2b;
   }
 </style>

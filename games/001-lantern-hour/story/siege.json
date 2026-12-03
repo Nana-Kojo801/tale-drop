@@ -1,0 +1,26 @@
+{
+  "turns": 8,
+  "startTime": "0130",
+  "minutesPerTurn": 30,
+  "boarders": { "men": 7, "menIfAlfieTurned": 5, "morale": 9 },
+  "doors": {
+    "west": { "label": "West door", "opensOnTurn": 1 },
+    "north": { "label": "North door", "opensOnTurn": 1 },
+    "hatch": { "label": "Roof hatch", "opensOnTurn": 3 }
+  },
+  "breachAt": 3,
+  "heavyMargin": 3,
+  "routMargin": 2,
+  "barricade": { "door": "west", "bonus": 2 },
+  "hose": { "door": "west", "bonus": 3 },
+  "generator": { "tendEvery": 2, "tendEveryIfBled": 3 },
+  "appeal": { "needed": 4, "neededIfQueued": 3, "fleetTurns": 3, "fleetTurnsIfAlfie": 2 },
+  "firstTurn": { "door": "west", "men": 3 },
+  "crew": {
+    "win": { "name": "Win", "strength": 2, "voice": 1 },
+    "dorrie": { "name": "Dorrie", "strength": 2, "voice": 0 },
+    "lenny": { "name": "Lenny", "strength": 1, "voice": 2, "needs": "lenny_ally" },
+    "gordon": { "name": "Gordon", "strength": 2, "voice": 0, "needs": "gordon_ally" },
+    "cosmo": { "name": "Cosmo", "strength": 0, "voice": 3, "needs": "cosmo_aboard" }
+  }
+}

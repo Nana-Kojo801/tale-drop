@@ -89,7 +89,8 @@ tale-drop/
 ## 6. The shell (public site)
 
 ### Pages
-- **Home.** The newest drop as a featured block, the countdown to the next drop, and the library below.
+- **Home.** Hero with the newest drop's cover, the countdown to the next drop, and up to three featured games.
+- **Library** at `/library`. Every game, newest first.
 - **Game page** at `/games/<slug>`. Title, tagline, genre, estimated playtime, cover, a Play button (or Continue if a save exists), and if the player has finished it, the ending they got.
 - **About.** Short: what Tale Drop is, how saves work (in your browser only), how often games drop.
 
@@ -99,20 +100,22 @@ Reads `config/schedule.json`:
 ```json
 {
   "nextDropAt": null,
-  "cadence": "weekly"
+  "cadence": "weekly",
+  "next": null
 }
 ```
 
 - If `nextDropAt` is an ISO date, show a live countdown to it.
-- If it is `null`, show a calm "Next drop is being written" state. No fake timers.
+- If it is `null`, show a calm "Being written" state. No fake timers.
+- `next` is optional: `{ "title": "…", "teaser": "…" }` shows the upcoming game's name beside the countdown. `null` shows "Title under wraps".
 - The site is static, so the date is baked in at build time. Changing it means committing and pushing, which redeploys automatically. The countdown itself ticks in the browser.
 - The weekly schedule is paused until the owner has judged Game 001 to be good enough. So `null` is the default at launch.
 
 ### Library
-A grid or list of every game from the registry, newest first, each with its number, title, tagline, genre, playtime and a cover generated from CSS or SVG (no stock images). Show a small badge for games the visitor has started or finished, read from local save data.
+A grid or list of every game from the registry, newest first, each with its number, title, tagline, genre, playtime and a cover: the game's own `cover.svg` if it ships one (copied by the registry build), otherwise one generated from SVG (no stock images). Show a small badge for games the visitor has started or finished, read from local save data.
 
 ### Design direction for the shell
-Think of it as a quiet reading room that receives a delivery every week. Tactile, editorial, a little bit of mystery. Avoid: purple-to-blue gradients, glassmorphism cards, centered hero on a blank background, system-font-only typography, emoji as icons. Pick a real type pairing, a limited palette with one strong accent, and give the countdown some personality. The shell should feel like a place, not a template.
+Set by the owner's mockup (December 2026), which replaces the earlier "reading room" direction. Monochrome, light by default with a dark theme behind a round moon/sun toggle. A black rounded-square `>_` mark beside a monospace "Tale Drop" wordmark. Hero: "Text Adventures. Like *Never* Before." in bold monospace with "Never" in italic, a short line of grey body text, a black pill "Browse Adventures →" and a large rounded illustration on the right (the latest game's cover). Below it a rounded grey countdown panel: hourglass icon, "NEXT ADVENTURE IN", DD : HH : MM : SS with small labels, a vertical divider, then a sparkle icon with the next title and teaser. Then "Featured Adventures" with a hairline rule and "View all →", and cards with a grayscale thumbnail, title, tagline and a "▶ Play" pill. On phones everything stacks: countdown and teaser become two separate rounded cards and game cards become rows with a round play button. Monospace (JetBrains Mono) for display and labels, Inter for body text. No colour accent in the shell; the games bring the colour.
 
 ### Behavior
 - Mobile first (design at 390px wide), fully usable on desktop.
