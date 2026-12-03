@@ -1,0 +1,23 @@
+{
+  "name": "@taledrop/game-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Story types, the .tale story format, a small runtime, seeded RNG and the story validator for Tale Drop games. Logic only.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node-loader.ts"
+  },
+  "bin": {
+    "taledrop-validate": "./bin/validate.mjs"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

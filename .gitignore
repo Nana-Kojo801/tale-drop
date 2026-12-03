@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.svelte-kit/
+apps/shell/build/
+apps/shell/static/play/
+apps/shell/src/lib/generated/
+.DS_Store
+*.log
+.env
+.env.*

@@ -1,0 +1,20 @@
+{
+  "name": "tale-drop",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.17"
+  },
+  "scripts": {
+    "dev": "node scripts/build-registry.mjs && pnpm --filter @taledrop/shell dev",
+    "build": "node scripts/build-games.mjs && node scripts/build-registry.mjs && pnpm --filter @taledrop/shell build",
+    "validate": "pnpm -r --if-present validate",
+    "test": "pnpm -r --if-present test",
+    "new-game": "node scripts/new-game.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@taledrop/audio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Small Web Audio engine for Tale Drop: lookahead scheduling, synth voices, layered stems, bar-aligned crossfades, limiter. Logic only; games compose their own music.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
