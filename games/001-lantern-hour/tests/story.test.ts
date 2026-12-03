@@ -80,5 +80,7 @@ describe('001-lantern-hour story', () => {
       .flatMap((sc) => [...sc.paras.map((p) => p.text), ...sc.choices.map((c) => c.text)])
       .join('\n');
     expect(all).not.toMatch(/SKELETON|TODO|TBD|lorem|—/i);
+    // Conditions only work at the start of a paragraph; anywhere else they'd be printed.
+    expect(all).not.toMatch(/\[(if |first\]|again\])/);
   });
 });

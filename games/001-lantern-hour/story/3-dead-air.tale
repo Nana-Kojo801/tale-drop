@@ -306,7 +306,9 @@ Lenny is on the air, and he's terrible. He's talking too fast, over the ends of 
 
 You wait for a record and tell him. All of it: Stroud, the ladder, half past one, Fane selling twice. He listens with his hands flat on the desk.
 
-"I know," he says. "I've known since Monday. Caravel told me to stay in the library tonight and lock the door, and there'd be a job for me Friday." [if flag:lenny_letter_seen] He takes out the letter, Stroud's forty pounds a week, and looks at it, and folds it into a paper boat, very carefully, and puts it in the wastepaper basket.
+"I know," he says. "I've known since Monday. Caravel told me to stay in the library tonight and lock the door, and there'd be a job for me Friday."
+
+[if flag:lenny_letter_seen] He takes out the letter, Stroud's forty pounds a week, and looks at it, and folds it into a paper boat, very carefully, and puts it in the wastepaper basket.
 
 "I can't fight, Win. I'm a coward. You know I'm a coward." He looks at the microphone. "But I can talk. I can talk like nobody on this fort. If you need somebody to hold a door, I'm useless. If you need somebody to talk the Thames Estuary out of bed at two in the morning, I'm your man." He swallows. "I'll do both. Badly. Don't tell my mother."
 
@@ -374,7 +376,9 @@ By eleven, everyone who's going to be in the transmitter room is there. Dorrie, 
 
 [if flag:cosmo_aboard] Cosmo, on a chair by the microphone with his bad foot up on a crate of records, clearing his throat every few minutes as if he were about to go on.
 
-[if item:timber] The west door is boarded from inside with G4's planks, cross-braced, two layers. [if flag:hose_rigged] The hose lies along the floor to its branchpipe at the doorway, fat and hissing with pressure.
+[if item:timber] The west door is boarded from inside with G4's planks, cross-braced, two layers.
+
+[if flag:hose_rigged] The hose lies along the floor to its branchpipe at the doorway, fat and hissing with pressure.
 
 At ten past one, through the rain on the west porthole, you see lights on the water to the north: masthead and sidelights, a tug's high white lamps, moving down on the fort through the dark.
 

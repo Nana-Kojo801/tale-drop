@@ -10,7 +10,11 @@ checkpoint
 ---
 The wind takes your breath the moment you open the west door. You hold the rail with both hands and look down. Sixty feet below, the sea is black and white and going round the legs like water round a plughole, and the tug is coming down on it out of the north with her searchlight on.
 
-She's the Caravel's tug, the Vigilant, a squat black thing with a red band on her funnel. [if !flag:alfie_turned] Tucked under her quarter, small and familiar, the Kittiwake, with her navigation lights out and Alfie's shape in the wheelhouse. You know that wheelhouse. You sat in it on Monday with a mug of his tea. [if flag:alfie_turned] Behind her, where the Kittiwake should be, there's nothing but the dark. Stroud's men are in the tug's workboat instead, a big open launch rolling like a barrel, and they're having trouble keeping it under the Bofors leg.
+She's the Caravel's tug, the Vigilant, a squat black thing with a red band on her funnel.
+
+[if !flag:alfie_turned] Tucked under her quarter, small and familiar, the Kittiwake, with her navigation lights out and Alfie's shape in the wheelhouse. You know that wheelhouse. You sat in it on Monday with a mug of his tea.
+
+[if flag:alfie_turned] Behind her, where the Kittiwake should be, there's nothing but the dark. Stroud's men are in the tug's workboat instead, a big open launch rolling like a barrel, and they're having trouble keeping it under the Bofors leg.
 
 The searchlight swings up the leg, along the catwalk, and stops on you. It's like being looked at by God, if God were a two-thousand-watt carbon arc. You put your hand over your eyes.
 
@@ -52,7 +56,11 @@ Slack water. The sea goes flat and oily round the legs, and the workboat comes i
 
 You have eight half-hours until the flood makes the leg too dangerous to lie against. Three ways into the transmitter room: the west door off the Bofors catwalk, where they'll come first; the north door from G1, once they've worked round; and the roof hatch, if anyone's mad enough to climb. You have the people in this room, and whatever you did with the day.
 
-[if flag:transmitter_live] The transmitter is live. Every half-hour somebody spends at the microphone is a half-hour of the appeal going out to the estuary. [if flag:queue_ready] Cosmo's five records are cued. The Leigh kitchens will understand it faster. [if !flag:transmitter_live] The transmitter is dead. Nobody is coming. You hold until they give up, or until the tide turns.
+[if flag:transmitter_live] The transmitter is live. Every half-hour somebody spends at the microphone is a half-hour of the appeal going out to the estuary.
+
+[if flag:transmitter_live & flag:queue_ready] Cosmo's five records are cued. The Leigh kitchens will understand it faster.
+
+[if !flag:transmitter_live] The transmitter is dead. Nobody is coming. You hold until they give up, or until the tide turns.
 
 Put people where they're needed, half an hour at a time.
 
@@ -136,7 +144,9 @@ You think about your father. You think about him at the bench in the shop on Elm
 
 He would never have taken fifty pounds to lie still. You know that. You also know he never had fifty pounds in his life, and you're tired of being the daughter of a man everybody loved and nobody paid.
 
-At dawn the Kittiwake comes alongside the leg, and Alfie, who doesn't look at you, takes you ashore with your toolbag and the envelope and the others. Nobody talks on the way. Dorrie sits in the stern with her back to you. Lenny looks at his hands. Cosmo, you think. Somebody should tell somebody about Cosmo. [if flag:cosmo_found] You tell Alfie, at the harbour wall, about the searchlight tower. He nods once and goes back out. You find out later that he brought Cosmo in himself that afternoon, and that Cosmo never said who had left him there.
+At dawn the Kittiwake comes alongside the leg, and Alfie, who doesn't look at you, takes you ashore with your toolbag and the envelope and the others. Nobody talks on the way. Dorrie sits in the stern with her back to you. Lenny looks at his hands. Cosmo, you think. Somebody should tell somebody about Cosmo.
+
+[if flag:cosmo_found] You tell Alfie, at the harbour wall, about the searchlight tower. He nods once and goes back out. You find out later that he brought Cosmo in himself that afternoon, and that Cosmo never said who had left him there.
 
 * Walk up the hill from the harbour -> e_handover
 
@@ -150,13 +160,25 @@ Monday, 14 August 1967. The last night.
 
 At midnight the Marine Broadcasting Offences Act comes into force, and every station on every fort and ship around the coast of Britain becomes a crime. Most of them have already gone. Radio Caravel went in July, quietly, the night Vernon Stroud's company was wound up, and the Caravel is a rusty shape on a sandbank now with gulls in her aerial.
 
-Radio Halcyon is still on the air. It has been on the air every day since the night of the boats. [if flag:fane_exposed] Dickie Fane is on bail in Chelmsford, awaiting trial for conspiracy to defraud Lloyd's of London, which surprised nobody on the fort and delighted everyone. The station was sold, in the end, for a pound, to a company called the Lamplighters' Trust, whose shareholders are three hundred and twelve people in Leigh, Southend, Canvey and Whitstable, every one of them with a card on their mantelpiece.
+Radio Halcyon is still on the air. It has been on the air every day since the night of the boats.
 
-You're the chief engineer. You have been since November. You have an assistant, a boy from Westcliff called Terry who's frightened of the catwalks and very good with a soldering iron, and you've rebuilt every stage of the transmitter with your own hands and Paley's tins. [if flag:gordon_ally] Gordon still keeps the log. He has kept it every night in his own capitals, and tonight, as you watch, he writes at the top of a fresh page FINAL WATCH, and underlines it twice, and doesn't say anything for some time.
+[if flag:fane_exposed] Dickie Fane is on bail in Chelmsford, awaiting trial for conspiracy to defraud Lloyd's of London, which surprised nobody on the fort and delighted everyone. The station was sold, in the end, for a pound, to a company called the Lamplighters' Trust, whose shareholders are three hundred and twelve people in Leigh, Southend, Canvey and Whitstable, every one of them with a card on their mantelpiece.
 
-Cosmo is doing the last show. He's been doing the late show since November, and he's the most famous voice in the Thames Estuary, and he still stands up to do it, in his camel-hair scarf, with the window open so he can see the lights on the water. [if flag:lenny_ally] Lenny is doing the breakfast show on Radio London from a studio in Curzon Street, legally, and rang up this afternoon to cry down the line for ten minutes. [if !flag:lenny_ally] Lenny went to Caravel in December and was off the air by spring. Somebody saw him selling encyclopaedias in Romford.
+You're the chief engineer. You have been since November. You have an assistant, a boy from Westcliff called Terry who's frightened of the catwalks and very good with a soldering iron, and you've rebuilt every stage of the transmitter with your own hands and Paley's tins.
 
-At eleven the boats start to come. You see them first as lamps, low on the water to the north, then more and more of them, until there's a ring of lights all round the fort, the way there was that morning. Cockle boats, bawleys, cabin cruisers, a lifeboat, the Thames barge with her red sails lit from below. [if flag:alfie_turned] The Kittiwake, with her new Gardner engine running sweet, and Alfie on deck with his cap off. [if !flag:alfie_turned] Somebody tells you that Alfie sold the Kittiwake in March and moved to his sister's in Clacton. Nobody has heard from him since.
+[if flag:gordon_ally] Gordon still keeps the log. He has kept it every night in his own capitals, and tonight, as you watch, he writes at the top of a fresh page FINAL WATCH, and underlines it twice, and doesn't say anything for some time.
+
+Cosmo is doing the last show. He's been doing the late show since November, and he's the most famous voice in the Thames Estuary, and he still stands up to do it, in his camel-hair scarf, with the window open so he can see the lights on the water.
+
+[if flag:lenny_ally] Lenny is doing the breakfast show on Radio London from a studio in Curzon Street, legally, and rang up this afternoon to cry down the line for ten minutes.
+
+[if !flag:lenny_ally] Lenny went to Caravel in December and was off the air by spring. Somebody saw him selling encyclopaedias in Romford.
+
+At eleven the boats start to come. You see them first as lamps, low on the water to the north, then more and more of them, until there's a ring of lights all round the fort, the way there was that morning. Cockle boats, bawleys, cabin cruisers, a lifeboat, the Thames barge with her red sails lit from below.
+
+[if flag:alfie_turned] The Kittiwake, with her new Gardner engine running sweet, and Alfie on deck with his cap off.
+
+[if !flag:alfie_turned] Somebody tells you that Alfie sold the Kittiwake in March and moved to his sister's in Clacton. Nobody has heard from him since.
 
 At five to midnight Cosmo plays the Hollow Pines, and the Merriweathers, and then, last of all, a record nobody has heard before, because you made it on Tuesday in the studio with Dorrie and Terry and forty people from the Lamplighters' Trust crammed into the mess: the station jingle, sung by everybody, out of tune. "Halcyon, two-two-seven." Then Cosmo says goodnight.
 
@@ -173,9 +195,19 @@ ending: ending_held
 ---
 The Kittiwake comes out on Saturday with the post, the fuel, the papers and a new man from Fane Marine in a camel coat that isn't Cosmo's, who looks at the scarred west door and the smashed porthole and the blood on the catwalk that turns out to be Dorrie's tomato sauce, and asks nobody in particular what the hell happened.
 
-Nothing happened, Gordon tells him. [if flag:gordon_ally] A dispute over property. Resolved. Noted. [if !flag:gordon_ally] He says it without looking at you, and goes back into his office, and you don't see him again before the boat leaves.
+Nothing happened, Gordon tells him.
 
-Radio Halcyon held. Nobody else knows it. [if !flag:transmitter_live] Not a word of that night went out on the air; the estuary slept through it, and the papers on Saturday are full of a strike at Fords and a Cabinet reshuffle. [if flag:transmitter_live & !flag:fleet_answered] The appeal went out, but too late or too thin, and the few boats that put out turned back in the gale, and nobody ashore believes what they half heard at three in the morning on a pirate station. [if flag:fleet_answered & !flag:cosmo_on_air] The boats came, and stood off the fort until dawn, and went home with nobody quite sure what they'd seen. Without a voice they knew to hold them, they went home to their wives and their beds, and by Monday it was a story told in pubs and nowhere else.
+[if flag:gordon_ally] "A dispute over property," he adds. "Resolved. Noted."
+
+[if !flag:gordon_ally] He says it without looking at you, and goes back into his office, and you don't see him again before the boat leaves.
+
+Radio Halcyon held. Nobody else knows it.
+
+[if !flag:transmitter_live] Not a word of that night went out on the air; the estuary slept through it, and the papers on Saturday are full of a strike at Fords and a Cabinet reshuffle.
+
+[if flag:transmitter_live & !flag:fleet_answered] The appeal went out, but too late or too thin, and the few boats that put out turned back in the gale, and nobody ashore believes what they half heard at three in the morning on a pirate station.
+
+[if flag:fleet_answered & !flag:cosmo_on_air] The boats came, and stood off the fort until dawn, and went home with nobody quite sure what they'd seen. Without a voice they knew to hold them, they went home to their wives and their beds, and by Monday it was a story told in pubs and nowhere else.
 
 The station is still Dickie Fane's. He comes out himself on the Tuesday, a small man with a sun-lamp tan, and shakes your hand and tells you you're a splendid girl and gives you a five-pound bonus, and on the Wednesday he puts the station back on the market. The insurers, you hear, have started asking questions. There will be another Thursday. There will be another tug.
 
@@ -200,11 +232,19 @@ On Saturday Radio Caravel announces, in a jingle that cost a good deal more than
 
 He pursues it. He gets eleven thousand pounds.
 
-[if flag:gordon_ally] Gordon goes back to sea in the spring, as a radio officer on a Union-Castle boat to the Cape. He sends you a postcard from Las Palmas that says, in capitals, WE DIDN'T LET THEM IN. NOTED. [if !flag:gordon_ally] Gordon gets a job with Radio Caravel in December, keeping the log on the Caravel herself. You hear his name read out on air once, at Christmas, in a list of staff wishing listeners a merry one.
+[if flag:gordon_ally] Gordon goes back to sea in the spring, as a radio officer on a Union-Castle boat to the Cape. He sends you a postcard from Las Palmas that says, in capitals, WE DIDN'T LET THEM IN. NOTED.
 
-[if flag:lenny_ally] Lenny, who held a door with his eyes shut for three hours, never gets another job on the radio. He drives a van for Ekco in Southend and talks to the customers until they buy something to make him stop. [if !flag:lenny_ally] Lenny takes the job on the Caravel, at forty pounds a week, and is very good at it.
+[if !flag:gordon_ally] Gordon gets a job with Radio Caravel in December, keeping the log on the Caravel herself. You hear his name read out on air once, at Christmas, in a list of staff wishing listeners a merry one.
 
-[if flag:cosmo_aboard] Cosmo gets as far as the harbour wall and sits down on it and says, "Well, that's that, then," and limps off up the hill, and in February you hear him on 227 metres in the middle of the night with the biscuit-tin transmitter, saying, very faintly, "This is Radio Halcyon. We're not dead. We're resting." [if !flag:cosmo_aboard & flag:cosmo_found] The lifeboat brings Cosmo in from the searchlight tower on the Saturday. He's in Southend Hospital for a week with pneumonia, and when he comes out he doesn't want to talk about it. [if !flag:cosmo_found] Nobody finds Cosmo Dane. You think about the searchlight tower for the rest of your life.
+[if flag:lenny_ally] Lenny, who held a door with his eyes shut for three hours, never gets another job on the radio. He drives a van for Ekco in Southend and talks to the customers until they buy something to make him stop.
+
+[if !flag:lenny_ally] Lenny takes the job on the Caravel, at forty pounds a week, and is very good at it.
+
+[if flag:cosmo_aboard] Cosmo gets as far as the harbour wall and sits down on it and says, "Well, that's that, then," and limps off up the hill, and in February you hear him on 227 metres in the middle of the night with the biscuit-tin transmitter, saying, very faintly, "This is Radio Halcyon. We're not dead. We're resting."
+
+[if !flag:cosmo_aboard & flag:cosmo_found] The lifeboat brings Cosmo in from the searchlight tower on the Saturday. He's in Southend Hospital for a week with pneumonia, and when he comes out he doesn't want to talk about it.
+
+[if !flag:cosmo_found] Nobody finds Cosmo Dane. You think about the searchlight tower for the rest of your life.
 
 The fort stands in the estuary for years after, rusting, with gulls in the aerial. You can see it from the end of the pier on a clear day. You go and look at it, sometimes. You don't know why.
 
@@ -223,7 +263,9 @@ Radio Halcyon is off the air. It has been since that Friday. Mr Fane told the Ev
 
 Radio Caravel is on 227 metres now. Lenny reads the news on it at eight, nine and ten. You don't listen.
 
-[if flag:cosmo_found] Cosmo Dane is in a flat in Westcliff with his ankle in plaster, and he writes you one letter. You keep it in the glove compartment and don't open it until Easter. It says: I don't blame you. I'd have taken the fifty quid. I'd have taken it in a heartbeat. I just thought you were better than me. Cosmo. [if !flag:cosmo_found] Nobody ever finds Cosmo Dane. A cockler picks up a camel-hair scarf on the sands at Shoebury in January. The papers make a paragraph of it. You don't read it.
+[if flag:cosmo_found] Cosmo Dane is in a flat in Westcliff with his ankle in plaster, and he writes you one letter. You keep it in the glove compartment and don't open it until Easter. It says: I don't blame you. I'd have taken the fifty quid. I'd have taken it in a heartbeat. I just thought you were better than me. Cosmo.
+
+[if !flag:cosmo_found] Nobody ever finds Cosmo Dane. A cockler picks up a camel-hair scarf on the sands at Shoebury in January. The papers make a paragraph of it. You don't read it.
 
 You get a job in Chelmsford, at Marconi, in the test department, because you're the best they've ever interviewed and they tell you so. You're good at it. You're paid properly, every Friday, in a brown envelope with your name typed on it. On Fridays you think about your father, and the drawer full of IOUs, and how nobody ever paid him.
 

@@ -23,6 +23,8 @@ BASE_PATH=/tale-drop pnpm build
 node scripts/serve.mjs --base /tale-drop     # http://localhost:4173/tale-drop/
 node scripts/check-links.mjs http://localhost:4173/tale-drop/
 node scripts/check-site.mjs http://localhost:4173/tale-drop/
+# Play Game 001 to all four endings in a real browser (needs the server above):
+node games/001-lantern-hour/e2e/playthrough.ts http://localhost:4173/tale-drop/play/001-lantern-hour/
 ```
 
 ## Layout

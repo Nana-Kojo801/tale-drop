@@ -27,7 +27,7 @@ At the start you are hired help with a soldering iron, a stranger to everyone on
 
 ## Standalone or sequel
 
-Standalone. It records eleven carryover flags designed for a part two set in August 1967, when the Marine Offences Act comes into force and every pirate on the forts has to decide whether to switch off or sail for international waters. Who is still aboard, who owes whom, whether the boats came, and whether the listeners know Cosmo Dane is alive are all things a sequel can read.
+Standalone. It records eleven carryover flags designed for a part two set after August 1967, when the Marine Offences Act has closed the forts and the people who worked on them have to decide what they are without a transmitter (the Lantern ending shows Halcyon's last night, so the sequel starts on the morning after). Who is still aboard, who owes whom, whether the boats came, and whether the listeners know Cosmo Dane is alive are all things a sequel can read.
 
 ## Length target
 
