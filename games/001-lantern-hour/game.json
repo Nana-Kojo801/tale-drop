@@ -1,20 +1,36 @@
 {
-  "draft": true,
   "slug": "001-lantern-hour",
   "number": 1,
   "title": "The Lantern Hour",
-  "tagline": "",
-  "genre": "",
-  "primaryMechanic": "",
-  "secondaryMechanic": null,
-  "tone": "",
-  "uiConcept": "",
+  "tagline": "November 1966. A pirate radio fort in the Thames Estuary, a missing disc jockey, and four days until somebody comes up the ladder.",
+  "genre": "Mystery and siege",
+  "primaryMechanic": "Tuning an ex-RAF receiver by hand to find stations, ship-to-shore calls and a broadcast that shouldn't exist",
+  "secondaryMechanic": "A turn-based night defence of the fort, with puzzles: a record-label code and a combination padlock",
+  "tone": "Dry, warm, salt-stained",
+  "uiConcept": "The radio room at night: a lit slide-rule dial above a ruled watch log, with piano-key switches for choices",
   "estimatedMinutes": 90,
-  "endings": [],
-  "endingTitles": {},
+  "endings": ["ending_lantern", "ending_held", "ending_dead_air", "ending_handover"],
+  "endingTitles": {
+    "ending_lantern": "The Lantern Hour",
+    "ending_held": "Holding the Fort",
+    "ending_dead_air": "Dead Air",
+    "ending_handover": "The Quiet Hand-over"
+  },
   "releasedAt": "2026-12-03",
   "sequelOf": null,
   "readsCarryoverFrom": [],
-  "carryoverFlags": {},
-  "accent": "#000000"
+  "carryoverFlags": {
+    "station_survived": "Radio Halcyon was still on the air after the night of the boarding.",
+    "stroud_took_transmitter": "Stroud's men took Halcyon's transmitter, and the station went silent.",
+    "cosmo_found": "Win found Cosmo Dane hiding on the cut-off searchlight tower.",
+    "cosmo_on_air": "Cosmo spoke live during the siege, so his listeners know he is alive.",
+    "fleet_answered": "The Leigh boats answered the appeal and came out to the fort.",
+    "fane_exposed": "Dickie Fane's double sale, to Stroud and to his insurers, became public.",
+    "gordon_stood_with_win": "Gordon Teague broke with Fane and stood with Win on the night.",
+    "alfie_turned": "Alfie Rudd stopped carrying for Stroud and went round the Leigh boats instead.",
+    "win_took_money": "Win accepted Gordon's fifty pounds to stay in her bunk.",
+    "lantern_code_known": "Win can read Cosmo's record-label code.",
+    "win_stayed_on": "Win stayed on as Halcyon's engineer after the night."
+  },
+  "accent": "#f2ad3a"
 }

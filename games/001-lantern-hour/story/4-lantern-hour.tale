@@ -35,7 +35,7 @@ The searchlight wavers. For a moment there's nothing from the tug but wind.
 
 "That's very interesting, Miss Askew," the loudhailer says at last. "It changes nothing. Mr Fane's arrangements with his insurers are Mr Fane's business. My arrangements are with the transmitter. I'm going to give you until slack water. Then I'm coming up."
 
-[if flag:gordon_ally] Behind you, Gordon says, quietly, "Well said, Askew. Noted," and goes to the north door with his boathook.
+[if flag:gordon_ally] Behind you, Gordon says, quietly, "Well said, Askew," and goes to the north door with his boathook.
 
 [if !flag:gordon_ally] Behind you, nobody says anything. Dorrie squeezes your elbow once, hard, and goes to the west door with her rolling pin.
 
@@ -104,7 +104,7 @@ Dawn comes up grey and enormous over the Kentish shore, and the gale blows itsel
 
 [if flag:alfie_turned] In the middle of the ring of boats you see the Kittiwake, stubby and blue, with a lamp in her wheelhouse and Alfie on deck in his cap. He doesn't wave either. He lifts one hand off the rail, about an inch. It's enough.
 
-[if flag:gordon_ally] Gordon comes out onto the catwalk beside you with two mugs of tea and gives you one. He's got a cut over his eye that Dorrie's dressed with lint and a lot of sticking plaster. He looks out at the water for a long time. "Twenty years," he says. "Never a night like that. Not in the South China Sea." He drinks his tea. "Noted."
+[if flag:gordon_ally] Gordon comes out onto the catwalk beside you with two mugs of tea and gives you one. He's got a cut over his eye that Dorrie's dressed with lint and a lot of sticking plaster. He looks out at the water for a long time. "Twenty years," he says. "Never a night like that. Not in the South China Sea." He drinks his tea.
 
 [if !flag:gordon_ally] Gordon's office door is still shut. When you go past it at seven you hear him in there, on the radiotelephone, talking very quietly to somebody in London who is shouting.
 
@@ -185,7 +185,7 @@ The station is still Dickie Fane's. He comes out himself on the Tuesday, a small
 
 [if !flag:cosmo_found] Nobody finds Cosmo Dane. Weeks later a cockler finds a camel-hair scarf on the sands at Shoebury, and the papers make a paragraph of it. You think about the searchlight tower for the rest of your life.
 
-You stay until Christmas. Then the Kittiwake takes you ashore with your toolbag and your thirty-six pounds a fortnight saved, and you walk up the hill from the harbour, and you don't look back, because if you look back you'll go out again.
+You stay until Christmas. Then the Kittiwake takes you ashore with your toolbag and five weeks of wages saved, and you walk up the hill from the harbour, and you don't look back, because if you look back you'll go out again.
 
 You held the fort. It's something. It's not everything. On some nights, all your life, you'll turn the dial to 227 metres just to listen to the hiss where Halcyon used to be.
 
