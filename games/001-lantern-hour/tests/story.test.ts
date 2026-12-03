@@ -47,6 +47,25 @@ describe('001-lantern-hour story', () => {
     expect(bad).toEqual([]);
   });
 
+  it('every signal condition parses and names real flags', async () => {
+    const { story: s } = await story();
+    const sigs = JSON.parse(readFileSync(new URL('../story/signals.json', import.meta.url), 'utf8')).signals as Record<string, { if?: string; knownIf?: string }>;
+    const bad: string[] = [];
+    for (const [id, sig] of Object.entries(sigs)) {
+      for (const src of [sig.if, sig.knownIf]) {
+        if (src === undefined) continue;
+        try {
+          walkCond(parseCond(src), (leaf) => {
+            if (leaf.t === 'flag' && !(leaf.name in s.meta.flags)) bad.push(`${id}: unknown flag ${leaf.name}`);
+          });
+        } catch (err) {
+          bad.push(`${id}: ${(err as Error).message}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
   it('every hint has two or three tiers, each a real sentence', () => {
     for (const h of journal.hints) {
       expect(h.tiers.length).toBeGreaterThanOrEqual(2);

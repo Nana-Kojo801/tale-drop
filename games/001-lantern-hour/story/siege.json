@@ -32,12 +32,13 @@
   "heavyMargin": 3,
   "routMargin": 2,
   "barricade": {
-    "door": "west",
-    "bonus": 2
+    "doors": { "west": 2, "hatch": 1 }
   },
   "hose": {
     "door": "west",
-    "bonus": 3
+    "bonus": 2,
+    "needsCrew": true,
+    "moraleHit": 1
   },
   "generator": {
     "tendEvery": 2,

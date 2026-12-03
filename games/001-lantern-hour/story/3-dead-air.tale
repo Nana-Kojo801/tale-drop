@@ -181,7 +181,7 @@ It's work that feels like something. Plank by plank, you carry them over the sho
 
 [if flag:gordon_ally] Gordon helps you carry the last of them without being asked, and stands back to look at the stack with his head on one side. "Cross-brace them," he says. "Diagonals. Two layers. A door's only as good as its hinges, and those hinges are 1943." He's right, and you do.
 
-When the time comes you'll nail them across the west door from the inside, and it'll hold a good deal more than a door alone.
+When the time comes you'll nail them across the west door from the inside, and it'll hold a good deal more than a door alone. The short ends will go over the roof hatch above the studio, which nobody but a lunatic would climb to, so somebody will.
 
 * Back to the corridor -> a3_prep
 
@@ -191,9 +191,9 @@ time: 1100
 ---
 The fort has a fire pump, a Coventry Climax on a trolley in the Bofors tower, that sucks seawater up a pipe from sixty feet below and pushes it out of a canvas hose at a pressure that could knock a man down a ladder. Which is the point.
 
-You run the hose out along the west catwalk and in through the west door of the transmitter room, lash the branchpipe to a stanchion where it can sweep the doorway, and test it. It nearly takes you off your feet. The jet goes out over the catwalk rail, white and solid as a scaffold pole, and comes back to you as spray in the wind.
+You run the hose out along the west catwalk and in through the west door of the transmitter room, rig the branchpipe on a stanchion where somebody standing behind it can sweep the doorway, and test it. It nearly takes you off your feet. The jet goes out over the catwalk rail, white and solid as a scaffold pole, and comes back to you as spray in the wind.
 
-The catch is the pump. It runs off the generator's mains. If the generator stops, the hose is just a long wet snake.
+There are two catches. Somebody has to stand at the west door to aim it. And the pump runs off the generator's mains: if the generator stops, the hose is just a long wet snake.
 
 * Back to the corridor -> a3_prep
 

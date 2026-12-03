@@ -162,7 +162,7 @@ Rules live in `story/siege.json` and `src/siege/rules.ts`. One turn is thirty mi
   - Gordon: strength 2. Only if he broke with Fane (`gordon_ally`).
   - Cosmo: strength 0, voice 3. Only if brought across to the control tower (`cosmo_aboard`).
 - **Posts:** West door, North door, Roof hatch, Generator, Microphone. One post per person per turn; anyone unassigned rests (no effect).
-- **Defence at a door** = the door's own base (West 1, North 2 (it's a blast door), Roof hatch 0) + sum of strengths there + barricade (+2 on the West door if you stripped the timber) + hose (+3 at the West door if the hose is rigged, the generator is up and at least one person is at the West door).
+- **Defence at a door** = the door's own base (West 1, North 2 (it's a blast door), Roof hatch 0) + sum of strengths there + barricade (if you stripped the timber: +2 on the West door, and +1 on the roof hatch from the spare planks) + hose (+2 at the West door if the hose is rigged, the generator is up and at least one person is there to hold the branchpipe). A party thrown back from a door the hose is working on loses one extra point of nerve.
 - **Resolution** at each door with `p` men pushing and defence `d`: if `p > d` the door takes damage, 1 point (2 if `p − d ≥ 3`); if `p ≤ d` and `p > 0` they fall back and morale drops 1 (2 if `d − p ≥ 2`). A door at 3 damage is breached: the siege is lost.
 - **Generator:** must be tended at least every 2 turns (every 3 if Win bled the injectors properly at dusk). Untended past that, it fails: no floodlights (vague intel), no transmitter, no hose. One turn with someone at the Generator restarts it for the next turn.
 - **Microphone:** if the transmitter is on (Gordon never pulled the valve, or Win fitted the spare) and the generator is up, the person at the microphone adds their voice to the appeal. The appeal needs 6 points (4 if the coded records are queued, because the boats already know what the records mean). When it completes, the fleet sets out and arrives 4 turns later (3 if Alfie turned and is rounding them up), ending the siege. Cosmo on the microphone with the transmitter live sets `cosmo_on_air`. *tuned*
@@ -174,13 +174,18 @@ Rules live in `story/siege.json` and `src/siege/rules.ts`. One turn is thirty mi
 
   | Night | Fallible held | Expert held | Random held | Fallible Lantern ending |
   |---|---|---|---|---|
-  | Win and Dorrie, nothing prepared | 0.21 | 0.59 | 0.00 | – |
+  | Win and Dorrie, nothing prepared | 0.21 | 0.56 | 0.00 | – |
   | plus Lenny | 0.75 | 0.89 | 0.00 | – |
-  | Gordon, Lenny, barricade, hose, injectors, transmitter | 1.00 | 1.00 | 0.06 | – |
-  | Everyone, everything, Alfie turned | 1.00 | 1.00 | 0.29 | 0.96 |
-  | Win, Dorrie, Cosmo, transmitter, barricade, records queued | 0.88 | 1.00 | 0.05 | 0.86 |
-  | Win, Dorrie, Cosmo, spare valve, barricade, hose, injectors | 0.60 | 0.80 | 0.01 | 0.59 |
+  | Win and Dorrie, barricade only | 0.84 | 1.00 | 0.15 | – |
+  | Win and Dorrie, hose only | 0.55 | 0.78 | 0.04 | – |
+  | Win and Dorrie, injectors only | 0.21 | 0.45 | 0.00 | – |
+  | Win and Dorrie, barricade, hose, injectors | 0.85 | 1.00 | 0.17 | – |
+  | Gordon, Lenny, barricade, hose, injectors, transmitter | 1.00 | 1.00 | 0.41 | – |
+  | Everyone, everything, Alfie turned | 1.00 | 1.00 | 0.74 | 0.96 |
+  | Win, Dorrie, Cosmo, transmitter, barricade, records queued | 1.00 | 1.00 | 0.17 | 0.98 |
+  | Win, Dorrie, Cosmo, spare valve, barricade, hose, injectors | 0.99 | 1.00 | 0.24 | 0.91 |
 
+  **Second tuning pass (found by the end-to-end playthrough).** With the first numbers the barricade and hose only strengthened the West door, so a two-person crew that fortified it simply watched the boarders go round to the North door and the hatch: barricade, hose and injectors together *lowered* an expert's odds from 0.58 to 0.07. Preparation must never make a night worse. The fix: the spare planks also go over the roof hatch (+1), the hose needs someone on the branchpipe but costs the boarders an extra point of nerve whenever it throws them back, and its defence bonus drops from 3 to 2. `tests/siege.test.ts` now checks that each kind of preparation helps a fallible player and none hurts. Injectors alone stay neutral for a fallible player (0.21 against 0.21); they matter on nights where the transmitter or the hose needs power.
 ---
 
 ## 7. Act structure

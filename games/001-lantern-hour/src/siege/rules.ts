@@ -85,9 +85,15 @@ export function fleetTurns(prep: Prep): number {
 /** Fixed bonuses at a door before anyone stands there. */
 export function fixedBonus(door: DoorId, prep: Prep, genUp: boolean, someoneThere: boolean): number {
   let b = (config.doors[door] as { base?: number }).base ?? 0;
-  if (prep.timber && door === config.barricade.door) b += config.barricade.bonus;
-  if (prep.hose && door === config.hose.door && genUp && someoneThere) b += config.hose.bonus;
+  if (prep.timber) b += (config.barricade.doors as Partial<Record<DoorId, number>>)[door] ?? 0;
+  if (prep.hose && door === config.hose.door && genUp && (someoneThere || !config.hose.needsCrew)) b += config.hose.bonus;
   return b;
+}
+
+/** The hose works on its door when it's rigged, the pump has power, and (if it needs one) someone is holding it. */
+export function hoseLive(door: DoorId, a: Assignment, prep: Prep, genUp: boolean): boolean {
+  if (!prep.hose || door !== config.hose.door || !genUp) return false;
+  return !config.hose.needsCrew || (Object.values(a) as (PostId | null)[]).includes(door);
 }
 
 export function defenceAt(door: DoorId, a: Assignment, prep: Prep, genUp: boolean): number {
@@ -209,7 +215,9 @@ export function resolveTurn(prev: SiegeState, assignment: Assignment, prep: Prep
         s.endReason = 'breach';
       }
     } else {
-      const drop = d - p >= config.routMargin ? 2 : 1;
+      let drop = d - p >= config.routMargin ? 2 : 1;
+      // Men knocked back down the catwalk by the hose lose their nerve faster.
+      if (hoseLive(door, a, prep, genUpThisTurn)) drop += config.hose.moraleHit;
       s.morale = Math.max(0, s.morale - drop);
       events.push({ kind: 'repelled', door, amount: drop, men: p, defence: d });
     }

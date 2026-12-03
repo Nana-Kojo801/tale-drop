@@ -62,6 +62,9 @@ describe('conditions', () => {
     expect(evalCond(parseCond('flag:a & !flag:b'), s)).toBe(true);
     expect(evalCond(parseCond('flag:b | flag:a & var:t>=2'), s)).toBe(true);
     expect(evalCond(parseCond('(flag:b | flag:a) & var:t>2'), s)).toBe(false);
+    expect(evalCond(parseCond('true'), s)).toBe(true);
+    expect(evalCond(parseCond('false'), s)).toBe(false);
+    expect(evalCond(parseCond('!false & flag:a'), s)).toBe(true);
   });
 });
 

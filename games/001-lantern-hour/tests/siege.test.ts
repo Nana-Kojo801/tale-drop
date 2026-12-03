@@ -26,6 +26,10 @@ const configs: Record<string, Prep> = {
   withLenny: { ...base, crew: ['win', 'dorrie', 'lenny'] },
   goodPrep: { ...base, crew: ['win', 'dorrie', 'gordon', 'lenny'], timber: true, hose: true, bled: true, transmitterLive: true },
   fullest: { ...base, crew: ['win', 'dorrie', 'gordon', 'lenny', 'cosmo'], timber: true, hose: true, transmitterLive: true, queued: true, alfieTurned: true },
+  barricade: { ...base, timber: true },
+  hose: { ...base, hose: true },
+  injectors: { ...base, bled: true },
+  allThree: { ...base, timber: true, hose: true, bled: true },
   cosmoThin: { ...base, crew: ['win', 'dorrie', 'cosmo'], transmitterLive: true, timber: true, queued: true },
   cosmoValve: { ...base, crew: ['win', 'dorrie', 'cosmo'], transmitterLive: true, hose: true, timber: true, bled: true },
 };
@@ -34,9 +38,16 @@ describe('siege balance (4,000 seeded nights per row)', () => {
   const results = Object.fromEntries(
     Object.entries(configs).map(([k, p]) => [k, { expert: rate(p, 'expert'), fallible: rate(p, 'fallible'), random: rate(p, 'random') }]),
   );
-  it('random play almost always loses', () => {
+  it('prints the tuning table', () => {
+    const pct = (n: number) => n.toFixed(2);
+    for (const [k, r] of Object.entries(results)) {
+      console.log(`${k.padEnd(10)} fallible ${pct(r.fallible.held)} expert ${pct(r.expert.held)} random ${pct(r.random.held)} lantern(fallible) ${pct(r.fallible.lantern)}`);
+    }
+  });
+  it('random play loses a bare night; good preparation carries some of the load, not all', () => {
     expect(results.bare.random.held).toBeLessThan(0.05);
-    expect(results.goodPrep.random.held).toBeLessThan(0.2);
+    expect(results.goodPrep.random.held).toBeLessThan(0.5);
+    expect(results.goodPrep.random.held).toBeLessThan(results.goodPrep.fallible.held - 0.4);
   });
   it('sensible play with nothing prepared wins sometimes, not usually', () => {
     expect(results.bare.fallible.held).toBeGreaterThan(0.1);
@@ -48,12 +59,19 @@ describe('siege balance (4,000 seeded nights per row)', () => {
     expect(results.withLenny.fallible.held).toBeGreaterThan(results.bare.fallible.held + 0.3);
     expect(results.goodPrep.fallible.held).toBeGreaterThan(0.9);
   });
-  it('the fullest night is winnable but not automatic', () => {
+  it('every kind of preparation helps a sensible player; none makes the night worse', () => {
+    for (const k of ['barricade', 'hose', 'injectors', 'allThree'] as const) {
+      expect(results[k].fallible.held).toBeGreaterThanOrEqual(results.bare.fallible.held - 0.02);
+    }
+    expect(results.barricade.fallible.held).toBeGreaterThan(results.bare.fallible.held + 0.3);
+    expect(results.allThree.fallible.held).toBeGreaterThan(results.bare.fallible.held + 0.3);
+  });
+  it('the Lantern nights are winnable with sensible play, and still need it', () => {
     expect(results.fullest.fallible.lantern).toBeGreaterThan(0.8);
-    expect(results.cosmoThin.fallible.lantern).toBeGreaterThan(0.5);
-    expect(results.cosmoThin.fallible.lantern).toBeLessThan(0.95);
-    expect(results.cosmoValve.fallible.lantern).toBeGreaterThan(0.35);
-    expect(results.cosmoValve.fallible.lantern).toBeLessThan(0.85);
+    expect(results.cosmoThin.fallible.lantern).toBeGreaterThan(0.6);
+    expect(results.cosmoValve.fallible.lantern).toBeGreaterThan(0.6);
+    expect(results.cosmoThin.random.lantern).toBeLessThan(0.35);
+    expect(results.cosmoValve.random.lantern).toBeLessThan(0.35);
   });
 });
 

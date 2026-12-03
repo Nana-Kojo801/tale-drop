@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "validate": "node ../../packages/game-kit/bin/validate.mjs . && vitest run --passWithNoTests",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "e2e": "node e2e/playthrough.ts"
   },
   "dependencies": {
     "@fontsource-variable/literata": "^5.3.0",

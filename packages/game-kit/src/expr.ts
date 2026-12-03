@@ -62,7 +62,11 @@ export function parseCond(src: string): Cond {
         i += 4;
         return { t: 'true' };
       }
-      return fail('Expected flag:, item:, seen: or var:');
+      if (s.slice(i, i + 5) === 'false') {
+        i += 5;
+        return { t: 'not', c: { t: 'true' } };
+      }
+      return fail('Expected flag:, item:, seen:, var:, true or false');
     }
     i += m[0].length;
     const [, kind, name] = m;
