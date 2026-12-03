@@ -9,50 +9,70 @@ music: fort
 checkpoint
 enter: clear:asked_paley, clear:alfie_waited_sunday, clear:know_tender, clear:seen_txroom, clear:met_lenny, clear:seen_library, clear:met_dorrie, clear:heard_halcyon_own, clear:heard_forecast_mon, clear:heard_ghost_mon, clear:heard_luxembourg, clear:heard_sunk_beacon, var:watch=0
 ---
-SKELETON: Tuesday breakfast. Three watches of daylight.
+Tuesday comes up grey and lumpy. The gale the forecast promised has passed to the north and left a sullen swell behind it that makes the mess table tremble when the big ones hit the legs. Dorrie serves porridge with a slab of golden syrup in the middle, like an island.
+
+Gordon reads yesterday's Telegraph, which came out on the Kittiwake, and does the crossword in ink without appearing to think. Lenny eats standing up, looking out of the porthole at nothing. Nobody mentions the night.
+
+[if flag:woke_gordon] When you sit down, Gordon folds the paper and gives you a look over it. "Sleep all right, Askew? Good. Noted." He goes back to the crossword. He has written the same answer into seven across twice.
+
+[if flag:logged_ghost] Gordon has the station log under his arm. He sets it by his plate, open at last night's page, and reads your entry while he eats. Not interference. He says nothing. When he leaves, he takes the log with him.
+
+"Off-air checks at eight and six," Gordon says, getting up. "Night watch as before. The rest of the day's yours, Askew. Find your feet. Don't fall off anything." At the door he stops. "There's a gale coming Thursday, the Met Office says. A real one. If there's anything wants doing outside, do it before then."
+
+You have the daylight: three watches of it, morning, afternoon and evening, before the radio room again at midnight. Somebody on this fort knows where Cosmo Dane is, and it isn't Gordon's crossword.
+
 * Go out into the corridor -> a2_hub
 
 === a2_hub
 place: Control tower, corridor
 time: 0900
 ---
-SKELETON: Where to spend the watch.
+[if !flag:day_wed & var:watch==0] The corridor, the hum of the transmitter through the wall, Lenny's voice on the loudspeaker selling Bovril. The whole of Tuesday's daylight ahead of you. Where first?
+
+[if flag:day_wed & var:watch==0] Wednesday. The swell has dropped, and the fort has gone quiet in the way a house goes quiet before an argument. Three watches of daylight again. You know more than you did yesterday. Not enough.
+
+[if var:watch==1] One watch gone. The tide has turned under the fort; you can hear it change its note against the legs.
+
+[if var:watch==2] The light is going already, the way it does in November, all at once. Time for one more thing before the night watch.
+
+[if var:watch>=3] It's dark out. Dorrie's banging pans in G2, and up in the radio room the R1155 is waiting.
+
 * Help Dorrie in the galley -> a2_galley
   if: var:watch<3 & !flag:done_galley
   do: set:done_galley, var:watch+1
 * Sit in on Lenny's show -> a2_lenny
   if: var:watch<3 & !flag:done_lenny
   do: set:done_lenny, var:watch+1
-* Go through the record library -> a2_library
+* Go through the record library properly -> a2_library
   if: var:watch<3 & !flag:done_library
   do: set:done_library, var:watch+1
-* Search Cosmo's bunk properly -> a2_bunk_search
+* Search Cosmo's bunk, all of it -> a2_bunk_search
   if: var:watch<3 & !flag:done_bunk
   do: set:done_bunk, var:watch+1
-* Go over the Bofors tower -> a2_bofors
+* Go over the Bofors tower: generators and stores -> a2_bofors
   if: var:watch<3 & !flag:done_bofors
   do: set:done_bofors, var:watch+1
-* Help Gordon with the ledger -> a2_ledger
+* Offer to help Gordon with the advertising ledger -> a2_ledger
   if: var:watch<3 & !flag:done_ledger
   do: set:done_ledger, var:watch+1
-* Climb out to G4 -> a2_g4
+* Climb out to the derelict G4 tower -> a2_g4
   if: var:watch<3 & !flag:done_g4
   do: set:done_g4, var:watch+1
-* Open Gordon's drawer while he's at the generators -> a2_desk
+* Open Gordon's drawer while he's down at the generators -> a2_desk
   if: var:watch<3 & flag:day_wed & flag:helped_ledger & !flag:done_desk
   do: set:done_desk, var:watch+1
-* Ask Lenny about the Caravel envelope -> a2_letter
+* Ask Lenny about the envelope with Caravel's crest -> a2_letter
   if: var:watch<3 & flag:day_wed & flag:saw_caravel_envelope & var:lenny>=2 & !flag:done_letter
   do: set:done_letter, var:watch+1
 * Ask Dorrie straight out who the extra plate is for -> a2_dorrie_ask
   if: var:watch<3 & flag:day_wed & flag:noticed_food & var:dorrie>=2 & !flag:done_ask
   do: set:done_ask, var:watch+1
-* Sit down with the club card and the playlist -> a2_decode
+* Sit down with the club card, the index and last night's playlist -> a2_decode
   if: flag:day_wed & item:club_card & flag:seen_index & !flag:code_solved
-* Go up for the night watch -> a2_tue_night
+* Go up for the Tuesday night watch -> a2_tue_night
   if: var:watch>=3 & !flag:day_wed
   locked: There's daylight left yet.
-* Go up for the night watch -> a2_wed_night
+* Go up for the Wednesday night watch -> a2_wed_night
   if: var:watch>=3 & flag:day_wed
   locked: There's daylight left yet.
 
@@ -61,7 +81,18 @@ place: Gun tower G2, galley
 time: 1000
 enter: set:noticed_food, var:dorrie+1
 ---
-SKELETON: Dorrie plates an extra meal and carries a tin away.
+Dorrie hands you a knife and a bucket of potatoes without asking whether you came to help. You peel. She talks, or rather she issues bulletins: the price of fish at Whitstable, her late husband Ron's opinion of Harold Wilson, the right way to peel a potato, which is not the way you are doing it.
+
+"Ron's nephew wired these generators," she says. "That's how I come to be here. Two weeks, he said. That was April." She shakes a pan. "You get used to it. The sea's only water. People are the trouble."
+
+At eleven she does something she clearly does every day and thinks nobody notices. She fills a Huntley and Palmers tin with stew, wedges in two thick slices of bread and a wrapped wedge of fruit cake, puts the lid on, and ties the whole thing up in a tea towel with a loop on top, like a parcel for a soldier. Then she carries it out and sets it inside the door to the catwalk that leads towards G3 and G4.
+
+[if seen:a1_mess] It's the same as last night's covered plate. There are five people on this fort. Dorrie cooks for six.
+
+You look at the tin. She looks at you looking at the tin.
+
+"Gulls," she says. "They're Christians, really, gulls, if you feed them regular." She takes the potato out of your hand and finishes it in four strokes. "You're a good girl. You'll be a good engineer. Don't be a nosy one. Have you eaten?"
+
 * Back to the corridor -> a2_hub
 
 === a2_lenny
@@ -69,17 +100,49 @@ place: Control tower, studio
 time: 1100
 enter: set:saw_caravel_envelope, set:know_caravel
 ---
-SKELETON: Lenny on air, jumpy; an envelope with Caravel's crest.
-* Play along on air -> a2_hub
+"Ladies and gentlemen," Lenny says into the microphone, "we have a guest. A real live engineer. Say hello to the estuary, Miss Engineer."
+
+You say hello to the estuary. Somewhere in Southend a thousand people hear your voice come out of a Dansette, and the idea makes your knees go strange. Lenny grins at your face and plays the Small Faces.
+
+Off air he's different. Every time a big swell hits the legs and the studio shivers, his hand goes to the edge of the desk and stays there until it passes. He doesn't seem to know he does it. "Did you know," he says, "that I cannot swim? Not a stroke. Grew up in Ladbroke Grove. Nearest sea was the Serpentine and I didn't trust that." He laughs. It's not quite a laugh.
+
+When he reaches into his jacket for a cigarette, an envelope comes out with it and lands on the desk face up: thick cream paper, a printed crest of a little sailing ship under a star. RADIO CARAVEL · 253. Stroud's station, the big new pirate off Harwich. Lenny has it back in his pocket before it's stopped sliding.
+
+"Fan mail," he says. "They can't get enough of me over there." He cues the next record without looking. "Two hundred and fifty-three metres, Caravel. You should listen some night. Know your enemy, my old dad said. He also said never trust a man with two watches, so."
+
+* Play along on air for the rest of the hour -> a2_hub
   do: var:lenny+1
-* Ask what's in the envelope -> a2_hub
+* Ask him what Caravel wants with him -> a2_lenny_ask
+
+=== a2_lenny_ask
+place: Control tower, studio
+time: 1145
+---
+"What does Caravel want with you, Lenny?"
+
+He takes his time lighting the cigarette. "What does anyone want with me? My voice, my looks, my charm. Not necessarily in that order." He blows smoke at the egg boxes. "It's nothing. A letter. Men write letters. Mr Stroud writes a great many letters."
+
+"Do you write back?"
+
+"Captain," he says, very gently, "I like you. I'd like to go on liking you. So I'm going to play the Supremes now, and you're going to go and mend something." He holds the door open. At the last moment he says, low, "Not here. Not now. All right?"
+
+* Back to the corridor -> a2_hub
 
 === a2_library
 place: Gun tower G3, record library
 time: 1300
 enter: set:seen_index, set:cosmo_records_missing
 ---
-SKELETON: Index cards with labels; the C.D. sign-outs.
+You sit on an orange crate by the paraffin heater and go through the index drawer card by card. Every card has its label underlined in red. You start to see why. On this fort, where the post comes once a week, a label is the first thing you see when a record comes out of the sleeve: a dog listening to a gramophone for HMV, the Decca logo, the red Pye triangle.
+
+There are traps in the drawer for the careless. "Southend Girl" by the Hollow Pines, on HMV, sits next to "Southend Boy" by the Cedars, on Columbia. "Undertow" by the Saltings is Decca; "Undertow Blues" by Big Ray Mercer is Philips. "Thursday's Child Again" by Maxine Rook is on Pye, and the older "Thursday's Child" by the Lamplighters Four is on Philips. Somebody with a sense of humour filed them together.
+
+The sign-out book again. The five C.D. entries from Monday. You copy them down: "Southend Girl". "Thursday's Child Again". "Undertow". "Everybody Row". "Keep the Light On".
+
+[if flag:day_wed] You know those titles. You heard every one of them last night, in that order, in Cosmo Dane's own voice on 1252. He signed out his records on Monday and played them on Tuesday, from somewhere on this fort.
+
+[if !flag:day_wed] Five records, a day after the man went ashore. Somebody carried them out of this room. You copy their labels too, beside each title, because you have the kind of brain that can't leave a column empty.
+
 * Back to the corridor -> a2_hub
 
 === a2_bunk_search
@@ -87,7 +150,18 @@ place: Gun tower G1, crew quarters
 time: 1400
 enter: add:club_card
 ---
-SKELETON: The card in the mattress lining; letters to a daughter.
+You take Cosmo's bunk apart the way you'd take apart a set that hums: methodically, everything laid out on a blanket on the floor in the order it came out.
+
+[if seen:a1_bunk_card] You already have his club card. What you find this time is under the mattress, slit open along a seam and stitched shut again with fishing line: a bundle of letters held with a bulldog clip. All addressed to a Miss Jennifer Purefoy, at a house in Walsall. None of them sent. The oldest is dated 1960.
+
+[if !seen:a1_bunk_card] Tucked deep in the pillowcase where the sheet-changer missed it there's a card: THE LAMPLIGHTERS' CLUB · RADIO HALCYON 227 · MEMBER No. 0001, signed Cosmo Dane. On the back, in tiny pencil capitals, a list of record labels and what they mean. HMV, trouble aboard. PYE, Thursday. DECCA, slack water. FONTANA, all boats. PARLOPHONE, stand by. COLUMBIA, keep away. PHILIPS, listen tomorrow. STATESIDE, I am safe. Under the mattress, in a slit seam stitched shut with fishing line, a bundle of letters addressed to a Miss Jennifer Purefoy in Walsall, none of them sent.
+
+You don't read them. You read the first line of the top one, which is Dear Jenny, I heard you passed your eleven-plus, and then you put them back, because there are some faults you don't open the case on.
+
+Desmond Purefoy. Desmond's girl, he said on the air. And on the library door: THIS MEANS YOU, DESMOND. Cosmo Dane was born with a different name, and somewhere in Walsall there's a girl who doesn't get his letters.
+
+You put everything back exactly as it was, hospital corners and all. Except the card, which goes in your diary.
+
 * Back to the corridor -> a2_hub
 
 === a2_bofors
@@ -95,7 +169,14 @@ place: Bofors tower, generator room
 time: 1500
 enter: add:loop_aerial, set:seen_magazine
 ---
-SKELETON: Diesels; the water trap; the loop aerial in stores; the magazine padlock.
+The generator room is the loudest place on the fort and the only one where you feel entirely at home. Two Lister diesels, green paint and brass, thumping away in a fug of hot oil. One runs; one rests; every four hours somebody swaps them over and tops up the day tanks from the drums. Gordon's rule number one.
+
+You check the fuel filter out of habit. The glass sediment bowl under it has a skin of clear water at the bottom, a quarter inch, sitting under the red diesel like a secret. Water in the fuel. Not much. Enough, if it builds up, to stop an engine dead. You drain the bowl and make a note to look at the drums. Somebody's been careless, or somebody's been storing drums open to the rain.
+
+The stores are a cage of chicken wire in the corner. Among the paraffin and the spare belts you find an RAF canvas bag stencilled R1155 LOOP. Inside, the receiver's old direction-finding loop: a ring of copper tube on a swivel with a compass rose round its base. Bomber navigators used it to find out where a signal was coming from. You take it. You're not entirely sure why.
+
+Behind the generators, a steel door with MAGAZINE stencilled on it, from the days when it held shells. It's locked with a heavy brass padlock with three numbered wheels, and someone has scratched PALEY into the brass with a nail.
+
 * Back to the corridor -> a2_hub
 
 === a2_ledger
@@ -103,7 +184,16 @@ place: Control tower, Gordon's office
 time: 1600
 enter: set:helped_ledger, var:gordon+1
 ---
-SKELETON: Gordon's ledger and the tea caddy key.
+Gordon's office was the fort commander's: a steel desk, a steel chair, a calendar from a Grimsby ship chandler, a photograph of a ship called the Agamemnon. The advertising ledger is open on the desk, columns of shillings and pence in green ink, every booked spot ticked off as it airs. He accepts your help in the tone of a man accepting a lifejacket: not happily, but not stupidly either.
+
+You read out the spots; he ticks. Wilkinson Sword, two plays. Cadbury's Flake, three. Horace Batchelor, every hour, because Horace Batchelor pays in advance. It's soothing, the two of you, like checking off a valve inventory.
+
+"Twenty years with Blue Funnel," he says, out of nowhere. "Radio officer. Liverpool to Yokohama. You knew where you were. Everybody had a watch and everybody kept it." He ticks a line. "Fane promised me a share of the station. When he sold up. A share, Askew. I'm fifty-two. That's my pension, that share. There isn't another one."
+
+At half past four he makes tea. He takes the lid off the tea caddy on the shelf, a dented Brooke Bond tin, and a small brass key falls out into the tea leaves. He picks it out without a glance and puts it back, and puts the kettle on, and doesn't seem to know you saw.
+
+"You're all right, Askew," he says, when the ledger's done. "You're your father's daughter, Alfie says. Noted."
+
 * Back to the corridor -> a2_hub
 
 === a2_g4
@@ -111,7 +201,14 @@ place: Gun tower G4
 time: 1700
 enter: set:saw_rope
 ---
-SKELETON: Derelict tower; new rope along the old cable.
+G4 is the tower nobody uses. Its catwalk from G3 is short and warped, and you cross it with your back to the rail. Inside, everything worth taking was taken years ago: bunks with their mattresses gone, their boards still nailed across the iron frames, a gun mounting gone to rust, a sign that says NO SMOKING in a hand that clearly expected to be ignored.
+
+On the seaward side there's an observation slit with a pair of naval binoculars on a hook, which somebody keeps clean. Through it, the searchlight tower, sixty yards away across open water. Its catwalk ends in a jagged stump halfway. Below the stump, sagging between the two towers, runs the old armoured power cable, as thick as your wrist.
+
+You look at the cable for a long time through the binoculars. Then you see it. Running along the cable, a new rope: white, clean, knotted every yard, lashed to the old iron with bights of twine. A handline. It ends on the searchlight tower's lower gallery, where a Huntley and Palmers tin sits with its lid off, catching the last of the light.
+
+It would take a brave person or a desperate one to go hand over hand along that rope with the sea sixty feet below. You put the binoculars back on the hook exactly where they were.
+
 * Back to the corridor -> a2_hub
 
 === a2_desk
@@ -119,17 +216,35 @@ place: Control tower, Gordon's office
 time: 1030
 enter: set:read_telegram, set:forced_drawer
 ---
-SKELETON: Fane's telegram.
+Gordon goes down to the generators at half past ten, regular as a tide. You give him a minute for the catwalk. Then you're in his office with the tea caddy in your hand, picking a brass key out of the Brooke Bond with your fingertips.
+
+The drawer sticks and then gives. Inside: the station's petty cash, a Webley revolver with no bullets in it that you leave very much alone, a bottle of Bell's, and a buff Post Office telegram envelope opened with a knife. The telegram inside is dated Monday.
+
+VERNON COLLECTING THURSDAY STOP OFFER NO RESISTANCE STOP INSURERS ADVISED STOP DICKIE
+
+You read it three times. Vernon. Vernon Stroud of Radio Caravel. Collecting Thursday. Dickie Fane, who owns Halcyon, is telling his station manager to let another man take it. Insurers advised: Fane means to call it piracy and be paid for it. Offer no resistance.
+
+You can hear the generator change its note through the deck. Gordon has finished the swap.
+
 * Take the telegram -> a2_hub
   do: add:telegram
-* Put it back exactly as it was -> a2_hub
+* Put it back exactly as it was, and the key in the tea -> a2_hub
 
 === a2_letter
 place: Control tower, studio
 time: 1130
 enter: set:lenny_letter_seen, var:lenny+1
 ---
-SKELETON: Lenny shows Caravel's job offer.
+You wait for a long record. Lenny puts on "Reach Out I'll Be There", which is three minutes of breathing space, and you say, "The envelope, Lenny."
+
+He looks at you for a long moment. Then he takes it out and gives it to you, which surprises you both. The letter inside is typed, on Caravel's crested paper, signed with a big looping V. Stroud. Dear Mr Baptiste. Further to our conversation. A position as senior presenter at Radio Caravel, at forty pounds a week, to commence once Thursday's business is concluded. You will understand, I'm sure, that discretion is part of the arrangement.
+
+"Forty a week," Lenny says. "Gordon pays me eighteen. When he remembers." He takes the letter back and folds it smaller and smaller. "I didn't say yes. I didn't say no. I'm a coward, Win. I'm terrified of this place. I'm terrified of the water. Every night I lie there and listen to it trying to get in."
+
+"What's Thursday's business?"
+
+"I don't know. I don't want to know." The record is fading. He puts his headphones on. "Ask me again and I might tell you, so don't." His voice drops into the warm on-air voice. "That was the Four Tops. And this one's for Dorrie, who knows why."
+
 * Back to the corridor -> a2_hub
 
 === a2_dorrie_ask
@@ -137,14 +252,30 @@ place: Gun tower G2, galley
 time: 1230
 enter: set:dorrie_will_show
 ---
-SKELETON: Dorrie will take Win across tonight.
+"Dorrie. Who's the sixth plate for?"
+
+She keeps stirring. She stirs for a long time. Then she puts the spoon down, wipes her hands on her overall, and sits down at the table across from you, and suddenly she looks every one of her sixty-one years.
+
+"He never went ashore," she says. "Desmond. Cosmo, whatever he wants calling. Sunday night he had a row with Gordon, a proper one, I heard it through two doors. Gordon told him to pack. Alfie come for him. He didn't go down the ladder. He went along the cable, in the dark, the stupid lamb, and turned his ankle getting onto the searchlight tower, and now he can't get back."
+
+"You've been feeding him."
+
+"I send the tin along on a line he rigged. Twice a day. And batteries for his wireless, two at a time, off Paley's charging bench." She looks at you hard. "He's frightened, Win. Something to do with Mr Fane. He won't say what, not to me, he says it's better I don't know."
+
+"Take me to him."
+
+She doesn't answer for a while. "End of your watch tonight," she says. "Three o'clock. I'll be in G4 with the tin. You'll go across, not me; I'm too old to hang off a rope over the sea. I'll mind the line." She gets up. "Now eat something. You'll need it."
+
 * Back to the corridor -> a2_hub
 
 === a2_decode
 place: Radio room, the decode desk
 mechanic: decode
 ---
-SKELETON: Assign meanings to the five records.
+You clear a space on the radio room bench and lay it all out: the club card from Cosmo's pillow, your copy of the library index, and the five records he played last night in the order he played them.
+
+It's simple, if you're right about it. Each record has a label. Each label, on the card, has a meaning. A man hiding on a fort could talk to anyone who held a card, and anyone listening who didn't would hear only a late-night disc jockey playing records.
+
 + solved -> a2_decoded
   do: set:code_solved
 * Leave it for now -> a2_hub
@@ -152,7 +283,14 @@ SKELETON: Assign meanings to the five records.
 === a2_decoded
 place: Radio room
 ---
-SKELETON: TROUBLE ABOARD. THURSDAY. SLACK WATER. ALL BOATS. STAND BY.
+You write it out in capitals in the margin of the log, and then you sit and look at it.
+
+TROUBLE ABOARD. THURSDAY. SLACK WATER. ALL BOATS. STAND BY.
+
+It isn't for you. It's for the listeners who carry the card, the lamplighters: the bakers and the night nurses and the cockle boats of Leigh that listen through the small hours on the tide. Cosmo is asking them to be ready. Something is going to happen on Thursday, at slack water, and he thinks it will take every boat in Leigh to stop it.
+
+Slack water, on Thursday night, at the Black Deep, comes at about half past one in the morning. You know because you looked it up in the tide tables in Gordon's office to see when you'd get your bath in Leigh.
+
 * Back to the corridor -> a2_hub
 
 === a2_tue_night
@@ -162,12 +300,21 @@ music: night
 checkpoint
 mechanic: dial
 data.signals: ghost_tue, trawlers, caravel_station, foreland_mon
-data.goal: Log whatever is on 1250 tonight.
+data.goal: Log whatever is on 1250 tonight. While you're at it, see what the ship band has to say.
 ---
-SKELETON: Tuesday watch.
-* Rig the loop and take a bearing on 1250 -> a2_df
+[first] Gordon hands over the watch without a word about 1250. He doesn't need one. He has drawn a careful pencil line through his own note in the log, Interference near 1250 kc/s. Ignore, as if he'd decided that was a lie he wasn't going to tell twice.
+
+[first] "The ship band's worth a sweep at night," he says from the door. "Coast stations, trawlers. You learn things. Not all of them true." Then he goes.
+
+[first] Midnight. The Lantern Hour's slot. You put the headphones on and the static rolls in.
+
+[if item:loop_aerial] The DF loop sits in its bag at your feet. If you could get a fix on 1250, the loop would tell you which way it lies. You'd need the signal first.
+
+[again] The radio room. Somewhere out on the dark, people are talking.
+
+* Rig the loop on the roof and take a bearing on 1250 -> a2_df
   if: item:loop_aerial & flag:heard_ghost_tue & !flag:df_bearing
-* Hand over to Gordon and turn in -> a2_wed
+* Hand over to Gordon at three and turn in -> a2_wed
   if: flag:heard_ghost_tue
   locked: Not until you've logged 1250.
 
@@ -175,28 +322,68 @@ SKELETON: Tuesday watch.
 place: Radio room, 1252 kc/s
 time: 0006
 ---
-SKELETON: Cosmo plays five records and names them.
+He comes in sooner tonight, on the dot of midnight, and stronger, as if he'd been waiting.
+
+"Good evening, lamplighters. Cosmo Dane, The Lantern Hour, from a little further out than usual. I've got five records for you tonight, and I'm going to play them in a very particular order, so listen carefully, those of you who like to listen carefully. You know who you are."
+
+He plays them one by one, announcing each the same way, title and artist, slowly, as if he were reading it to someone writing it down. "Southend Girl", by the Hollow Pines. "Thursday's Child Again", by Maxine Rook. "Undertow", by the Saltings. "Everybody Row", by Johnny Calder and the Pilots. And to close, "Keep the Light On", by the Merriweathers.
+
+Between them he talks about nothing: the bread at the Hamlet Court Road bakery, the moon over Canvey, a nurse at Rochford General who asked for Dusty Springfield and isn't getting it. He sounds tired. He coughs once, away from the microphone.
+
+"That's your lot, lamplighters. Write it down, if you're the writing kind. Keep the light on." Static.
+
+You have written it down. Five titles in a column, in the log, in the order he played them. They look exactly like a playlist, and you'd bet a week's pay they aren't one.
+
 * Back to the dial -> a2_tue_night
 
 === sig_trawlers
 place: Radio room, 2290 kc/s
 time: 0120
 ---
-SKELETON: Leigh boats chatter about reading the Lantern.
+The ship band at night is a party line. On 2290, Leigh men are talking boat to boat in the flat estuary voice, crackling, half their words swallowed by the engines.
+
+"You hear the Lantern tonight, Reg?"
+
+"I heard him. Thought he'd gone ashore."
+
+"Gone ashore, my eye. My Doreen's got the card. She's sat up at the kitchen table reading the Lantern with a pencil. Says it's trouble."
+
+"What sort of trouble?"
+
+"Don't know. Says he'll tell us. Says we're to stand by."
+
+A third voice, older: "Then we stand by. He's done right by us, that man. Read out the tide for my boy every night of his first winter. If the Lantern asks, we go."
+
+"Go where, Harry?"
+
+"Wherever he says. Now get off the air, the pair of you, you're like a couple of hens."
+
 * Back to the dial -> a2_tue_night
 
 === sig_caravel_station
 place: Radio room, 1185 kc/s
 time: 0045
 ---
-SKELETON: Radio Caravel; Stroud's own advert.
+Caravel comes in loud and brash, a two-kilowatt signal from a ship off Harwich, much bigger than Halcyon's. Their night man plays the Troggs and talks over the end of every record as if silence frightened him.
+
+Then an advert, and a different voice: deep, comfortable, a voice that has sold tickets for wrestling at the Kursaal and enjoyed every one. "This is Vernon Stroud. You're listening to Radio Caravel, two-five-three, and I want to thank every one of you. Soon, very soon, Caravel will be bigger than ever: a new home, a new signal, closer to you. Watch this space." A chuckle. "Or listen to it."
+
+A new home. Closer. You look at the Halcyon transmitter's meters through the open door of the transmitter room. The final valve glows its steady orange.
+
 * Back to the dial -> a2_tue_night
 
 === sig_foreland
 place: Radio room, 1848 kc/s
 time: 0133
 ---
-SKELETON: North Foreland Radio, gale warning.
+A coast station: North Foreland Radio, the Post Office's voice for ships in the Thames and the Channel, reading navigational warnings in a weary schoolmaster's monotone.
+
+"Gale warning, Thames, Dover, issued oh-one-hundred. Wind southwest seven to severe gale nine, Thursday evening and night. Small craft are advised to remain in harbour. Further warning: Black Deep and Knock John, lights extinguished on old wartime structures. Mariners to give a wide berth."
+
+A wide berth. Somebody is planning to bring a boat alongside the Black Deep at slack water on Thursday night, in a severe gale, and that somebody isn't going to take the Post Office's advice.
+
+You log it, and the time, and in the margin you write Thursday and draw a box round it.
+
 * Back to the dial -> a2_tue_night
 
 === a2_df
@@ -204,7 +391,14 @@ place: Control tower, roof
 time: 0150
 enter: set:df_bearing
 ---
-SKELETON: The bearing points at the searchlight tower.
+The roof of the control tower in the middle of the night, in a wind that wants you off it. You lash the DF loop to the rail with your belt and run its lead down through the hatch to the R1155. Back inside, you tune to 1252 and wait for Cosmo to talk between records.
+
+A loop aerial hears nothing when it's edge-on to a signal. You turn the ring slowly until the voice in your headphones sinks into the static and vanishes. The null. Then you climb back up and read the compass rose under it with a torch held in your teeth.
+
+Ninety-four degrees. Nearly due east. You stand on the roof and look along that line. There is nothing east of the control tower for forty miles of sea but the Black Deep's own seventh tower, rusting on its legs, its catwalk a stump.
+
+The searchlight tower. Cosmo Dane is broadcasting from sixty yards away.
+
 * Back to the dial -> a2_tue_night
 
 === a2_wed
@@ -213,7 +407,16 @@ time: 0800
 checkpoint
 enter: set:day_wed, var:watch=0, clear:heard_trawlers, clear:heard_caravel_station, clear:heard_foreland_mon
 ---
-SKELETON: Wednesday breakfast.
+Wednesday breakfast is kippers, which on a steel tower in a closed room is a declaration of war. Dorrie serves them anyway, with brown bread and a look that dares anyone to complain.
+
+A grey ship sits on the horizon to the north: a big converted coaster with a mast. Lenny sees it first and goes still. "Caravel's tender," Gordon says, without looking. "Stroud's boat. They come and look at us sometimes. Like a cat at a goldfish bowl."
+
+[if flag:read_telegram] Gordon is quieter than usual. Twice he starts to say something to you and stops. You think about a telegram in a drawer, and say nothing back.
+
+[if flag:noticed_food] Dorrie puts a seventh kipper on a plate and covers it with another plate, and catches you watching, and covers it with a tea towel too.
+
+Lenny pushes his plate away. "Tomorrow," he says, to nobody. "There's a gale tomorrow." Nobody answers him. Gordon turns a page of a two-day-old Telegraph he must already know by heart.
+
 * Go out into the corridor -> a2_hub
 
 === a2_wed_night
@@ -223,22 +426,40 @@ music: night
 checkpoint
 mechanic: dial
 data.signals: ghost_wed, forecast_wed, caravel_call
-data.goal: Log 1250 again, then keep listening on the ship band.
+data.goal: Log 1250 again. Then keep an ear on the ship band. Somebody is planning something for Thursday.
 ---
-SKELETON: Wednesday watch.
+[first] The wind is up again, the forerunner of tomorrow's gale, and the whole tower moves now: a slow lean and a slow return, so the mug of tea on the bench crawls an inch and back. Gordon hands over the watch and doesn't leave. He stands in the doorway with his pipe, unlit, looking at the receiver.
+
+[first] "Askew," he says. "Whatever you hear tonight. Whatever you think you know." He stops. "Noted," he says, to himself, and goes.
+
+[first] You tune. The static is wild tonight, thick with lightning far out over the North Sea.
+
+[again] The radio room. The tower leans, comes back.
 
 === sig_ghost_wed
 place: Radio room, 1252 kc/s
 time: 0010
 ---
-SKELETON: Cosmo weaker.
+He's weaker tonight. The signal comes and goes in waves, and his voice, when it surfaces, has lost its velvet. Batteries going, you think. Or the man.
+
+"Evening, lamplighters. Short one tonight, I'm afraid. The engine room's running low." A cough. "Last night's records stand. Read them again if you didn't get them the first time. Some of you have. Bless you."
+
+Then, after a pause, in a different voice, quick and plain, the voice of a man who isn't performing: "And if anyone at the Halcyon end has my bunk. Look under the pillow. And don't trust a man with a telegram."
+
+The Merriweathers start up, "Keep the Light On", and fade out halfway through into static. He doesn't come back.
+
 * Back to the dial -> a2_wed_night
 
 === sig_forecast_wed
 place: Radio room, 200 kc/s
 time: 0015
 ---
-SKELETON: Forecast: gale Thursday night.
+"Thames, Dover. Southwest six to gale eight, increasing severe gale nine Thursday evening, veering west later. Rain then squally showers. Moderate or poor."
+
+The announcer says it in exactly the same voice as everything else, as if a severe gale nine were a minor inconvenience to shipping, like a late train. Behind his voice, very faintly, you can hear the pips of somebody else's transmitter bleeding in.
+
+Severe gale tomorrow night. Slack water at half past one. Anyone trying to lie alongside the fort will have about an hour before the tide turns and the sea makes it impossible.
+
 * Back to the dial -> a2_wed_night
 
 === sig_caravel_call
@@ -246,7 +467,22 @@ place: Radio room, 2054 kc/s
 time: 0140
 music: tension
 ---
-SKELETON: Stroud to Kittiwake: Thursday, slack water, half past one.
+2054, the Kittiwake's working frequency, pencilled in Gordon's log since before you came. At twenty to two the eye closes on a radiotelephone call, the voices thinned and clipped by the shore station's equipment. You know both of them.
+
+"Kittiwake, Kittiwake, this is Caravel. You there, Alfie?"
+
+"Kittiwake. Go ahead."
+
+"Thursday night, then, as we said. Slack water's at half one. You'll pick my lads up off the Caravel at midnight and put them on the Bofors ladder. Eight of them. You lie off till it's done."
+
+A long silence full of static. Then Alfie: "That's a severe gale tomorrow, Mr Stroud."
+
+"Then you'll earn your engine, won't you. Half now, half after, like I said." The comfortable voice doesn't change. "Teague's been squared. He'll have the door open and the kettle on. Nobody needs to get a scratch, Alfie. I want what I paid for, that's all. I paid for it in fivers."
+
+"Kittiwake out." The carrier drops. The eye opens.
+
+You take the headphones off. Your hands, you notice, are perfectly steady, the way they go when a set is about to catch fire.
+
 * Take off the headphones -> a2_after_call
   do: set:knows_boarding
 
@@ -254,39 +490,79 @@ SKELETON: Stroud to Kittiwake: Thursday, slack water, half past one.
 place: Control tower, radio room
 time: 0150
 ---
-SKELETON: Who to go to.
-* Find Dorrie, as she promised -> a2_cross_dorrie
+You sit in the radio room with the log open in front of you and write it all down, every word you can remember, because writing it down is what you do.
+
+Stroud paid Fane for Halcyon's transmitter, or for the whole station, and never got it. Tomorrow night at slack water eight men are coming up the Bofors ladder to take it. Alfie, who drank with your father, is carrying them, for the price of a new engine. Gordon has been squared. Dorrie and Lenny and you will wake up on Friday on a fort with no transmitter, or not wake up on the fort at all.
+
+[if flag:cosmo_records_missing] And somewhere out there is the man who saw it coming, who signed out five records and told the whole estuary in a code only his listeners can read.
+
+[if flag:code_solved] TROUBLE ABOARD. THURSDAY. SLACK WATER. Cosmo knew. He knew on Sunday.
+
+It's ten to two. Your watch ends at three.
+
+* At three, find Dorrie in G4, as she promised -> a2_cross_dorrie
   if: flag:dorrie_will_show
   do: set:with_dorrie
-* Go out to G4 and the cable on your own -> a2_cross_alone
+* At three, go out to G4 and the cable on your own -> a2_cross_alone
   if: flag:df_bearing | flag:saw_rope
 * Go to your bunk and think about it in the morning -> a3_thu
 
 === a2_cross_dorrie
 place: Gun tower G4, the cable
-time: 0230
+time: 0305
 music: tension
 ---
-SKELETON: Dorrie takes Win across.
+Dorrie is waiting in G4 with a hurricane lamp turned low, the Huntley and Palmers tin at her feet and a coil of rope over her shoulder like a fisherman's wife on a postcard. She has brought a harness: a canvas webbing belt from the stores, with a steel snap-hook on a lanyard.
+
+"Clip that on the handline," she says. "Not the cable, the line, the line's newer. I'll pay out this one behind you so if you go in I can haul you back to the leg. I won't haul you out. I'm sixty-one. You'll have to climb." She puts her hand on your cheek, a hard dry hand that smells of onions. "Don't look down, my lamb. Look at the tin."
+
+She ties the tin to your belt. You go out through the observation slit onto a stub of steel, and then there is only the cable under your boots and the knotted rope under your hands, and the sea sixty feet below, black and white and enormous, roaring like a crowd.
+
+Halfway, the wind gets under you and swings you out, and for a long second there is nothing at all under your boots. You hang there, clipped to a rope a disc jockey tied. Behind you, very faintly, Dorrie is singing "Abide With Me" to the wind, and the rope from your belt to her hands is taut as a fiddle string.
+
+You get your boots back. You go on. The searchlight tower comes up out of the dark, rust and rivets, and a hand reaches down from its gallery and grips your wrist.
+
 * Step off onto the searchlight tower -> a2_tower
 
 === a2_cross_alone
 place: The cable
-time: 0220
+time: 0310
 music: tension
 ---
-SKELETON: Alone across the cable.
-* Go hand over hand on the rope -> a2_tower
+Nobody knows you're here. That is the first thing you think, standing in G4's observation slit at ten past three with the wind tearing at your coat. Nobody knows you're here, and if you go in, they won't know where to look.
+
+You find a belt in the stores on your way, an old canvas webbing thing with a snap-hook, and you put it on, and you climb out onto the stub of steel where the catwalk used to be. Below you the cable sags away into the dark towards the searchlight tower, with Cosmo's white handline running beside it like a chalk mark.
+
+There's a choice to make about how you do this, and you have to make it now, before your nerve goes.
+
+* Go hand over hand on the rope, fast, before you can think -> a2_tower
   do: set:hurt_hand
-* Clip your belt to the rope and go slow -> a2_tower
+* Clip your belt to the rope and go slowly, one knot at a time -> a2_tower
 
 === a2_tower
 place: Searchlight tower
-time: 0250
+time: 0330
 music: night
 enter: set:cosmo_found
 ---
-SKELETON: Cosmo, sprained ankle, biscuit-tin transmitter.
+[if flag:hurt_hand] You go fast, and halfway the rope runs through your left palm when a gust takes your feet, and it burns like a hot iron. You don't let go. You come up onto the searchlight tower's gallery on your knees with your hand clamped under your arm, and a hand reaches down and takes you by the collar.
+
+[if !flag:with_dorrie & !flag:hurt_hand] Slowly, then, a knot at a time, the snap-hook clicking over each one. It takes twenty minutes and a year. When you reach the far gallery a hand reaches down and takes your wrist.
+
+The searchlight tower's top room is a nest. The old projector, a drum the size of a dustbin with its lens cracked, has been turned into a table. On it: a Primus stove, a candle in a saucer, a pile of records in their sleeves, and a Peek Frean's biscuit tin with a microphone wired to it, a valve glowing faintly through a hole cut in the lid, and two car batteries on the floor feeding it through crocodile clips.
+
+Cosmo Dane is smaller than his voice. A man of forty in three jumpers and a camel-hair scarf, with two days' beard and his right ankle strapped up in a tea towel and propped on a crate. He looks at you as if you were a bailiff, and then as if you were a miracle.
+
+"You're the new engineer," he says. "Dorrie said you'd come. I said nobody would be so stupid." He holds out a hand. "Cosmo Dane. Desmond Purefoy, if you're from the Inland Revenue."
+
+[if flag:with_dorrie] Across the water a hurricane lamp swings in G4's slit: Dorrie, signalling. Cosmo raises the candle and swings it back. "She does that," he says. "Every night. Like a lighthouse."
+
+He tells you, because there's nobody else to tell. Last Saturday night he was in the radio room late and heard Fane on the radiotelephone to Stroud: four thousand pounds in fivers, cash, for the transmitter and the station. Then Fane to his insurers: worried about piracy, those Caravel people. "He's selling it twice, Win. Once to Stroud, once to Lloyd's." He went to Gordon. Gordon told him to keep his mouth shut and go ashore. "So I came out here instead. Paley's old crystal set and a valve and the batteries. To warn them." He nods at the records. "My lamplighters. Everything in this business is labels, you know. I gave the Leigh boats the cards two years ago, for the tide requests."
+
+"You did a stupid thing," you say.
+
+"I did." He grins, and for a moment he's twenty-five and the cleverest man in Walsall. "Turned my ankle doing it, too. Can't get back. Couldn't if I wanted to." The grin goes. "I do want to. I'm frightened, if you want the truth. I'd like to be on the air when they come. On the real one, a kilowatt, not this thing. I'd like the people who listen at three in the morning to know what's being done."
+
 * Promise to bring him across before Thursday night -> a3_thu
   do: set:promised_cosmo
-* Tell him to stay put and stay quiet -> a3_thu
+* Tell him to stay put, stay quiet, and stay safe -> a3_thu

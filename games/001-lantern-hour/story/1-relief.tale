@@ -8,10 +8,19 @@ time: 1420
 music: fort
 checkpoint
 ---
-SKELETON: Win aboard the tender with Alfie; the fort rises out of the haze.
+[first] The fort comes out of the haze one leg at a time. Seven steel boxes on concrete stilts, sixty feet above the water, joined by catwalks so thin from here they look drawn on with a mapping pen. On the tallest box someone has painted RADIO HALCYON 227 in letters a yard high, and the paint is already running.
+
+[first] You are sitting on your toolbag in the well of the Kittiwake with your feet braced against a crate of cabbages. In the bag: an AVO meter, a Henley iron, a roll of resin-cored solder, three spare valves wrapped in last Thursday's Southend Standard, and a flask of tea your mother made too sweet on purpose. In your coat pocket, a letter that says Miss W. Askew, relief engineer, three weeks, thirty-six pounds, report to Mr G. Teague.
+
+[first] Nobody else in Essex would take the job. The last engineer, a Mr Paley, went ashore on Saturday with a bad chest and a worse temper, and the station has been running on hope and Gordon Teague's soldering ever since. Your father would have taken the job at your age. He'd also have told you not to.
+
+[first] Alfie Rudd, who owns the Kittiwake and most of her rust, stands at the wheel with a roll-up stuck to his bottom lip. He knew your dad. He has said four words since Leigh, and two of them were "mind" and "rope".
+
+[again] The fort is closer now. You can see the barnacles on the legs, and a man in a duffel coat leaning on the rail of the nearest tower, watching you come in. Alfie throttles back. The Kelvin diesel coughs like it has something to get off its chest.
+
 * Ask Alfie about Mr Paley -> a1_alfie_paley
   if: !flag:asked_paley
-* Read the board in the wheelhouse -> a1_wheelhouse
+* Duck into the wheelhouse out of the wind -> a1_wheelhouse
   if: !flag:know_tender
 * Get your bag ready for the ladder -> a1_landing
 
@@ -19,7 +28,18 @@ SKELETON: Win aboard the tender with Alfie; the fort rises out of the haze.
 place: The Kittiwake
 time: 1426
 ---
-SKELETON: Paley kept everything in tins. Alfie waited twenty minutes on Sunday for the night man; nobody came down.
+You stand beside him at the wheel. "You knew Mr Paley?"
+
+Alfie considers the question for most of a wave. "Kept everything in tins," he says. "Biscuit tins. Valves in a Peek Frean's, fuses in a Huntley and Palmers. Took his tins ashore Saturday, all but the ones he left in the magazine. Said the fort could whistle for them."
+
+"Bad chest, they told me."
+
+"Bad something." He takes the roll-up out, looks at it, puts it back. "I come out Sunday for the night fella. The one off the wireless, does the late show. Teague said he was going ashore. I lay off that ladder twenty minutes, engine running, diesel I don't get paid for." He spits over the side, carefully, downwind. "Nobody come down."
+
+"Did you ask why?"
+
+"Weren't my business." He turns the wheel a spoke. "Isn't yours neither, gel. You're here to mend things."
+
 * Leave him to the wheel -> a1_tender
   do: set:asked_paley, set:alfie_waited_sunday
 
@@ -27,7 +47,14 @@ SKELETON: Paley kept everything in tins. Alfie waited twenty minutes on Sunday f
 place: The Kittiwake, wheelhouse
 time: 1431
 ---
-SKELETON: Board: Kittiwake work 2054. Chalk: Leigh boats 2290.
+The wheelhouse smells of diesel, wet wool and Senior Service. There is a radiotelephone bolted under the chart table, a Marconi set older than you, with a Bakelite handset on a curly lead. Somebody has painted a board above it in careful signwriter's letters: KITTIWAKE · WORK 2054.
+
+Under that, chalked on the door frame in a rougher hand: LEIGH BOATS 2290 · DON'T SAY NOTHING YOU WOULDN'T SAY IN CHURCH.
+
+You copy both frequencies into the back of your pocket diary out of pure habit. Your father taught you that. Write it down, Win. The day you need a number is the day you've forgotten it.
+
+Through the salt-crusted glass, the fort looms. From in here it looks less like a radio station and more like something that walked out of the sea and stopped to think.
+
 * Back out on deck -> a1_tender
   do: set:know_tender, set:know_trawlers
 
@@ -35,7 +62,14 @@ SKELETON: Board: Kittiwake work 2054. Chalk: Leigh boats 2290.
 place: Bofors tower, landing stage
 time: 1450
 ---
-SKELETON: The ladder; Lenny on the derrick offers to haul the bag.
+Close to, the fort is mostly rust and seagull. Alfie brings the Kittiwake alongside a platform of slimed planks bolted to the nearest leg, and the swell lifts you up to it and drops you away again, up and down, a lift operated by somebody with a grudge.
+
+From the platform a steel ladder goes straight up the leg to a square of grey sky. Sixty feet, give or take. The rungs are cold enough to hurt even through gloves.
+
+At the top a young man in a red polo neck leans out over a derrick arm with a rope in his hands. "Afternoon!" he shouts down. "You must be the engineer! I'm Lenny, I'm the talent. Send your bag up on the line, darling, I'll haul. That ladder's had better men than you off it." A pause. "That came out wrong. It's had worse men than you on it. Send the bag."
+
+Alfie is already throwing the cabbages up to a pair of hands you can't see. He doesn't look at you. That's as close as he gets to advice.
+
 * Send the bag up on the line -> a1_ladder
   do: set:bag_hauled, var:lenny+1
 * Carry it up yourself -> a1_ladder
@@ -45,32 +79,59 @@ SKELETON: The ladder; Lenny on the derrick offers to haul the bag.
 place: Bofors tower, the top of the ladder
 time: 1458
 ---
-SKELETON: Gordon greets Win; says Cosmo went ashore on Sunday.
+[if flag:bag_hauled] Your bag goes up ahead of you, swinging and twisting on the line, and Lenny hauls it in with a great show of effort and a running commentary for an audience of gulls. "And she's done it! Ladies and gentlemen, a new record! Thirty-six pounds of spanners!"
+
+[if flag:bag_carried] You go up with the bag's strap across your chest, forty pounds of tools pulling you back towards the sea at every rung. Halfway up, the wind finds you. Near the top a hand reaches down and you don't take it. You come over the lip on your knees, and Lenny, who owned the hand, looks at you with new respect and some alarm.
+
+The man in the duffel coat is waiting on the gallery with a clipboard. Fifty, perhaps, with a seaman's squint and a pipe he isn't smoking. His hair has been cut by somebody who disliked him.
+
+"Askew." He shakes your hand once, firmly, like a man signing for a parcel. "Teague. Station manager. Good crossing? Right. Noted. You'll have heard Paley went ashore. Bad chest. And our late man, Dane, went ashore Sunday with the Kittiwake. Family business. So we are two short, and you are one of them." He looks you up and down. "Can you solder?"
+
+"Since I was eight."
+
+"Good. Because I can't, and I've been doing it all week."
+
 * Say Alfie waited on Sunday and nobody came down -> a1_gordon_sunday
   if: flag:alfie_waited_sunday
   do: set:pressed_gordon_early, var:gordon-1
-* Say nothing -> a1_tour
+* Say nothing, and follow him in -> a1_tour
   do: set:kept_quiet
 
 === a1_gordon_sunday
 place: Bofors tower
 time: 1459
 ---
-SKELETON: Gordon: "Noted." He doesn't like it.
+"Alfie says he waited at the ladder on Sunday," you say. "Twenty minutes. Nobody came down."
+
+Gordon's face does nothing at all, which takes effort. Behind him, Lenny suddenly finds the derrick rope fascinating.
+
+"Mr Rudd," Gordon says, "is a fine seaman with a short memory and a long thirst. Dane went ashore." He taps the clipboard with the stem of his pipe. "Noted. Now. You'll want to see the transmitter, and I'll want you to see it before it gets dark, because the lights in the transmitter room are on the same circuit as the kettle and we have to choose."
+
+He walks off along the catwalk without waiting. Lenny leans in close as you pass. "Brave," he murmurs. "Stupid. But brave."
+
 * Follow him across the catwalk -> a1_tour
 
 === a1_tour
 place: Control tower, corridor
 time: 1510
 ---
-SKELETON: Gordon's two rules. The afternoon is Win's to find her feet.
-* The transmitter room -> a1_txroom
+[first] The catwalk from the Bofors tower to the control tower is forty yards of steel grating with the sea showing through the holes. Gordon crosses it like a man walking down his own hall. You cross it like a woman who can see the sea through the holes.
+
+[first] The control tower is the biggest of the seven: two floors of rooms inside a steel box, with a corridor down the middle that smells of hot dust and Brasso. A loudspeaker on the wall is playing Halcyon's own output, the Walker Brothers, slightly too loud, so the station can hear itself.
+
+[first] "Two rules," Gordon says. "One. The generators want feeding every four hours, by whoever is nearest, and nobody gets too busy to do it. Two. Nobody goes near the searchlight tower." He points through a porthole at the seventh tower, standing apart, with a ragged stump of catwalk hanging off it like a broken arm. "That isn't a rule. That's arithmetic. A coaster took the walkway in sixty-three. The cable's still there. Don't be clever."
+
+[first] "Your watches. Off-air checks morning and evening, the receiver log at night, midnight to three. In between, find your feet. Transmitter first, if you please."
+
+[again] The corridor. The Walker Brothers have given way to a jingle and then to Lenny, live, selling hair cream to the Thames Estuary. Down the far end the catwalks lead off to the gun towers: the crew's bunks in G1, the mess in G2, the record library in G3.
+
+* Go into the transmitter room -> a1_txroom
   if: !flag:seen_txroom
-* The studio -> a1_studio
+* Put your head round the studio door -> a1_studio
   if: !flag:met_lenny
-* The record library, in G3 -> a1_library
+* Cross to the record library in G3 -> a1_library
   if: !flag:seen_library
-* The mess, in G2 -> a1_mess
+* Follow the smell of frying to the mess in G2 -> a1_mess
   if: !flag:met_dorrie
 * Find your bunk before the night watch -> a1_bunk
   if: flag:seen_txroom
@@ -80,7 +141,14 @@ SKELETON: Gordon's two rules. The afternoon is Win's to find her feet.
 place: Control tower, transmitter room
 time: 1525
 ---
-SKELETON: Transmitter, Paley's notebook: spares in the magazine, combination is the number we go by. Log notes interference near 1250.
+The transmitter takes up one wall: a grey steel cabinet the size of a wardrobe, built in Texas, bought in Rotterdam and carried up here in pieces by men who cannot have been sober. Behind the glass panel the final valve glows a dull, healthy orange. A 4-400A, big as a milk bottle. One kilowatt into an aerial strung between two masts, which in a flat calm over the sea will reach Doncaster.
+
+You go over it the way your father taught you: nose first, then ears, then hands. It smells of hot varnish and nothing worse. The cooling fan has a bearing going, a faint dry whine like a mosquito. The meters sit where the logbook says they should. Somebody has been tending it carefully and nervously, a man who knew what he didn't know.
+
+Paley's notebook hangs from a nail on a loop of string. Inside the cover he has written, in capitals: NOTES FOR THE IDIOT WHO FOLLOWS. The last page is addressed to Gordon. Spares in the magazine, in the tins. Combination is the number we go by. Same as the jingle, Gordon, try to remember it.
+
+Beside it, Gordon's own station log is open on a lectern. Three nights running, in the same neat hand: 0100 approx. Interference near 1250 kc/s. Ignore. You read it twice. Gordon does not seem like a man who writes down things he means to ignore.
+
 * Back to the corridor -> a1_tour
   do: set:seen_txroom, set:read_paley_note, set:know_ghost, set:know_sunk
 
@@ -88,17 +156,45 @@ SKELETON: Transmitter, Paley's notebook: spares in the magazine, combination is 
 place: Control tower, studio
 time: 1610
 ---
-SKELETON: Lenny on air; the jingle, two-two-seven.
-* Laugh at his jokes -> a1_tour
+The studio is a cupboard lined with egg boxes. Two Garrard turntables, a mixing desk with knobs worn white, a cartridge machine for the adverts, and Lenny, headphones round his neck, conducting a record with a pencil. The ON AIR light is a red bulb in a jam jar.
+
+He waves you in and puts a finger to his lips. The record ends. He pushes a fader up and his voice drops half an octave into something warm and rich and wholly unlike the way he talks. "That was Dusty, and if that didn't make you put the kettle on, nothing will. It's twenty past four on the Thames, and this is—" He jabs a cartridge in. A brass chord, a girls' chorus: Two-two-seven, Radio Halcyon!
+
+He takes the headphones off. "That jingle," he says, in his normal voice, "cost Dickie Fane two hundred pounds and the girls were from Basildon. Welcome to the BBC of the barnacles, Miss Engineer. You're very welcome. Everybody else is mad."
+
+You ask him how long he's been out here.
+
+"Eleven weeks on a tin table in the sea, captain. I have seen things. Mostly Gordon in a vest." He spins on his stool. "Go on. Ask me something. I can talk and cue at the same time, I'm a professional."
+
+* Laugh at the vest, and ask about the jingle girls -> a1_tour
   do: set:met_lenny, set:heard_jingle, var:lenny+1
-* Ask him about Cosmo -> a1_tour
+* Ask him where Cosmo Dane really went -> a1_studio_cosmo
   do: set:met_lenny, set:heard_jingle
+
+=== a1_studio_cosmo
+place: Control tower, studio
+time: 1614
+---
+The pencil stops. Lenny looks at the egg boxes, then at the door, then at you.
+
+"Ashore," he says. "Family business. That's what Gordon says, and Gordon is the manager, and I am the talent, and the talent," he pushes the fader up for the next record, "does not have opinions about management."
+
+The song starts: the Kinks, "Sunny Afternoon". Under it, too low for the microphone, he adds, "His razor's still in the bunk. You're in his bunk, by the way. Sweet dreams." Then the grin comes back like a light switching on. "Off you go, chief. I've got hair cream to sell."
+
+* Leave him to it -> a1_tour
 
 === a1_library
 place: Gun tower G3, record library
 time: 1640
 ---
-SKELETON: Four thousand singles, index cards giving each record's label; sign-out book with five C.D. entries dated Monday.
+G3 was built to hold a 3.7-inch gun and the men to feed it. Now it holds four thousand seven-inch singles in orange crates, floor to ceiling, and smells of cardboard sleeves and damp. A paraffin heater ticks in the corner. Somebody has nailed a sign to the door: IF YOU TAKE IT, SIGN FOR IT. THIS MEANS YOU, DESMOND.
+
+The index is a wooden filing drawer of postcards, one per record, written in three different hands: title, artist, label, and the date it came aboard. Labels matter out here, you gather. Somebody has underlined the record company on every single card in red.
+
+The sign-out book is an old ship's log with columns ruled in by hand. Most entries say L.B. or G.T. and a time. The last five say C.D., all on Monday the fourteenth. Today. Cosmo Dane, who went ashore on Sunday, has been borrowing records.
+
+You look at the five entries for a long moment. Then you look at the door, where nobody is standing.
+
 * Back across the catwalk -> a1_tour
   do: set:seen_library, set:seen_index, set:cosmo_records_missing
 
@@ -106,27 +202,48 @@ SKELETON: Four thousand singles, index cards giving each record's label; sign-ou
 place: Gun tower G2, the mess
 time: 1730
 ---
-SKELETON: Dorrie feeds Win.
-* Clear your plate -> a1_tour
+The mess is warm, which on this fort makes it holy. A Rayburn stove takes up one end, and behind it, working three pans at once, a broad woman in a flowered overall and a man's cardigan, with forearms like a docker's and spectacles steamed white.
+
+"You'll be the engineer," she says, without turning round. "Dorrie Nunn. I cook. Sit there. No, there, that one wobbles. Have you eaten?"
+
+You say you had a sandwich at Leigh.
+
+"A sandwich at Leigh." She says it the way a doctor says a symptom. A plate arrives in front of you: sausages, mash, cabbage, a gravy you could stand a spoon in. "Eat that. I didn't carry a sack of King Edwards up forty foot of ladder to watch you push it round a plate."
+
+She sits across from you with a mug of tea and watches you as if you were an oven she didn't trust yet. Behind her, on the draining board, you notice a covered plate set to one side, steaming, as if somebody else is expected. Everybody else on the fort, as far as you can count, has already eaten.
+
+* Clear your plate, and ask for seconds -> a1_tour
   do: set:met_dorrie, var:dorrie+1
-* Say you're not hungry -> a1_tour
+* Say you're not very hungry -> a1_tour
   do: set:met_dorrie
 
 === a1_bunk
 place: Gun tower G1, crew quarters
 time: 1840
 ---
-SKELETON: Win is given Cosmo's bunk.
-* Look the bunk over -> a1_bunk_card
+The crew sleep in G1, in a room that once held twelve gunners and now holds four iron bunks, a wardrobe with no door, a paraffin heater, and a pin-up of Julie Christie someone has given a moustache. It is dark outside already. The wind has got up and the whole tower hums with it, a low organ note in the steel.
+
+"That one's yours," Gordon says, pointing at the bunk under the porthole. "Dane's. He won't mind." He stops in the doorway. "Midnight in the radio room, Askew. Sleep if you can. Nobody can, the first night."
+
+He goes. The bunk has been stripped and made up again with fresh blankets, hospital corners, the work of someone who wanted it to look like nobody had been there. On the shelf above it, a tin mug, a shaving brush, a library copy of Brighton Rock and a pressed-tin Lamplighters' Club badge, the kind listeners send away for.
+
+* Look the bunk over properly -> a1_bunk_card
   do: add:club_card, set:searched_bunk, set:found_razor
-* Sleep until the watch -> a1_watch
+* Lie down and try to sleep until midnight -> a1_watch
 
 === a1_bunk_card
 place: Gun tower G1, crew quarters
 time: 1852
 ---
-SKELETON: Lamplighters' Club card, labels on the back. Cosmo's razor.
-* Sleep until the watch -> a1_watch
+The razor is in the mug, a Gillette with a blade still in it, rinsed and dried. Lenny was right. Nobody goes ashore for a family emergency and leaves his razor behind, not a man vain enough to have his own fan club.
+
+Under the pillow, tucked into the pillowcase where the person who changed the sheets missed it, there's a card. Printed: THE LAMPLIGHTERS' CLUB · RADIO HALCYON 227 · MEMBER No. 0001. Signed with a flourish, Cosmo Dane. On the back, in tiny pencil capitals, a list:
+
+COLUMBIA, keep away. DECCA, slack water. FONTANA, all boats. HMV, trouble aboard. PARLOPHONE, stand by. PHILIPS, listen tomorrow. PYE, Thursday. STATESIDE, I am safe.
+
+Record labels, and what they mean. It reads like a code a boy would make up for his friends, and it reads like something a man would hide in his pillowcase. You put it in your diary, between the pages with the frequencies.
+
+* Lie down and try to sleep until midnight -> a1_watch
 
 === a1_watch
 place: Control tower, radio room
@@ -135,66 +252,126 @@ music: night
 checkpoint
 mechanic: dial
 data.signals: halcyon_own, forecast_mon, ghost_mon, luxembourg, sunk_beacon
-data.goal: Log Halcyon's own signal at 1321 and the late forecast at 200.
+data.goal: Off-air checks: log Halcyon's own signal at 1321 kc/s on medium wave, and the late shipping forecast at 200 kc/s on long wave.
 ---
-SKELETON: Gordon hands over the receiver. Two pencilled tasks.
+[first] The radio room is a cupboard at the top of the control tower, warmer than the rest because of the valves. On the bench sits an R1155, an RAF bomber receiver with a slide-rule dial lit amber from behind and a magic eye that glows green when a signal comes in. Somebody has screwed it to an ammunition box to keep it from walking across the bench in a gale.
+
+[first] Gordon hands you the headphones and the pencil. "Off-air checks," he says. "Two things. One: listen to ourselves on 1321, as a listener would, and log it. Two: the late forecast from Droitwich on 200, long wave, and log the Thames and Dover. I've pencilled both on the glass." He taps two faint grey ticks on the dial. "Tune in until the eye shuts. Hold still. The set does the rest." He yawns. "And if you hear anything near 1250, it's interference. Ignore it." Then he goes to bed.
+
+[first] You are alone with the receiver, the wind, and a mug of Dorrie's tea. You put the headphones on. Static rolls in like surf on shingle.
+
+[again] The radio room. The wind leans on the tower. In the headphones, the static breathes in and out.
 
 === sig_halcyon_own
 place: Radio room, 1321 kc/s
 time: 0004
 ---
-SKELETON: Halcyon's overnight tape and the jingle.
+The eye snaps shut and your own station comes up clean and loud, the way it sounds in a kitchen in Rochford: a little thin in the bass, a little bright, the faintest wobble from the sea moving the aerial.
+
+At midnight Halcyon goes to tape. The Lantern Hour, Cosmo Dane's programme, has been replaced since Sunday by a reel of records and a cartridge that repeats every quarter of an hour: Radio Halcyon after dark, music through the night. Then the girls from Basildon, bright as brass: Two-two-seven, Radio Halcyon!
+
+You log it. 0004. 1321 kc/s, 227 m. Signal strong, modulation clean, slight fan whine audible in breaks. Your handwriting is neater than you feel.
+
 * Back to the dial -> a1_watch
 
 === sig_forecast_mon
 place: Radio room, 200 kc/s
 time: 0015
 ---
-SKELETON: The shipping forecast.
+Long wave sounds different, deeper, as if it comes from further down. The eye closes on a voice so calm it could put out a fire.
+
+"And now the shipping forecast, issued by the Meteorological Office at twenty-three hundred on Monday the fourteenth of November. There are warnings of gales in Thames, Dover, Wight. The general synopsis at eighteen hundred: low, Rockall, nine hundred and eighty-eight, moving steadily east, expected Fisher nine hundred and seventy-six by eighteen hundred tomorrow."
+
+The names roll past like a prayer: Viking, North Utsire, South Utsire, Forties. You wait for yours. "Thames, Dover. Southwest five to seven, increasing gale eight later. Rain. Moderate, becoming poor."
+
+You write it down. A gale later. Later, on the forecast, can mean anything from tonight to the end of the world.
+
 * Back to the dial -> a1_watch
 
 === sig_luxembourg
 place: Radio room, 1439 kc/s
 time: 0030
 ---
-SKELETON: Radio Luxembourg.
+Radio Luxembourg, 208 metres, swims up out of the static and sinks back again as the signal fades across four hundred miles of night. A DJ with an American accent, recorded in a studio in London and flown to the Grand Duchy on tape, introduces the Spencer Davis Group for the third time this hour.
+
+Then the advert you have heard a thousand times under the bedclothes as a girl: Horace Batchelor, of Keynsham, spelt K-E-Y-N-S-H-A-M, Bristol, with his infra-draw method for winning the football pools.
+
+You don't log it. Nobody needs Luxembourg logged. You listen anyway, for two whole minutes, because it is the sound of being fourteen in Elm Road with the wireless under your pillow, and because nobody can see you doing it.
+
 * Back to the dial -> a1_watch
 
 === sig_sunk
 place: Radio room, 287 kc/s
 time: 0040
 ---
-SKELETON: Sunk lightvessel beacon in Morse.
+On long wave, beside a pencil note in Paley's hand that says SUNK LV, a thin high whistle: dot dot dot, dash dot dash. S K. S K. The Sunk lightvessel, anchored in the outer estuary with a crew of seven and a light on its mast, sending its letters over and over for ships that need a bearing.
+
+You know the Morse because your father taught you on a key screwed to the kitchen table, when you were nine and he wanted you to stop asking questions while he worked.
+
+You log it, because Paley did. The lightvessel will be sending S K in this exact voice at three in the morning, and at dawn, and next Tuesday, whether anybody is listening or not. There is something steadying in that.
+
 * Back to the dial -> a1_watch
 
 === a1_ghost
 place: Radio room, 1252 kc/s
 time: 0106
+music: night
 ---
-SKELETON: Cosmo Dane, live, on a frequency that shouldn't exist.
-* Wake Gordon -> a1_wake_gordon
+At six minutes past one the magic eye flickers on something that isn't there. Near 1250. You almost don't stop. Gordon said ignore it. Then the eye closes, the static draws back like a curtain, and a man's voice fills the headphones, slow and warm, so close he might be breathing on your neck.
+
+"Good evening, lamplighters. It's six minutes past one, the sea is doing that thing again, and I am, against all advice, still here."
+
+You know the voice. Everyone in Essex knows the voice. Cosmo Dane, The Lantern Hour, midnight to three. Your mother listens to him in the kitchen when she can't sleep. The man who went ashore on Sunday.
+
+"This one's for the baker on Hamlet Court Road, and for the lightvessel men out on the Sunk, and for Desmond's girl, wherever she is tonight. It's the Hollow Pines." A record starts, distant and wavering. The signal is weak, the modulation rough, nothing like Halcyon's clean kilowatt. A small transmitter. A homemade one, if you had to bet. And close. Very close.
+
+The record ends. "That's all from me, lamplighters. Keep the light on." Then nothing. Static. The eye opens like a hand letting go.
+
+* Go down and wake Gordon -> a1_wake_gordon
   do: set:woke_gordon
-* Write it in the log and keep it to yourself -> a1_log_ghost
+* Write it in the log, and keep it to yourself for now -> a1_log_ghost
   do: set:logged_ghost
 
 === a1_wake_gordon
-place: Control tower
+place: Gun tower G1, crew quarters
 time: 0115
 ---
-SKELETON: Gordon says it's a tape, a prank.
-* Finish the watch -> a1_catwalk
+Gordon sleeps in a string vest with his hands folded on his chest like a knight on a tomb. You shake his shoulder. He comes awake all at once, a seaman's waking, and listens to you without sitting up.
+
+"Dane," he says, when you've finished. "On 1250."
+
+"Live. He gave the time."
+
+"Tapes," Gordon says. "He'll have left tapes with somebody ashore. A friend with a transmitter in a garden shed in Canvey, having a lark. Or Caravel, playing games with us. Stroud would do that." He closes his eyes. "It's interference, Askew. I wrote it in the log. Ignore it."
+
+You stand there in the dark. He doesn't open his eyes again. But his folded hands, you notice, have come apart, and one of them is gripping the edge of the blanket hard enough to whiten the knuckles.
+
+* Go back up and finish the watch -> a1_catwalk
+  do: var:gordon-1
 
 === a1_log_ghost
 place: Radio room
 time: 0112
 ---
-SKELETON: Win writes it in.
-* Finish the watch -> a1_catwalk
+You write it in, in pencil, under Gordon's careful ignore. 0106. Approx. 1252 kc/s. Male voice, identified as C. DANE, live (time check given). Record: the Hollow Pines. Signal weak, poor modulation, low-power transmitter, close. Then you look at what you've written and add: Not interference.
+
+You sit with the headphones on until three, sweeping back to 1252 every few minutes. Nothing but surf on shingle. The voice has gone wherever voices go.
+
+Your father had a saying about faults: the one that comes and goes is the one that will kill you, because you can never find it while it's there. You underline Not interference. Then you rub out the underline, because it isn't your log.
+
+* Hand over the watch at three -> a1_catwalk
 
 === a1_catwalk
 place: North catwalk
 time: 0305
 ---
-SKELETON: A light on the searchlight tower.
+The catwalk back to G1 at three in the morning is a lesson in faith. The wind comes across the grating flat and hard, carrying spray from sixty feet below, and the only light is the red aircraft lamp on the mast, blinking, turning everything the colour of a darkroom.
+
+Halfway across, you stop and hold the rail, and that is when you see it. Out on the searchlight tower, the one with no catwalk, the one nobody goes near: a light. Small and yellow, low down behind a porthole. It moves, the way a candle moves when someone carries it, and then it goes out.
+
+You stand there until your hands are numb. No light comes back. There is nothing out there but a rusting box on legs and sixty yards of black water, and an old power cable sagging between it and G4 like a washing line.
+
+Nobody can get out there. Gordon said so. Arithmetic.
+
 * Go to bed -> a2_tue
   do: set:saw_glow

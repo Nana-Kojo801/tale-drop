@@ -9,31 +9,60 @@ music: tension
 checkpoint
 enter: clear:done_galley, clear:done_lenny, clear:done_library, clear:done_bunk, clear:done_bofors, clear:done_ledger, clear:done_g4, clear:done_desk, clear:done_letter, clear:done_ask, clear:noticed_food, clear:saw_caravel_envelope, clear:helped_ledger, clear:dorrie_will_show, clear:df_bearing, clear:saw_rope, clear:day_wed, clear:seen_index, clear:heard_ghost_tue, clear:heard_ghost_wed, clear:heard_forecast_wed, clear:heard_caravel_call, drop:club_card, drop:loop_aerial, var:dorrie=0, var:watch=0
 ---
-SKELETON: Gordon puts an envelope on the desk: fifty pounds to stay in her bunk.
+Thursday. The gale is coming up the estuary like a train you can hear before you see it. By eight the swell is breaking white against the legs, and the spray reaches the catwalks, and the whole fort has started to sing in the wind, a long low chord with something cracked in the middle of it.
+
+Gordon sends for you before breakfast. He's at his desk in his good jersey, shaved, his pipe filled and not lit, the Agamemnon on the wall behind him. On the blotter, square to the edge, there's a brown envelope.
+
+[if flag:cosmo_found] You haven't slept. You crossed back from the searchlight tower at dawn with your hands raw and Cosmo's voice in your ears. Gordon looks at your hands and doesn't ask.
+
+"Sit down, Askew." He pushes the envelope an inch towards you with one finger. "Fifty pounds. In fives. That's more than you'd make out here in a month and a half." He clears his throat. "Tonight there'll be some business on the fort. Nothing to do with you. Some men coming aboard about a dispute over property. All I ask is that you stay in your bunk from midnight until it's light, and that you don't go near the transmitter room. In the morning the Kittiwake will take you ashore, and you can say you slept through it. Which you will have."
+
+He looks at the Agamemnon, not at you. "I'm told nobody will be hurt. I believe that's true."
+
 * Take the money -> a3_money
   do: add:fifty_pounds, set:win_took_money
 * Put Fane's telegram in front of him -> a3_telegram
   if: flag:read_telegram
-* Push the envelope back -> a3_refuse
+* Push the envelope back across the desk -> a3_refuse
   do: set:gordon_against
 
 === a3_telegram
 place: Control tower, Gordon's office
 time: 0810
 ---
-SKELETON: Gordon sees what she knows.
+[if item:telegram] You take the telegram out of your diary and lay it on the blotter beside the envelope, smoothing the fold flat with your thumb. VERNON COLLECTING THURSDAY STOP OFFER NO RESISTANCE STOP INSURERS ADVISED STOP DICKIE.
+
+[if !item:telegram] You tell him what the telegram in his drawer says, word for word, stop for stop. You watch him hear it in his own head in your voice.
+
+Gordon goes white and then red. For a moment you think he's going to shout, and you realise you've never heard him raise his voice. He doesn't now. He takes his pipe out of his mouth and puts it down on the desk very carefully, as if it might go off.
+
+"You've been in my drawer."
+
+"Fane's selling the station twice, Mr Teague. Once to Stroud and once to Lloyd's. You know he is. And you're going to open the door to it for a share you'll never see."
+
+He's quiet for a long time. Outside, a sea hits the legs hard enough to rattle the porthole in its frame.
+
 * Ask him who he was before Fane -> a3_gordon_turns
   if: var:gordon>=1
   locked: He doesn't trust you enough to hear it.
   do: set:gordon_ally, set:transmitter_live
-* Tell him you'll stop it with or without him -> a3_refuse
+* Tell him you'll stop it, with him or without him -> a3_refuse
   do: set:gordon_against
 
 === a3_gordon_turns
 place: Control tower, Gordon's office
 time: 0825
 ---
-SKELETON: Gordon breaks with Fane.
+"Who were you," you say, "before Mr Fane?"
+
+He looks at you as if you'd asked him the way to a town he'd once lived in. Then he turns round in his chair and looks at the photograph of the Agamemnon.
+
+"Radio officer," he says. "Blue Funnel. 1949, the South China Sea, a typhoon took our aerial and half the bridge. I strung a new one from the funnel to the foremast in the dark with the sea coming green over the boat deck, and I kept us on the air for three days. Ships came. We didn't lose a man." He turns back. "Twenty years I kept the watch. Nobody squared me. Nobody would have thought to try."
+
+He picks up the envelope and drops it in the wastepaper basket. Then the telegram, after it.
+
+"Right," he says. "Two things. One: the final valve stays in the transmitter, where Fane told me to take it out of tonight. Two: when those men come up the ladder I'll be at a door." He stands up, and looks taller than he did. "Blast Dickie Fane. Blast him. Noted." He picks up the pipe and, for the first time since you've known him, lights it.
+
 * Start the day's work -> a3_prep
   do: clear:read_telegram, var:gordon=0
 
@@ -41,7 +70,16 @@ SKELETON: Gordon breaks with Fane.
 place: Control tower, Gordon's office
 time: 0815
 ---
-SKELETON: Gordon: then I'll do what I have to.
+[if !seen:a3_telegram] You push the envelope back across the blotter until it's square in front of him again.
+
+[if seen:a3_telegram] "I'll stop it," you say. "With you or without you."
+
+Gordon looks at the envelope for a long time. "You're your father's daughter," he says at last, and you can't tell if he means it kindly. "Then I'll do what I have to, Askew, and you'll do what you have to, and we'll see whose arithmetic is better." He puts the envelope back in his drawer and locks it. "Fane told me to make sure the transmitter doesn't work tonight. I'll be doing that. I'd rather you didn't try to stop me. I'd rather you didn't try to stop anybody."
+
+He goes out. You hear him on the catwalk to the Bofors tower, steady as ever, keeping his watch.
+
+You've got the day. The gale is due at dusk and the boarders at half past one. The fort has a cook, a disc jockey, you, and whatever you can make of them by then.
+
 * Start the day's work -> a3_prep
   do: clear:read_telegram, var:gordon=0
 
@@ -50,14 +88,28 @@ place: Gun tower G1, crew quarters
 time: 0830
 enter: clear:read_telegram, var:gordon=0
 ---
-SKELETON: The envelope in her bag.
+You pick up the envelope. It's heavier than you expected. Ten fivers are heavier than you'd think, big white Bank of England notes that crackle like tissue paper. Gordon nods once without looking at you, and you go.
+
+You put the envelope in the bottom of your toolbag under the AVO meter and sit on Cosmo's bunk with your hands between your knees. Fifty pounds. A secondhand Morris Minor costs a hundred and ten. Half a car. Half a new start somewhere that isn't Elm Road or a tin box in the sea.
+
+[if flag:cosmo_found] Sixty yards away a man with a sprained ankle is waiting for somebody to come back for him.
+
+Lenny looks in at eleven, sees your face, and goes away again without saying anything, which for Lenny is a speech. Dorrie brings you a cup of tea at one and puts it down and doesn't ask if you've eaten. That's how you know she knows.
+
 * Lie on the bunk and let the day go by -> a3_bunk_night
 
 === a3_bunk_night
 place: Gun tower G1, crew quarters
 time: 2340
 ---
-SKELETON: The station is dark. Boots on the catwalk will come.
+The day goes by. Dusk comes at half past four with the gale behind it, and at twenty to five every light on the fort goes out at once. The generator. You lie in the dark and listen to it not running. Halcyon is off the air for the first time since you came. Nobody comes to ask you to fix it.
+
+Hours. The tower moves in the wind like a ship. Rain comes through a seam in the porthole and runs down the wall in a thin bright line every time the aircraft lamp on the mast blinks red, because somebody has rigged the mast lamp to a battery, so at least the fort won't be hit by an aeroplane while it's being robbed.
+
+At twenty to midnight you hear a voice on the catwalk outside. Dorrie, talking to herself, or to God. "Not my business," she's saying. "Not my business, Ron, I know." And then her footsteps going away towards the control tower, where nobody is supposed to be.
+
+The envelope is in your toolbag under the AVO meter. Thirty-six pounds for three weeks. Fifty for one night with your eyes shut.
+
 * Stay in your bunk -> a4_handover
 * Get up -> a3_late_fix
   do: set:broke_word, set:gordon_against
@@ -66,37 +118,55 @@ SKELETON: The station is dark. Boots on the catwalk will come.
 place: Bofors tower, generator room
 time: 2350
 ---
-SKELETON: Win restarts the generator in a hurry.
-* Get everyone to the control tower -> a3_night
+You're across the catwalk to the Bofors tower before you've decided anything, with a torch in your teeth and your toolbag banging against your hip.
+
+The generator room is black and cold and stinks of diesel. Both Listers stopped. You find it in two minutes: the sediment bowls are full of water, every drum on the rack is half sea, somebody sent out watered fuel and somebody else let it go into the tanks. You drain the bowls. You crack the bleed screws and pump the lift lever until clean diesel weeps out of every one, and you swing the starting handle with your whole weight, twice, three times. On the fourth the engine catches and roars, and every light on the fort comes on at once, and somewhere above you you hear Dorrie say, very clearly, "Oh, thank you, Jesus."
+
+You take the envelope out of your toolbag, look at it, and put it back. You can give it back later. If there's a later.
+
+* Get everyone into the control tower -> a3_night
   do: set:fixed_generator_well
 
 === a3_prep
 place: Control tower, corridor
 time: 0900
 ---
-SKELETON: Four watches until dusk.
-* Strip the bunk boards in G4 for a barricade -> a3_timber
+[first] You stand in the corridor with your back to the transmitter room wall, feeling it hum, and do arithmetic. Slack water at half past one. Eight men. The only way in from the landing stage is the Bofors ladder, and the only ways into the transmitter room are the west door off the Bofors catwalk, the north door from G1, and the roof hatch above the studio, if somebody climbs round.
+
+[first] [if flag:gordon_ally] Gordon comes out of his office with his clipboard and a pencil. "Four watches until dusk," he says. "Then the gale, then the dark. What do you want doing first, chief engineer?" It's the first time anybody's called you that.
+
+[first] [if !flag:gordon_ally] Gordon has gone down to the Bofors tower and shut the door. Dorrie is in the galley, banging pans with intent. Lenny is on the air, playing records too loud. Four watches until dusk.
+
+[if var:prep==1] Three watches left. The gale is louder.
+
+[if var:prep==2] Two watches left. Spray is coming over the catwalks now.
+
+[if var:prep==3] One watch before dusk. Whatever you haven't done by then stays undone.
+
+[if var:prep>=4] Dusk. The gale has arrived, and there's no more time. Somebody should check the generators.
+
+* Strip the bunk boards in G4 for a barricade on the west door -> a3_timber
   if: var:prep<4 & !item:timber
   do: var:prep+1, add:timber
-* Rig the fire hose to the west door -> a3_hose
+* Rig the fire hose from the Bofors pump to the west door -> a3_hose
   if: var:prep<4 & !flag:hose_rigged
   do: var:prep+1, set:hose_rigged
-* Bleed the generators' injectors -> a3_generator
+* Strip down and bleed the generators properly -> a3_generator
   if: var:prep<4 & !flag:fixed_generator_well
   do: var:prep+1, set:fixed_generator_well
-* Try the magazine padlock -> a3_magazine
+* Try Paley's padlock on the magazine -> a3_magazine
   if: var:prep<4 & !flag:magazine_open
   do: var:prep+1
-* Bring Cosmo across the cable -> a3_bring_cosmo
+* Bring Cosmo back across the cable -> a3_bring_cosmo
   if: var:prep<4 & flag:cosmo_found & !flag:cosmo_aboard
   do: var:prep+1, set:cosmo_aboard
 * Call the Kittiwake on 2054 -> a3_alfie
   if: var:prep<4 & !flag:done_alfie
   do: var:prep+1, set:done_alfie
-* Ask Lenny to stand with you -> a3_lenny
+* Ask Lenny to stand with you tonight -> a3_lenny
   if: var:prep<4 & var:lenny>=2 & !flag:lenny_ally
   do: var:prep+1, set:lenny_ally
-* Queue Cosmo's five records on the decks -> a3_queue
+* Queue Cosmo's five records on the studio decks -> a3_queue
   if: var:prep<4 & flag:code_solved & !flag:queue_ready
   do: var:prep+1, set:queue_ready
 * Go down to the generators for the dusk check -> a3_dusk
@@ -105,21 +175,38 @@ SKELETON: Four watches until dusk.
 place: Gun tower G4
 time: 1000
 ---
-SKELETON: Stripping boards.
-* Carry them across -> a3_prep
+G4's old bunk frames still have their boards: two-inch deal planks, nailed across the iron by army carpenters in 1943 who meant them to last. You attack them with a claw hammer and a cold chisel from your bag, and the nails come out screaming.
+
+It's work that feels like something. Plank by plank, you carry them over the short catwalk to G3 and across to the control tower, two at a time, with the wind trying to make kites of them. By eleven you have a stack beside the west door and a cocoa tin of four-inch nails.
+
+[if flag:gordon_ally] Gordon helps you carry the last of them without being asked, and stands back to look at the stack with his head on one side. "Cross-brace them," he says. "Diagonals. Two layers. A door's only as good as its hinges, and those hinges are 1943." He's right, and you do.
+
+When the time comes you'll nail them across the west door from the inside, and it'll hold a good deal more than a door alone.
+
+* Back to the corridor -> a3_prep
 
 === a3_hose
 place: Bofors tower
 time: 1100
 ---
-SKELETON: Rigging the hose.
+The fort has a fire pump, a Coventry Climax on a trolley in the Bofors tower, that sucks seawater up a pipe from sixty feet below and pushes it out of a canvas hose at a pressure that could knock a man down a ladder. Which is the point.
+
+You run the hose out along the west catwalk and in through the west door of the transmitter room, lash the branchpipe to a stanchion where it can sweep the doorway, and test it. It nearly takes you off your feet. The jet goes out over the catwalk rail, white and solid as a scaffold pole, and comes back to you as spray in the wind.
+
+The catch is the pump. It runs off the generator's mains. If the generator stops, the hose is just a long wet snake.
+
 * Back to the corridor -> a3_prep
 
 === a3_generator
 place: Bofors tower, generator room
 time: 1200
 ---
-SKELETON: Bleeding injectors.
+You strip down both Listers properly, the way your father did with the shop's old Petter every spring: filters out and washed in paraffin, sediment bowls drained, every injector line cracked and bled until clean diesel weeps out of it with no bubbles.
+
+That's when you find the drums. The last delivery, six of them, stencilled FANE MARINE LTD, came out on the Kittiwake on Friday. You draw a sample from each into a jam jar. In four of them, half the jar settles out clear. Water. Somebody filled those drums at a standpipe.
+
+You can't fix the drums. You can fit fresh filters and leave the bleed screws where you can find them in the dark, and run the engines on the two good drums for as long as they'll last. Tonight the generators will run longer without anyone standing over them. Not for ever.
+
 * Back to the corridor -> a3_prep
 
 === a3_magazine
@@ -128,7 +215,10 @@ time: 1300
 mechanic: combo
 data.code: 227
 ---
-SKELETON: The padlock.
+The magazine door, the brass padlock, PALEY scratched into it with a nail. Three wheels, nought to nine, stiff with salt. Behind the door, if Alfie's right, are the tins Paley didn't take ashore.
+
+Paley's note: the combination is the number we go by. Same as the jingle. Gordon, try to remember it.
+
 + open -> a3_magazine_open
   do: set:magazine_open, add:spare_valve
 * Leave it -> a3_prep
@@ -137,54 +227,103 @@ SKELETON: The padlock.
 place: Bofors tower, the magazine
 time: 1310
 ---
-SKELETON: Paley's tins; the spare valve.
+The shackle drops open with a clunk that goes straight up your arm. Inside the magazine, on steel shelves made for shells, Paley's tins: Peek Frean's, Huntley and Palmers, Jacob's, a Coronation tin with the Queen's face rusting off it. Each one labelled in his capitals: FUSES. RELAYS. BELTS. SPARE FINAL (DO NOT DROP).
+
+Inside the last, wrapped in an old string vest and a copy of the Radio Times from 1964, is a 4-400A valve. Brand new. You hold it up to the light. Paley, you think, wherever you are, with your bad chest and your worse temper, I owe you a pint.
+
 * Back to the corridor -> a3_prep
 
 === a3_bring_cosmo
 place: The cable
 time: 1400
 ---
-SKELETON: Bringing Cosmo across.
-* Into the control tower -> a3_prep
+Getting a man with a sprained ankle across sixty yards of cable over a rising sea in daylight turns out to be a matter of engineering, and engineering you can do.
+
+[if flag:gordon_ally] Gordon brings the bosun's chair from the derrick and a hundred feet of new line, and he and you rig it in G4 like two men who have rigged things in worse weather. He doesn't say a word about the searchlight tower. Arithmetic.
+
+[if !flag:gordon_ally] Dorrie brings the derrick's bosun's chair over from the Bofors tower in a pram she has no business owning, and stands at the observation slit with her arms folded while you rig it, saying nothing and missing nothing.
+
+You go across on the handline, faster this time, with the chair and a pulley block on your back. Cosmo has packed. He's put on his camel-hair scarf for the occasion and brought the biscuit-tin transmitter, which he won't leave. "My first child," he says. "Ugly, but mine."
+
+You get him into the chair and clip the chair to the old cable on the pulley block, and they haul from G4 while you go along beside him on the handline, steadying him. Halfway, a gust swings him out over the water like a conker on a string, and he says, quite calmly, "Oh, I'm going to be sick," and isn't.
+
+Then hands are pulling him in through the slit, and he's sitting on the floor of G4 with his bad foot up, laughing and shaking, and the biscuit tin in his lap. He looks at the control tower across the catwalks. "There's a microphone in there," he says. "A real one."
+
+* Get him into the control tower -> a3_prep
 
 === a3_alfie
 place: Control tower, radio room
 time: 1500
 mechanic: dial
 data.signals: kittiwake_thu
-data.goal: Raise the Kittiwake on 2054.
+data.goal: Raise the Kittiwake on the ship band. You know her working frequency.
 ---
-SKELETON: Calling Alfie.
+The radio room by daylight, with the gale throwing rain at the porthole like gravel. The R1155 can listen but it can't talk. For that there's the station's own radiotelephone, a Pye set on the wall that Paley wired to the receiver so you could tune with one and talk with the other.
+
+You'll need to find the Kittiwake first. Alfie keeps his set on during the day, and if he's in harbour waiting for tonight, he'll be listening.
+
 * Give up and put the headphones down -> a3_prep
 
 === a3_alfie_talk
 place: Radio room, 2054 kc/s
 time: 1505
 ---
-SKELETON: Alfie answers.
-* Ask him, for your father's sake -> a3_alfie_end
+"Kittiwake, Kittiwake, this is Halcyon. Alfie, it's Win."
+
+Static, long enough that you think he's switched off. Then: "Kittiwake." Just that. His voice is thinner on the radiotelephone, older.
+
+"I heard you and Stroud last night, Alfie. On 2054. Thursday, slack water, eight men on the Bofors ladder."
+
+A long silence. You can hear the Kittiwake's wheelhouse around him: the clock, the rain, the Kelvin idling. "Engine's done," he says at last. "Kelvin's been dying since the summer. Stroud's paying for a new one. A Gardner. You know what a Gardner costs, gel?"
+
+"My dad would've lent you the money."
+
+"Your dad," Alfie says, "never had any money in his life." But something has changed in his voice.
+
+* Ask him, for your dad's sake, to fetch the Leigh boats instead -> a3_alfie_end
   do: set:alfie_turned
-* Tell him you'll report him to the harbourmaster -> a3_alfie_end
+* Tell him you'll report him to the harbourmaster and the police -> a3_alfie_end
 
 === a3_alfie_end
 place: Radio room
 time: 1515
 ---
-SKELETON: Alfie goes off the air.
+[if flag:alfie_turned] "Alfie. You drank with him every Friday at the Peterboat for twenty years. Would he want you carrying men up a ladder to rob his girl?" You stop. Then: "The Leigh boats would come if somebody asked them. Somebody they'd listen to."
+
+[if flag:alfie_turned] The silence goes on so long you think the set's died. Then: "Wind's backing," Alfie says. "Stroud's lads'll need a long ladder off the Caravel's boat if I'm not there to put them on the leg." A pause. "Seems I've lost mine. Careless." Another pause. "I'll go round the boats. Can't promise. They'll want asking proper, on the wireless, by somebody they know. Kittiwake out."
+
+[if !flag:alfie_turned] "The harbourmaster," Alfie says. "And the police." He laughs, short and ugly, a sound you've never heard from him. "You'll tell them what, gel? That a pirate wireless station's being pirated? They'll laugh you out of the station house. Your dad'd be ashamed." The carrier drops. You call him again and again on 2054 until your voice goes, and nobody answers.
+
+You hang the handset back on its hook and sit with your hand on it for a minute.
+
 * Back to the corridor -> a3_prep
 
 === a3_lenny
 place: Control tower, studio
 time: 1600
 ---
-SKELETON: Lenny agrees.
+Lenny is on the air, and he's terrible. He's talking too fast, over the ends of records, laughing at nothing. When the tower lurches in a big gust he stops talking altogether and the estuary hears four seconds of dead air and a man breathing.
+
+You wait for a record and tell him. All of it: Stroud, the ladder, half past one, Fane selling twice. He listens with his hands flat on the desk.
+
+"I know," he says. "I've known since Monday. Caravel told me to stay in the library tonight and lock the door, and there'd be a job for me Friday." [if flag:lenny_letter_seen] He takes out the letter, Stroud's forty pounds a week, and looks at it, and folds it into a paper boat, very carefully, and puts it in the wastepaper basket.
+
+"I can't fight, Win. I'm a coward. You know I'm a coward." He looks at the microphone. "But I can talk. I can talk like nobody on this fort. If you need somebody to hold a door, I'm useless. If you need somebody to talk the Thames Estuary out of bed at two in the morning, I'm your man." He swallows. "I'll do both. Badly. Don't tell my mother."
+
 * Back to the corridor -> a3_prep
 
 === a3_queue
 place: Control tower, studio
 time: 1530
 ---
-SKELETON: The five records queued.
+You fetch Cosmo's five records from G3, where somebody has quietly returned them to their crates, and line them up on the shelf above the Garrards in order: the Hollow Pines, Maxine Rook, the Saltings, Johnny Calder and the Pilots, the Merriweathers. HMV, Pye, Decca, Fontana, Parlophone.
+
+Trouble aboard. Thursday. Slack water. All boats. Stand by.
+
+When the appeal goes out tonight, whoever is at the microphone will play these between the words. Every kitchen in Leigh with a card on the mantelpiece will know what's being said before the announcer's finished saying it. The boats will already be untying.
+
+You cue the first one on the left-hand deck and leave the needle resting on the run-in groove, ready.
+
 * Back to the corridor -> a3_prep
 
 === a3_dusk
@@ -193,16 +332,50 @@ time: 1640
 music: silence
 checkpoint
 ---
-SKELETON: The generator dies on watered diesel. The station goes dark. The valve is gone if Gordon is against.
-* Fit Paley's spare valve -> a3_night
+At twenty to five the gale arrives properly, like a lorry hitting a wall, and every light on the fort goes out.
+
+The silence is the worst part. No generator thump, no transmitter hum through the walls, no loudspeaker. Halcyon is off the air. Just the wind, enormous, and the sea hitting the legs, and somewhere in the dark Dorrie saying "Oh, Ron," the way other people say "Oh, God."
+
+You find your way to the Bofors tower by torchlight with the rain coming sideways. Both Listers are dead. Water in the bowls again, from the drums.
+
+[if flag:fixed_generator_well] You'd left the bleed screws loose and fresh filters in. It takes you twenty minutes, not two hours, and the engine catches on the third swing.
+
+[if !flag:fixed_generator_well] It takes you two hours, on your knees in the diesel with the torch in your teeth, draining and bleeding every line, before the engine catches. Your hands will smell of it for a week.
+
+The lights come back. The loudspeaker coughs. And then nothing: no Halcyon, no carrier, only the hum of the speaker. You run for the transmitter room.
+
+[if flag:gordon_ally] Gordon is there before you, standing guard over the transmitter with a torch, as if somebody might steal it in the dark. The 4-400A glows orange behind the glass. "Didn't touch it," he says. "Told you." He switches on the HT, and Halcyon comes back on the air.
+
+[if !flag:gordon_ally] The transmitter cabinet is open. The final valve socket is empty. Somebody took the 4-400A out while the fort was dark, and you know exactly who, and he isn't anywhere you can find. Halcyon can't broadcast a word tonight without it.
+
+* Fit Paley's spare valve into the empty socket -> a3_night
   if: item:spare_valve & !flag:gordon_ally
   do: set:transmitter_live
-* Get the lights back and wait for the night -> a3_night
+* Get the lights steady and wait for the night -> a3_night
 
 === a3_night
 place: Control tower, transmitter room
 time: 2300
 music: tension
 ---
-SKELETON: Everyone gathers.
+[if flag:transmitter_live & !flag:gordon_ally] Paley's valve slides into the socket with a soft click, and when you throw the HT the needle on the plate meter swings up and sits exactly where it should, and Halcyon is back on the air. Dorrie kisses you on the top of the head without warning.
+
+[if !flag:transmitter_live] The transmitter stays dead. Whatever happens tonight, nobody ashore will hear about it until it's over.
+
+By eleven, everyone who's going to be in the transmitter room is there. Dorrie, in her coat and her late husband's sea boots, with a rolling pin she's not joking about. You, with your toolbag and a wheel brace.
+
+[if flag:gordon_ally] Gordon, with his clipboard, a boathook and a face like a man reporting for a watch.
+
+[if !flag:gordon_ally] Gordon isn't here. His office door is shut. You don't knock.
+
+[if flag:lenny_ally] Lenny, grey in the face, in two jumpers, sitting by the microphone with his knee going up and down.
+
+[if !flag:lenny_ally] Lenny isn't here either. When you passed G3, the record library door was locked from inside and the paraffin heater was ticking.
+
+[if flag:cosmo_aboard] Cosmo, on a chair by the microphone with his bad foot up on a crate of records, clearing his throat every few minutes as if he were about to go on.
+
+[if item:timber] The west door is boarded from inside with G4's planks, cross-braced, two layers. [if flag:hose_rigged] The hose lies along the floor to its branchpipe at the doorway, fat and hissing with pressure.
+
+At ten past one, through the rain on the west porthole, you see lights on the water to the north: masthead and sidelights, a tug's high white lamps, moving down on the fort through the dark.
+
 * Go out on the catwalk -> a4_tug
